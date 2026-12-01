@@ -1,0 +1,192 @@
+<app-site-header />
+
+<main class="bg-background">
+  @if (post(); as p) {
+    <article>
+      <header class="relative isolate overflow-hidden border-b border-border px-4 pb-14 pt-10 sm:px-6">
+        <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 flex justify-center overflow-hidden">
+          <div class="bg-grid absolute inset-0"></div>
+          <div class="relative mt-4 h-72 w-[32rem] rounded-full bg-gradient-to-br from-accent-500/25 to-accent2-500/20 blur-3xl"></div>
+        </div>
+
+        <div class="mx-auto max-w-4xl">
+          <nav aria-label="Breadcrumb">
+            <ol class="flex flex-wrap items-center gap-1.5 text-xs text-faint-foreground">
+              <li><a [routerLink]="home()" class="hover:text-foreground">{{ t().nav.home }}</a></li>
+              <li aria-hidden="true">/</li>
+              <li><a [routerLink]="prefix() + '/blog'" class="hover:text-foreground">{{ t().blog.heading }}</a></li>
+              <li aria-hidden="true">/</li>
+              <li aria-current="page" class="text-muted-foreground">{{ p.title }}</li>
+            </ol>
+          </nav>
+
+          <div class="mt-8 flex items-center gap-3">
+            <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-accent-500 to-accent2-500 shadow-lg shadow-accent-500/25">
+              <svg [appIcon]="p.icon" class="h-5 w-5 text-white"></svg>
+            </div>
+            <p class="text-xs text-faint-foreground">
+              {{ t().blog.published }} <time [attr.datetime]="p.published">{{ p.date }}</time>
+              @if (p.updatedDate) {
+                · {{ t().blog.updated }} <time [attr.datetime]="p.updated">{{ p.updatedDate }}</time>
+              }
+            </p>
+          </div>
+
+          <h1 class="mt-5 text-3xl font-extrabold leading-tight text-foreground sm:text-5xl">{{ p.title }}</h1>
+          <p class="mt-5 max-w-3xl text-lg leading-relaxed text-muted-foreground">{{ p.lead }}</p>
+        </div>
+      </header>
+
+      <div class="mx-auto grid max-w-4xl grid-cols-1 gap-10 px-4 py-14 sm:px-6 lg:grid-cols-[1fr_16rem]">
+        <div class="min-w-0">
+          @for (section of p.sections; track $index; let i = $index) {
+            <section [id]="'section-' + (i + 1)" class="scroll-mt-24" [class.mt-10]="i > 0">
+              <h2 class="text-2xl font-semibold text-foreground">{{ section.heading }}</h2>
+              @for (paragraph of section.paragraphs; track $index) {
+                <p class="mt-4 leading-relaxed text-muted-foreground">{{ paragraph }}</p>
+              }
+              @if (section.list?.length) {
+                <ul class="mt-4 space-y-3">
+                  @for (item of section.list; track item) {
+                    <li class="flex items-start gap-2.5 leading-relaxed text-foreground">
+                      <span class="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-online/15">
+                        <svg appIcon="check" class="h-3.5 w-3.5 text-online"></svg>
+                      </span>
+                      <span>{{ item }}</span>
+                    </li>
+                  }
+                </ul>
+              }
+            </section>
+          }
+
+          <section id="faq" class="mt-12 scroll-mt-24">
+            <h2 class="text-2xl font-semibold text-foreground">{{ t().blog.faq }}</h2>
+            <div class="mt-4 space-y-3">
+              @for (item of p.faq; track item.question) {
+                <div class="rounded-xl border border-border bg-surface p-5">
+                  <h3 class="font-semibold text-foreground">{{ item.question }}</h3>
+                  <p class="mt-2 text-sm leading-relaxed text-muted-foreground">{{ item.answer }}</p>
+                </div>
+              }
+            </div>
+          </section>
+
+          <section class="mt-12 rounded-2xl border border-accent-500/30 bg-surface p-8 text-center">
+            <h2 class="text-2xl font-semibold text-foreground">{{ t().blog.ctaHeading }}</h2>
+            <p class="mt-2 text-muted-foreground">{{ t().blog.ctaText }}</p>
+            <a
+              [routerLink]="home()"
+              fragment="contact"
+              class="btn-gloss mt-6 inline-flex items-center gap-2 rounded-lg bg-accent-500 px-5 py-2.5 text-sm font-semibold text-white transition
+                     hover:bg-accent-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 focus-visible:ring-offset-2
+                     focus-visible:ring-offset-surface"
+            >
+              {{ t().blog.ctaButton }}
+              <svg appIcon="arrow-right" class="h-4 w-4"></svg>
+            </a>
+          </section>
+        </div>
+
+        <aside class="space-y-6 lg:sticky lg:top-24 lg:self-start">
+          <nav class="rounded-2xl border border-border bg-surface p-5" [attr.aria-label]="t().blog.contents">
+            <h2 class="text-sm font-semibold text-foreground">{{ t().blog.contents }}</h2>
+            <ol class="mt-3 space-y-2 text-sm">
+              @for (section of p.sections; track $index; let i = $index) {
+                <li>
+                  <a
+                    [routerLink]="prefix() + '/blog/' + p.slug"
+                    [fragment]="'section-' + (i + 1)"
+                    class="rounded text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500"
+                  >
+                    {{ section.heading }}
+                  </a>
+                </li>
+              }
+              <li>
+                <a
+                  [routerLink]="prefix() + '/blog/' + p.slug"
+                  fragment="faq"
+                  class="rounded text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500"
+                >
+                  {{ t().blog.faq }}
+                </a>
+              </li>
+            </ol>
+          </nav>
+
+          @if (relatedServices().length) {
+            <nav class="rounded-2xl border border-border bg-surface p-5" [attr.aria-label]="t().blog.relatedServices">
+              <h2 class="text-sm font-semibold text-foreground">{{ t().blog.relatedServices }}</h2>
+              <ul class="mt-3 space-y-2">
+                @for (service of relatedServices(); track service.slug) {
+                  <li>
+                    <a
+                      [routerLink]="prefix() + '/services/' + service.slug"
+                      class="flex items-start gap-1.5 rounded text-sm text-accent-500 hover:underline focus-visible:outline-none
+                             focus-visible:ring-2 focus-visible:ring-accent-500"
+                    >
+                      <svg appIcon="arrow-right" class="mt-0.5 h-4 w-4 shrink-0"></svg>
+                      {{ service.title }}
+                    </a>
+                  </li>
+                }
+              </ul>
+            </nav>
+          }
+
+          @if (relatedIdeas().length) {
+            <nav class="rounded-2xl border border-border bg-surface p-5" [attr.aria-label]="t().blog.relatedIdeas">
+              <h2 class="text-sm font-semibold text-foreground">{{ t().blog.relatedIdeas }}</h2>
+              <ul class="mt-3 space-y-2">
+                @for (idea of relatedIdeas(); track idea.slug) {
+                  <li>
+                    <a
+                      [routerLink]="prefix() + '/ideas/' + idea.slug"
+                      class="flex items-start gap-1.5 rounded text-sm text-accent-500 hover:underline focus-visible:outline-none
+                             focus-visible:ring-2 focus-visible:ring-accent-500"
+                    >
+                      <svg appIcon="arrow-right" class="mt-0.5 h-4 w-4 shrink-0"></svg>
+                      {{ idea.title }}
+                    </a>
+                  </li>
+                }
+              </ul>
+            </nav>
+          }
+        </aside>
+      </div>
+    </article>
+
+    @if (otherPosts().length) {
+      <section class="border-t border-border bg-surface-alt px-4 py-14 sm:px-6">
+        <nav class="mx-auto max-w-4xl" [attr.aria-label]="t().blog.otherPosts">
+          <h2 class="text-lg font-semibold text-foreground">{{ t().blog.otherPosts }}</h2>
+          <ul class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+            @for (other of otherPosts(); track other.slug) {
+              <li>
+                <a
+                  [routerLink]="prefix() + '/blog/' + other.slug"
+                  class="block h-full rounded-xl border border-border bg-surface px-4 py-3 text-sm text-foreground transition
+                         hover:border-accent-500/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500"
+                >
+                  {{ other.title }}
+                </a>
+              </li>
+            }
+          </ul>
+        </nav>
+      </section>
+    }
+  } @else {
+    <div class="mx-auto max-w-xl px-4 py-32 text-center sm:px-6">
+      <h1 class="text-2xl font-semibold text-foreground">{{ t().detail.notFoundTitle }}</h1>
+      <p class="mt-3 text-muted-foreground">{{ t().detail.notFoundText }}</p>
+      <a [routerLink]="home()" class="mt-6 inline-flex rounded-lg bg-accent-500 px-4 py-2 text-sm font-medium text-white hover:bg-accent-600">
+        {{ t().detail.backHome }}
+      </a>
+    </div>
+  }
+</main>
+
+<app-site-footer />
