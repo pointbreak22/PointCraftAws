@@ -30,12 +30,12 @@ export const SITE_LOGO = `${SITE_URL}/logo.png`;
 export const OG_IMAGE = { ru: `${SITE_URL}/og-ru.png`, en: `${SITE_URL}/og-en.png` } as const;
 export const OG_IMAGE_SIZE = { width: 1200, height: 630 } as const;
 export const GITHUB_URL = 'https://github.com/pointbreak22';
-/** Direct contact: one number for calls, WhatsApp and Telegram (quick-contact button, footer, contact section, JSON-LD). */
+/** Direct contact: one number for calls and WhatsApp, Telegram by username (quick-contact button, footer, contact section, JSON-LD). */
 export const CONTACT_PHONE = '+37377722568';
 export const CONTACT_PHONE_DISPLAY = '+373 777 22 568';
 export const CONTACT_LINKS = {
   whatsapp: 'https://wa.me/37377722568',
-  telegram: 'https://t.me/+37377722568',
+  telegram: 'https://t.me/new_pointbreak22',
   phone: 'tel:+37377722568',
 } as const;
 export const ORGANIZATION_ID = `${SITE_URL}/#organization`;
