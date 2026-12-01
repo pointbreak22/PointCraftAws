@@ -38,6 +38,15 @@ public class SeoController(
         "business-dashboard",
     ];
 
+    // Blog articles (/blog/:slug), static in the client (src/app/i18n/blog-posts.ts) — keep in sync.
+    private static readonly string[] BlogSlugs =
+    [
+        "telegram-bot-development-cost",
+        "how-to-build-mvp",
+        "website-builder-vs-custom-website",
+        "custom-crm-vs-ready-made",
+    ];
+
     [HttpGet("sitemap.xml")]
     public async Task<IActionResult> GetSitemap(CancellationToken cancellationToken)
     {
@@ -51,6 +60,8 @@ public class SeoController(
             .Where(x => x.Slug.Length > 0)
             .Select(x => ($"/projects/{x.Slug}", "0.7")));
         paths.AddRange(IdeaSlugs.Select(slug => ($"/ideas/{slug}", "0.7")));
+        paths.Add(("/blog", "0.6"));
+        paths.AddRange(BlogSlugs.Select(slug => ($"/blog/{slug}", "0.7")));
 
         var urlset = new XElement(Sitemap + "urlset",
             new XAttribute(XNamespace.Xmlns + "xhtml", Xhtml),

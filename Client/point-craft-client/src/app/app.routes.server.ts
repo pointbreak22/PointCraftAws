@@ -14,9 +14,13 @@ export const serverRoutes: ServerRoute[] = [
   { path: 'services/:slug', renderMode: RenderMode.Server },
   { path: 'projects/:slug', renderMode: RenderMode.Server },
   { path: 'ideas/:slug', renderMode: RenderMode.Server },
+  { path: 'blog', renderMode: RenderMode.Server },
+  { path: 'blog/:slug', renderMode: RenderMode.Server },
   { path: 'en', renderMode: RenderMode.Server },
   { path: 'en/services/:slug', renderMode: RenderMode.Server },
   { path: 'en/projects/:slug', renderMode: RenderMode.Server },
   { path: 'en/ideas/:slug', renderMode: RenderMode.Server },
+  { path: 'en/blog', renderMode: RenderMode.Server },
+  { path: 'en/blog/:slug', renderMode: RenderMode.Server },
   { path: '**', renderMode: RenderMode.Server },
 ];

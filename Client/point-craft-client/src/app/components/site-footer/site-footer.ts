@@ -2,13 +2,14 @@ import { NgOptimizedImage } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CONTACT_LINKS, CONTACT_PHONE_DISPLAY, GITHUB_URL } from '../../core/seo/site';
+import { BLOG_POSTS } from '../../i18n/blog-posts';
 import { RANKED_PROJECT_IDEAS } from '../../i18n/project-ideas';
 import { ContentStore } from '../../stores/content.store';
 import { LocaleStore } from '../../stores/locale.store';
 import { Icon } from '../icon/icon';
 import { QuickContact } from '../quick-contact/quick-contact';
 
-// Lists every service, project and idea page, so each one is linked from every page of the site —
+// Lists every service, project, idea and blog page, so each one is linked from every page of the site —
 // crawlers find them all even before the sitemap is read.
 @Component({
   selector: 'app-site-footer',
@@ -30,5 +31,9 @@ export class SiteFooter {
   protected readonly ideas = computed(() => {
     const locale = this.localeStore.locale();
     return RANKED_PROJECT_IDEAS.map((idea) => ({ slug: idea.slug, title: idea.text[locale].title }));
+  });
+  protected readonly posts = computed(() => {
+    const locale = this.localeStore.locale();
+    return BLOG_POSTS.map((post) => ({ slug: post.slug, title: post.text[locale].title }));
   });
 }

@@ -25,6 +25,7 @@ export interface Translations {
     openMenu: string;
     language: string;
     home: string;
+    blog: string;
   };
   theme: {
     switchToLight: string;
@@ -78,6 +79,25 @@ export interface Translations {
     stack: string;
     relatedServices: string;
     otherIdeas: string;
+    ctaHeading: string;
+    ctaText: string;
+    ctaButton: string;
+    titleSuffix: string;
+  };
+  blog: {
+    /** <title> and description of the blog index (/blog). */
+    indexTitle: string;
+    indexDescription: string;
+    heading: string;
+    subheading: string;
+    readMore: string;
+    published: string;
+    updated: string;
+    contents: string;
+    faq: string;
+    relatedServices: string;
+    relatedIdeas: string;
+    otherPosts: string;
     ctaHeading: string;
     ctaText: string;
     ctaButton: string;
@@ -162,6 +182,7 @@ const en: Translations = {
     openMenu: 'Open menu',
     language: 'Language',
     home: 'Home',
+    blog: 'Blog',
   },
   theme: {
     switchToLight: 'Switch to light theme',
@@ -221,6 +242,25 @@ const en: Translations = {
     ctaText: 'Tell me about your task — I’ll suggest the scope of a first working version and an estimate.',
     ctaButton: 'Discuss the project',
     titleSuffix: 'POINTBREAK VexForge',
+  },
+  blog: {
+    indexTitle: 'Blog about custom development: costs, MVPs, CRMs, bots | POINTBREAK VexForge',
+    indexDescription:
+      'Practical articles for businesses that plan a website, bot, CRM or MVP: what drives the cost, how to choose, how to avoid overpaying.',
+    heading: 'Blog',
+    subheading: 'Straight answers to what clients ask before ordering development: cost, approach, ready-made or custom.',
+    readMore: 'Read the article',
+    published: 'Published',
+    updated: 'Updated',
+    contents: 'Contents',
+    faq: 'Questions and answers',
+    relatedServices: 'Related services',
+    relatedIdeas: 'Ready-to-start projects',
+    otherPosts: 'Other articles',
+    ctaHeading: 'Need a project like this?',
+    ctaText: 'Tell me about your task — I will suggest the scope of the first version and a cost estimate.',
+    ctaButton: 'Get in touch',
+    titleSuffix: 'POINTBREAK VexForge blog',
   },
   faq: {
     heading: 'Frequently asked questions',
@@ -345,6 +385,7 @@ const ru: Translations = {
     openMenu: 'Открыть меню',
     language: 'Язык',
     home: 'Главная',
+    blog: 'Блог',
   },
   theme: {
     switchToLight: 'Включить светлую тему',
@@ -404,6 +445,25 @@ const ru: Translations = {
     ctaText: 'Расскажите о задаче — предложу объём первой рабочей версии и оценку стоимости.',
     ctaButton: 'Обсудить проект',
     titleSuffix: 'POINTBREAK VexForge',
+  },
+  blog: {
+    indexTitle: 'Блог о разработке на заказ: стоимость, MVP, CRM, боты | POINTBREAK VexForge',
+    indexDescription:
+      'Практические статьи для бизнеса, который планирует сайт, бота, CRM или MVP: из чего складывается цена, как выбрать и не переплатить.',
+    heading: 'Блог',
+    subheading: 'Прямые ответы на то, что спрашивают перед заказом разработки: стоимость, подход, готовое решение или на заказ.',
+    readMore: 'Читать статью',
+    published: 'Опубликовано',
+    updated: 'Обновлено',
+    contents: 'Содержание',
+    faq: 'Вопросы и ответы',
+    relatedServices: 'Связанные услуги',
+    relatedIdeas: 'Готовые к старту проекты',
+    otherPosts: 'Другие статьи',
+    ctaHeading: 'Нужен такой проект?',
+    ctaText: 'Напишите мне — расскажите о задаче, и я предложу объём первой версии и оценку стоимости.',
+    ctaButton: 'Написать мне',
+    titleSuffix: 'блог POINTBREAK VexForge',
   },
   faq: {
     heading: 'Частые вопросы',

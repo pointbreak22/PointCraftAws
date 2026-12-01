@@ -25,6 +25,7 @@ export class SiteHeader {
   protected readonly locale = this.localeStore.locale;
   protected readonly t = this.localeStore.t;
   protected readonly home = this.localeStore.home;
+  protected readonly prefix = this.localeStore.prefix;
   protected readonly mobileMenuOpen = signal(false);
 
   private readonly url = toSignal(

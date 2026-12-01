@@ -10,6 +10,8 @@ const publicPages: Routes = [
   { path: 'services/:slug', loadComponent: () => import('./pages/service-page/service-page').then((m) => m.ServicePage) },
   { path: 'projects/:slug', loadComponent: () => import('./pages/project-page/project-page').then((m) => m.ProjectPage) },
   { path: 'ideas/:slug', loadComponent: () => import('./pages/idea-page/idea-page').then((m) => m.IdeaPage) },
+  { path: 'blog', loadComponent: () => import('./pages/blog-page/blog-page').then((m) => m.BlogPage) },
+  { path: 'blog/:slug', loadComponent: () => import('./pages/blog-post-page/blog-post-page').then((m) => m.BlogPostPage) },
   { path: '**', loadComponent: () => import('./pages/not-found/not-found').then((m) => m.NotFound) },
 ];
 
