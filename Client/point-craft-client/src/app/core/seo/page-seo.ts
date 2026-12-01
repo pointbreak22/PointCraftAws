@@ -175,13 +175,13 @@ const PROJECTS: Record<string, Record<Locale, PageSeo>> = {
   'artstil-advertising-store': {
     ru: {
       title: 'Кейс: интернет-магазин АРТстиль на Next.js и NestJS с обменом с 1С',
-      description: 'Замена WordPress-сайта рекламного агентства собственным магазином: корзина и заказы, заявки на услуги, 3 языка, 4 валюты и обмен с 1С.',
-      keywords: ['интернет-магазин с 1С', 'интеграция сайта с 1С', 'переезд с WordPress', 'Next.js', 'NestJS', 'интернет-магазин кейс'],
+      description: 'Магазин рекламного агентства на 2 000+ товаров и услуг вместо WordPress: корзина, заявки с макетами, 3 языка, 4 валюты и обмен с 1С.',
+      keywords: ['интернет-магазин с 1С', 'интеграция сайта с 1С', 'переезд с WordPress', 'сайт рекламного агентства', 'Next.js', 'NestJS', 'интернет-магазин кейс'],
     },
     en: {
       title: 'Case study: ARTstil online store on Next.js & NestJS with 1C sync',
-      description: "Replacing an advertising agency's WordPress site with a custom store: cart and orders, service leads, 3 languages, 4 currencies and 1C sync.",
-      keywords: ['online store with 1C integration', 'WordPress migration', 'Next.js', 'NestJS', 'e-commerce case study'],
+      description: "A custom store for an advertising agency, replacing WordPress: 2,000+ products and services, cart, leads with file uploads, 3 languages, 4 currencies, 1C sync.",
+      keywords: ['online store with 1C integration', 'WordPress migration', 'advertising agency website', 'Next.js', 'NestJS', 'e-commerce case study'],
     },
   },
 };

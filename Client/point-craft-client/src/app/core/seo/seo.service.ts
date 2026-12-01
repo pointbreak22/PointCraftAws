@@ -5,6 +5,7 @@ import { Locale } from '../../interfaces/locale';
 import { localizePath } from '../../shared/locale-path';
 import { LocaleStore } from '../../stores/locale.store';
 import {
+  CONTACT_PHONE,
   GITHUB_URL,
   OG_IMAGE,
   OG_IMAGE_SIZE,
@@ -90,6 +91,13 @@ export class SeoService {
       image: SITE_LOGO,
       description: this.localeStore.t().seo.organizationDescription,
       sameAs: [GITHUB_URL],
+      telephone: CONTACT_PHONE,
+      contactPoint: {
+        '@type': 'ContactPoint',
+        telephone: CONTACT_PHONE,
+        contactType: 'customer service',
+        availableLanguage: ['ru', 'en'],
+      },
       areaServed: 'Worldwide',
       availableLanguage: ['ru', 'en'],
       knowsAbout: [

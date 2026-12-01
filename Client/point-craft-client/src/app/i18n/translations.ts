@@ -129,6 +129,12 @@ export interface Translations {
   footer: {
     tagline: string;
   };
+  quickContact: {
+    open: string;
+    close: string;
+    call: string;
+    direct: string;
+  };
 }
 
 const en: Translations = {
@@ -306,6 +312,12 @@ const en: Translations = {
   footer: {
     tagline: 'POINTBREAK VexForge Lab. Web services, real-time and desktop apps.',
   },
+  quickContact: {
+    open: 'Contact me directly',
+    close: 'Close contacts',
+    call: 'Call',
+    direct: 'Or message me directly:',
+  },
 };
 
 const ru: Translations = {
@@ -482,6 +494,12 @@ const ru: Translations = {
   },
   footer: {
     tagline: 'POINTBREAK VexForge Lab. Веб-сервисы, real-time и десктоп-приложения.',
+  },
+  quickContact: {
+    open: 'Связаться напрямую',
+    close: 'Закрыть контакты',
+    call: 'Позвонить',
+    direct: 'Или напишите напрямую:',
   },
 };
 
