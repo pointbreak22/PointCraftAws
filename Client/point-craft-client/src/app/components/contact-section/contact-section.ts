@@ -3,6 +3,7 @@ import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angula
 import { AnalyticsService } from '../../core/analytics/analytics.service';
 import { Icon } from '../icon/icon';
 import { ContactService } from '../../services/contact.service';
+import { CONTACT_LINKS, CONTACT_PHONE_DISPLAY } from '../../core/seo/site';
 import { ContentStore } from '../../stores/content.store';
 import { LocaleStore } from '../../stores/locale.store';
 import { RevealOnScroll } from '../../shared/reveal-on-scroll.directive';
@@ -20,6 +21,8 @@ export class ContactSection {
   private readonly analytics = inject(AnalyticsService);
   protected readonly contentStore = inject(ContentStore);
   protected readonly t = inject(LocaleStore).t;
+  protected readonly links = CONTACT_LINKS;
+  protected readonly phoneDisplay = CONTACT_PHONE_DISPLAY;
 
   protected readonly submitting = signal(false);
   protected readonly submitted = signal(false);
