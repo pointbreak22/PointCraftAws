@@ -50,11 +50,11 @@ public class SeoController(
     // Design section (/design/:slug), static in the client (src/app/i18n/design-services.ts) — keep in sync.
     private static readonly string[] DesignSlugs =
     [
+        "graphic-design",
         "web-design",
         "ui-ux-design",
         "logo-branding",
         "marketplace-design",
-        "graphic-design",
         "social-media-design",
         "presentation-design",
         "packaging-design",

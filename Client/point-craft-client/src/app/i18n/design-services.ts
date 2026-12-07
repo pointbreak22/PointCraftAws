@@ -18,8 +18,26 @@ export interface DesignService {
 // The design section (/design, /design/:slug) is static content, not CMS — it has nothing in common
 // with the development services in the database, so the two sections never mix. Long page texts live
 // in design-service-details.ts (lazy). Sitemap slugs: SeoController.DesignSlugs — keep both in sync.
-// Order = rough demand on freelance marketplaces and in search, most requested first.
+// Order: graphic design first (the owner's priority), the rest by demand on freelance marketplaces and in search.
 export const DESIGN_SERVICES: DesignService[] = [
+  {
+    slug: 'graphic-design',
+    icon: 'palette',
+    text: {
+      ru: {
+        title: 'Графический дизайн и полиграфия',
+        description: 'Баннеры, листовки, буклеты, каталоги, меню и наружная реклама — макеты, готовые к печати и публикации.',
+        features: ['Баннеры для сайта и рекламы', 'Листовки, буклеты, каталоги, меню', 'Наружная реклама и вывески', 'Подготовка файлов к печати'],
+        audience: 'Магазины, кафе, мероприятия, бизнес',
+      },
+      en: {
+        title: 'Graphic design & print',
+        description: 'Banners, flyers, brochures, catalogs, menus and outdoor ads — layouts ready for print and publishing.',
+        features: ['Website and ad banners', 'Flyers, brochures, catalogs, menus', 'Outdoor ads and signage', 'Print-ready file preparation'],
+        audience: 'Shops, cafés, events, businesses',
+      },
+    },
+  },
   {
     slug: 'web-design',
     icon: 'layout',
@@ -89,24 +107,6 @@ export const DESIGN_SERVICES: DesignService[] = [
         description: 'Product card and infographic design for Amazon, Wildberries, Ozon and other marketplaces: images that sell and pass moderation.',
         features: ['Main image built for the click in search', 'Infographics with product benefits', 'Rich content and A+ pages', 'Marketplace requirements taken into account'],
         audience: 'Marketplace sellers and brands',
-      },
-    },
-  },
-  {
-    slug: 'graphic-design',
-    icon: 'palette',
-    text: {
-      ru: {
-        title: 'Графический дизайн и полиграфия',
-        description: 'Баннеры, листовки, буклеты, каталоги, меню и наружная реклама — макеты, готовые к печати и публикации.',
-        features: ['Баннеры для сайта и рекламы', 'Листовки, буклеты, каталоги, меню', 'Наружная реклама и вывески', 'Подготовка файлов к печати'],
-        audience: 'Магазины, кафе, мероприятия, бизнес',
-      },
-      en: {
-        title: 'Graphic design & print',
-        description: 'Banners, flyers, brochures, catalogs, menus and outdoor ads — layouts ready for print and publishing.',
-        features: ['Website and ad banners', 'Flyers, brochures, catalogs, menus', 'Outdoor ads and signage', 'Print-ready file preparation'],
-        audience: 'Shops, cafés, events, businesses',
       },
     },
   },
