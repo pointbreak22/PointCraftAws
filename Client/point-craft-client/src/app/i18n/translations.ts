@@ -131,6 +131,55 @@ export interface Translations {
     notFoundText: string;
     backHome: string;
   };
+  /** The design section (/design, /design/:slug) — separate from the development pages. */
+  design: {
+    homeTitle: string;
+    homeDescription: string;
+    homeKeywords: string[];
+    titleSuffix: string;
+    crumb: string;
+    navServices: string;
+    navProcess: string;
+    navFaq: string;
+    heroBadge: string;
+    heroTitle: string;
+    heroSubtitle: string;
+    heroCtaPrimary: string;
+    heroCtaSecondary: string;
+    heroPoints: string[];
+    servicesHeading: string;
+    servicesSubheading: string;
+    more: string;
+    processHeading: string;
+    processSubheading: string;
+    processSteps: { title: string; description: string }[];
+    faqHeading: string;
+    faqSubheading: string;
+    faq: FaqItem[];
+    contactHeading: string;
+    contactSubheading: string;
+    contactServiceLabel: string;
+    contactMessageLabel: string;
+    /** Prefix of the service name sent with a request, so design requests stand out in the inbox. */
+    requestPrefix: string;
+    whatsIncluded: string;
+    deliverables: string;
+    forWhom: string;
+    otherServices: string;
+    ctaHeading: string;
+    ctaText: string;
+    ctaButton: string;
+    footerTagline: string;
+  };
+  /** Cross-link between the development and design sections (footer of every page). */
+  sectionSwitch: {
+    toDesignTitle: string;
+    toDesignText: string;
+    toDesignButton: string;
+    toDevTitle: string;
+    toDevText: string;
+    toDevButton: string;
+  };
   contact: {
     heading: string;
     subheading: string;
@@ -334,6 +383,63 @@ const en: Translations = {
     notFoundText: 'This page doesn’t exist or has moved.',
     backHome: 'Back to home',
   },
+  design: {
+    homeTitle: 'Design services: web, UI/UX, logo, branding, marketplace graphics',
+    homeDescription: 'Web and UI/UX design, logos and brand identity, marketplace product cards, social media, presentations and packaging. Figma mockups ready for development.',
+    homeKeywords: ['design services', 'web design', 'UI/UX design', 'logo design', 'brand identity', 'graphic design', 'marketplace infographics', 'presentation design', 'packaging design', 'freelance designer'],
+    titleSuffix: 'Design — POINTBREAK VexForge Lab',
+    crumb: 'Design',
+    navServices: 'Services',
+    navProcess: 'Process',
+    navFaq: 'FAQ',
+    heroBadge: 'Design studio · taking new projects',
+    heroTitle: 'Design that makes your business easy to choose',
+    heroSubtitle: 'Websites and apps, logos and brand identity, marketplace product cards, social media, presentations and packaging — from the first sketch to files ready for development or print.',
+    heroCtaPrimary: 'Order design',
+    heroCtaSecondary: 'See services',
+    heroPoints: ['Figma source files', 'Responsive layouts', 'Revisions included', 'Print- and dev-ready files'],
+    servicesHeading: 'Design services',
+    servicesSubheading: 'Pick what you need — or describe the task and I will suggest the right format.',
+    more: 'Learn more',
+    processHeading: 'How we work',
+    processSubheading: 'Clear stages, so you always know what happens next.',
+    processSteps: [
+      { title: 'Brief', description: 'We discuss the task, audience, competitors and references you like.' },
+      { title: 'Concepts', description: 'Prototype or several design directions to choose from.' },
+      { title: 'Design', description: 'The chosen direction is worked out in detail, with revisions along the way.' },
+      { title: 'Handoff', description: 'Source files, exports, guidelines — everything needed for development or print.' },
+    ],
+    faqHeading: 'Design FAQ',
+    faqSubheading: 'Answers to what people usually ask before ordering design.',
+    faq: [
+      { question: 'How long does a design project take?', answer: 'It depends on the scope and the number of revisions. A single banner or product card can be quick, a full brand identity or app design takes longer — I give a realistic estimate after the brief.' },
+      { question: 'How many revisions are included?', answer: 'Revisions are part of the work: we agree on the number of rounds in advance, and small edits within the agreed direction are always included.' },
+      { question: 'What files will I get?', answer: 'Figma (or other) source files plus exports in the formats you need: SVG, PNG, PDF, print-ready files with bleed, and editable templates where it makes sense.' },
+      { question: 'Can you also build the website or app?', answer: 'Yes. Development is a separate section of this site — the design can go straight into development without losing anything in translation.' },
+      { question: 'How much does design cost?', answer: 'The price depends on the brief: the number of pages, screens or items and the level of detail. Describe the task in the form below and I will reply with an estimate.' },
+    ],
+    contactHeading: 'Let’s discuss your design',
+    contactSubheading: 'Tell me what you need — I will reply with an estimate and suggestions.',
+    contactServiceLabel: 'Design service',
+    contactMessageLabel: 'What should be designed',
+    requestPrefix: 'Design',
+    whatsIncluded: 'What’s included',
+    deliverables: 'What you get',
+    forWhom: 'Who it’s for',
+    otherServices: 'Other design services',
+    ctaHeading: 'Need this design?',
+    ctaText: 'Describe the task — I will reply with an estimate and suggestions.',
+    ctaButton: 'Order design',
+    footerTagline: 'POINTBREAK VexForge Lab. Web, UI/UX, brand and graphic design.',
+  },
+  sectionSwitch: {
+    toDesignTitle: 'Need design?',
+    toDesignText: 'Websites, UI/UX, logos, marketplace cards, social media and more — in a separate design section.',
+    toDesignButton: 'Go to design services',
+    toDevTitle: 'Need development?',
+    toDevText: 'Web services, SaaS, marketplaces, real-time, desktop and mobile apps — in the development section.',
+    toDevButton: 'Go to development services',
+  },
   contact: {
     heading: "Let's discuss your project",
     subheading: "Tell us what you need — we'll reply with a timeline and cost estimate.",
@@ -536,6 +642,63 @@ const ru: Translations = {
     notFoundTitle: 'Страница не найдена',
     notFoundText: 'Такой страницы нет или она переехала.',
     backHome: 'На главную',
+  },
+  design: {
+    homeTitle: 'Услуги дизайна: веб-дизайн, UI/UX, логотип, фирменный стиль, карточки для маркетплейсов',
+    homeDescription: 'Веб- и UI/UX-дизайн, логотип и фирменный стиль, карточки для маркетплейсов, оформление соцсетей, презентации и упаковка. Макеты в Figma, готовые к разработке.',
+    homeKeywords: ['услуги дизайна', 'веб-дизайн', 'UI/UX дизайн', 'разработка логотипа', 'фирменный стиль', 'графический дизайн', 'дизайн карточек для маркетплейсов', 'дизайн презентаций', 'дизайн упаковки', 'дизайнер на заказ'],
+    titleSuffix: 'Дизайн — POINTBREAK VexForge Lab',
+    crumb: 'Дизайн',
+    navServices: 'Услуги',
+    navProcess: 'Процесс',
+    navFaq: 'Вопросы',
+    heroBadge: 'Студия дизайна · беру новые проекты',
+    heroTitle: 'Дизайн, с которым ваш бизнес легко выбрать',
+    heroSubtitle: 'Сайты и приложения, логотип и фирменный стиль, карточки для маркетплейсов, соцсети, презентации и упаковка — от первого эскиза до файлов, готовых к разработке или печати.',
+    heroCtaPrimary: 'Заказать дизайн',
+    heroCtaSecondary: 'Смотреть услуги',
+    heroPoints: ['Исходники в Figma', 'Адаптивные макеты', 'Правки включены', 'Файлы для разработки и печати'],
+    servicesHeading: 'Услуги дизайна',
+    servicesSubheading: 'Выберите, что нужно, — или опишите задачу, и я подскажу подходящий формат.',
+    more: 'Подробнее',
+    processHeading: 'Как проходит работа',
+    processSubheading: 'Понятные этапы — вы всегда знаете, что будет дальше.',
+    processSteps: [
+      { title: 'Бриф', description: 'Обсуждаем задачу, аудиторию, конкурентов и референсы, которые вам нравятся.' },
+      { title: 'Концепции', description: 'Прототип или несколько направлений дизайна на выбор.' },
+      { title: 'Дизайн', description: 'Прорабатываю выбранное направление в деталях, правки — по ходу работы.' },
+      { title: 'Передача', description: 'Исходники, экспорт, гайдлайны — всё для разработки или печати.' },
+    ],
+    faqHeading: 'Частые вопросы о дизайне',
+    faqSubheading: 'Ответы на то, что обычно спрашивают перед заказом дизайна.',
+    faq: [
+      { question: 'Сколько времени занимает дизайн?', answer: 'Зависит от объёма и количества правок. Один баннер или карточку товара можно сделать быстро, полный фирменный стиль или дизайн приложения — дольше. Реальную оценку даю после брифа.' },
+      { question: 'Сколько правок входит в работу?', answer: 'Правки — часть работы: количество кругов согласуем заранее, а мелкие доработки в рамках выбранного направления всегда включены.' },
+      { question: 'Какие файлы я получу?', answer: 'Исходники в Figma (или другой программе) и экспорт в нужных форматах: SVG, PNG, PDF, файлы для печати с вылетами, редактируемые шаблоны там, где это уместно.' },
+      { question: 'Можно потом сделать по дизайну сайт или приложение?', answer: 'Да. Разработка — отдельный раздел этого сайта: дизайн можно сразу передать в разработку без потерь на стыке.' },
+      { question: 'Сколько стоит дизайн?', answer: 'Стоимость зависит от ТЗ: количества страниц, экранов или позиций и глубины проработки. Опишите задачу в форме ниже — пришлю оценку.' },
+    ],
+    contactHeading: 'Обсудим ваш дизайн',
+    contactSubheading: 'Расскажите, что нужно, — отвечу с оценкой и предложениями.',
+    contactServiceLabel: 'Услуга дизайна',
+    contactMessageLabel: 'Что нужно задизайнить',
+    requestPrefix: 'Дизайн',
+    whatsIncluded: 'Что входит',
+    deliverables: 'Что вы получите',
+    forWhom: 'Для кого',
+    otherServices: 'Другие услуги дизайна',
+    ctaHeading: 'Нужен такой дизайн?',
+    ctaText: 'Опишите задачу — отвечу с оценкой и предложениями.',
+    ctaButton: 'Заказать дизайн',
+    footerTagline: 'POINTBREAK VexForge Lab. Веб-, UI/UX-, бренд- и графический дизайн.',
+  },
+  sectionSwitch: {
+    toDesignTitle: 'Нужен дизайн?',
+    toDesignText: 'Сайты, UI/UX, логотипы, карточки для маркетплейсов, соцсети и другое — в отдельном разделе дизайна.',
+    toDesignButton: 'Перейти к услугам дизайна',
+    toDevTitle: 'Нужна разработка?',
+    toDevText: 'Веб-сервисы, SaaS, маркетплейсы, real-time, десктоп и мобильные приложения — в разделе программирования.',
+    toDevButton: 'Перейти к услугам разработки',
   },
   contact: {
     heading: 'Обсудим ваш проект',

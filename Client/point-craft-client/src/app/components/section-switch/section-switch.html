@@ -1,0 +1,21 @@
+@let v = view();
+<aside class="mx-auto mb-12 max-w-6xl sm:mb-14" [attr.aria-label]="v.title">
+  <a
+    [routerLink]="v.link"
+    class="group flex flex-col items-start gap-4 rounded-2xl border border-border bg-surface p-5 transition
+           hover:border-accent-500/40 hover:shadow-lg hover:shadow-accent-500/10 focus-visible:outline-none
+           focus-visible:ring-2 focus-visible:ring-accent-500 sm:flex-row sm:items-center sm:p-6"
+  >
+    <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-accent-500 to-accent2-500 shadow-lg shadow-accent-500/25">
+      <svg [appIcon]="v.icon" class="h-5 w-5 text-white"></svg>
+    </span>
+    <span class="flex-1">
+      <span class="block text-base font-bold text-foreground sm:text-lg">{{ v.title }}</span>
+      <span class="mt-1 block text-sm text-muted-foreground">{{ v.text }}</span>
+    </span>
+    <span class="flex shrink-0 items-center gap-1 text-sm font-semibold text-accent-500 transition group-hover:gap-2">
+      {{ v.button }}
+      <svg appIcon="arrow-right" class="h-4 w-4"></svg>
+    </span>
+  </a>
+</aside>

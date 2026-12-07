@@ -1,7 +1,13 @@
 <footer class="divider-glow relative isolate overflow-hidden bg-background px-4 pb-10 pt-14 sm:px-6 sm:pt-16">
-  <div class="mx-auto grid max-w-6xl grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1fr_1fr_1fr]">
+  <app-section-switch [section]="section()" />
+
+  <div
+    [class]="isDesign()
+      ? 'mx-auto grid max-w-6xl grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-[1.2fr_2fr]'
+      : 'mx-auto grid max-w-6xl grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1fr_1fr_1fr]'"
+  >
     <div>
-      <a [routerLink]="home()" class="inline-flex items-center gap-2 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500">
+      <a [routerLink]="logoLink()" class="inline-flex items-center gap-2 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500">
         <img ngSrc="logo-96.png" width="96" height="96" alt="" class="h-7 w-7 rounded-lg" />
         <span class="flex items-center gap-1.5 font-display text-sm font-extrabold uppercase leading-none tracking-[0.06em] text-foreground">
           <span>POINTBREAK</span>
@@ -12,7 +18,7 @@
           >Lab</span>
         </span>
       </a>
-      <p class="mt-3 max-w-xs text-sm text-muted-foreground">{{ t().seo.organizationDescription }}</p>
+      <p class="mt-3 max-w-xs text-sm text-muted-foreground">{{ isDesign() ? t().design.heroSubtitle : t().seo.organizationDescription }}</p>
       <a
         [href]="githubUrl"
         target="_blank"
@@ -36,6 +42,22 @@
     </div>
     </div>
 
+    @if (isDesign()) {
+      <nav [attr.aria-label]="t().design.servicesHeading">
+        <h2 class="text-xs font-semibold uppercase tracking-wide text-faint-foreground">
+          <a [routerLink]="prefix() + '/design'" class="rounded transition hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500">{{ t().design.servicesHeading }}</a>
+        </h2>
+        <ul class="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
+          @for (service of designServices(); track service.slug) {
+            <li>
+              <a [routerLink]="prefix() + '/design/' + service.slug" class="rounded text-sm text-muted-foreground transition hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500">
+                {{ service.title }}
+              </a>
+            </li>
+          }
+        </ul>
+      </nav>
+    } @else {
     @if (contentStore.services().length) {
       <nav [attr.aria-label]="t().nav.services">
         <h2 class="text-xs font-semibold uppercase tracking-wide text-faint-foreground">{{ t().nav.services }}</h2>
@@ -93,6 +115,7 @@
         }
       </ul>
     </nav>
+    }
   </div>
 
   <p
@@ -103,7 +126,7 @@
   </p>
 
   <div class="relative mx-auto flex max-w-6xl items-center justify-between gap-3 border-t border-border pt-6">
-    <p class="text-xs text-faint-foreground">© {{ year }} {{ t().footer.tagline }}</p>
+    <p class="text-xs text-faint-foreground">© {{ year }} {{ isDesign() ? t().design.footerTagline : t().footer.tagline }}</p>
     <a
       routerLink="/login"
       aria-label="Admin login"
