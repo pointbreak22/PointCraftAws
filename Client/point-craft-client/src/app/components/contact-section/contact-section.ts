@@ -1,9 +1,10 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { AnalyticsService } from '../../core/analytics/analytics.service';
 import { Icon } from '../icon/icon';
 import { ContactService } from '../../services/contact.service';
 import { CONTACT_LINKS, CONTACT_PHONE_DISPLAY } from '../../core/seo/site';
+import { DESIGN_SERVICES } from '../../i18n/design-services';
 import { ContentStore } from '../../stores/content.store';
 import { LocaleStore } from '../../stores/locale.store';
 import { RevealOnScroll } from '../../shared/reveal-on-scroll.directive';
@@ -20,7 +21,38 @@ export class ContactSection {
   private readonly contactService = inject(ContactService);
   private readonly analytics = inject(AnalyticsService);
   protected readonly contentStore = inject(ContentStore);
-  protected readonly t = inject(LocaleStore).t;
+  private readonly localeStore = inject(LocaleStore);
+  protected readonly t = this.localeStore.t;
+
+  /** 'design' on the design pages: design headings and only design services in the dropdown. */
+  readonly variant = input<'dev' | 'design'>('dev');
+
+  protected readonly view = computed(() => {
+    const t = this.t();
+    if (this.variant() === 'design') {
+      const locale = this.localeStore.locale();
+      return {
+        heading: t.design.contactHeading,
+        subheading: t.design.contactSubheading,
+        badge: t.design.heroCtaPrimary,
+        projectTypeLabel: t.design.contactServiceLabel,
+        messageLabel: t.design.contactMessageLabel,
+        // Sent as "Дизайн: …" so a design request is told apart from a development one in the inbox.
+        options: DESIGN_SERVICES.map((service) => {
+          const title = service.text[locale].title;
+          return { id: service.slug, label: title, value: `${t.design.requestPrefix}: ${title}` };
+        }),
+      };
+    }
+    return {
+      heading: t.contact.heading,
+      subheading: t.contact.subheading,
+      badge: t.nav.discussProject,
+      projectTypeLabel: t.contact.projectTypeLabel,
+      messageLabel: t.contact.messageLabel,
+      options: this.contentStore.services().map((service) => ({ id: service.id, label: service.title, value: service.title })),
+    };
+  });
   protected readonly links = CONTACT_LINKS;
   protected readonly phoneDisplay = CONTACT_PHONE_DISPLAY;
 
@@ -44,7 +76,11 @@ export class ContactSection {
     }
 
     this.submitting.set(true);
-    this.contactService.send(this.form.getRawValue()).subscribe(() => {
+    const request = this.form.getRawValue();
+    // A design request with no service picked is still marked as design.
+    if (this.variant() === 'design' && !request.projectType) request.projectType = this.t().design.requestPrefix;
+
+    this.contactService.send(request).subscribe(() => {
       this.submitting.set(false);
       this.submitted.set(true);
       this.analytics.reachGoal('contact_form_submit');

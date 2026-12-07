@@ -47,6 +47,19 @@ public class SeoController(
         "custom-crm-vs-ready-made",
     ];
 
+    // Design section (/design/:slug), static in the client (src/app/i18n/design-services.ts) — keep in sync.
+    private static readonly string[] DesignSlugs =
+    [
+        "web-design",
+        "ui-ux-design",
+        "logo-branding",
+        "marketplace-design",
+        "graphic-design",
+        "social-media-design",
+        "presentation-design",
+        "packaging-design",
+    ];
+
     [HttpGet("sitemap.xml")]
     public async Task<IActionResult> GetSitemap(CancellationToken cancellationToken)
     {
@@ -60,6 +73,8 @@ public class SeoController(
             .Where(x => x.Slug.Length > 0)
             .Select(x => ($"/projects/{x.Slug}", "0.7")));
         paths.AddRange(IdeaSlugs.Select(slug => ($"/ideas/{slug}", "0.7")));
+        paths.Add(("/design", "0.9"));
+        paths.AddRange(DesignSlugs.Select(slug => ($"/design/{slug}", "0.8")));
         paths.Add(("/blog", "0.6"));
         paths.AddRange(BlogSlugs.Select(slug => ($"/blog/{slug}", "0.7")));
 

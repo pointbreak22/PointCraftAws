@@ -1,5 +1,5 @@
 import { NgOptimizedImage } from '@angular/common';
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink } from '@angular/router';
 import { filter, map } from 'rxjs';
@@ -28,6 +28,12 @@ export class SiteHeader {
   protected readonly prefix = this.localeStore.prefix;
   protected readonly mobileMenuOpen = signal(false);
 
+  /** Which part of the site this page belongs to: development (default) or design. They share no links. */
+  readonly section = input<'dev' | 'design'>('dev');
+  protected readonly isDesign = computed(() => this.section() === 'design');
+  /** Where the logo, section links and the contact button point: the dev home or the /design page. */
+  protected readonly sectionHome = computed(() => (this.isDesign() ? this.prefix() + '/design' : this.home()));
+
   private readonly url = toSignal(
     this.router.events.pipe(
       filter((event) => event instanceof NavigationEnd),
@@ -42,12 +48,24 @@ export class SiteHeader {
     return LOCALE_OPTIONS.map((option) => ({ ...option, href: localizePath(path, option.id) }));
   });
 
-  protected readonly navLinks = [
+  private readonly devLinks = [
     { fragment: 'services', key: 'services' as const },
     { fragment: 'stack', key: 'stack' as const },
     { fragment: 'cases', key: 'cases' as const },
     { fragment: 'faq', key: 'faq' as const },
   ];
+
+  protected readonly navLinks = computed(() => {
+    const t = this.t();
+    if (this.isDesign()) {
+      return [
+        { fragment: 'services', label: t.design.navServices },
+        { fragment: 'process', label: t.design.navProcess },
+        { fragment: 'faq', label: t.design.navFaq },
+      ];
+    }
+    return this.devLinks.map((link) => ({ fragment: link.fragment, label: t.nav[link.key] }));
+  });
 
   toggleTheme(): void {
     this.themeStore.setTheme(this.theme() === 'dark' ? 'light' : 'dark');

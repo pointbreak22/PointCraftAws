@@ -102,6 +102,7 @@ export class SeoService {
       areaServed: 'Worldwide',
       availableLanguage: ['ru', 'en'],
       knowsAbout: [
+        'Web design', 'UI/UX design', 'Logo design', 'Brand identity', 'Graphic design', 'Presentation design', 'Packaging design',
         'Web development', 'SaaS', 'Marketplaces', 'E-commerce', 'Real-time applications', 'SignalR', 'WebRTC',
         'Desktop applications', 'Avalonia', 'WPF', '.NET MAUI', 'Mobile applications', 'React Native', 'Flutter',
         '.NET', 'ASP.NET Core', 'Angular', 'React', 'Next.js', 'Vue', 'Node.js', 'NestJS', 'PostgreSQL', 'SSR', 'SEO',
