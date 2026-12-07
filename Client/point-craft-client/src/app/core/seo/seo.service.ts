@@ -9,6 +9,7 @@ import {
   CONTACT_PHONE,
   GITHUB_URL,
   OG_IMAGE,
+  OG_IMAGE_DESIGN,
   OG_IMAGE_SIZE,
   ORGANIZATION_ID,
   SITE_ALTERNATE_NAMES,
@@ -28,6 +29,8 @@ export interface SeoData {
   /** Page-specific schema.org nodes, merged into one @graph with the organization node. */
   jsonLd?: object[];
   noindex?: boolean;
+  /** Which link-preview card to show: the development one (default) or the design one. */
+  section?: 'dev' | 'design';
 }
 
 const OG_LOCALE: Record<Locale, string> = { ru: 'ru_RU', en: 'en_US' };
@@ -46,6 +49,8 @@ export class SeoService {
   update(data: SeoData): void {
     const locale = this.localeStore.locale();
     const url = SITE_URL + localizePath(data.path, locale);
+    const isDesign = data.section === 'design';
+    const ogImage = (isDesign ? OG_IMAGE_DESIGN : OG_IMAGE)[locale];
 
     this.title.setTitle(data.title);
     this.meta.updateTag({ name: 'description', content: data.description });
@@ -58,16 +63,16 @@ export class SeoService {
     this.meta.updateTag({ property: 'og:url', content: url });
     this.meta.updateTag({ property: 'og:title', content: data.title });
     this.meta.updateTag({ property: 'og:description', content: data.description });
-    this.meta.updateTag({ property: 'og:image', content: OG_IMAGE[locale] });
+    this.meta.updateTag({ property: 'og:image', content: ogImage });
     this.meta.updateTag({ property: 'og:image:width', content: String(OG_IMAGE_SIZE.width) });
     this.meta.updateTag({ property: 'og:image:height', content: String(OG_IMAGE_SIZE.height) });
-    this.meta.updateTag({ property: 'og:image:alt', content: `${SITE_NAME} — ${this.localeStore.t().seo.organizationDescription}` });
+    this.meta.updateTag({ property: 'og:image:alt', content: `${SITE_NAME} — ${isDesign ? this.localeStore.t().design.footerTagline : this.localeStore.t().seo.organizationDescription}` });
     this.meta.updateTag({ property: 'og:locale', content: OG_LOCALE[locale] });
     this.meta.updateTag({ property: 'og:locale:alternate', content: OG_LOCALE[locale === 'ru' ? 'en' : 'ru'] });
     this.meta.updateTag({ name: 'twitter:card', content: 'summary_large_image' });
     this.meta.updateTag({ name: 'twitter:title', content: data.title });
     this.meta.updateTag({ name: 'twitter:description', content: data.description });
-    this.meta.updateTag({ name: 'twitter:image', content: OG_IMAGE[locale] });
+    this.meta.updateTag({ name: 'twitter:image', content: ogImage });
 
     this.setLink('canonical', null, data.noindex ? null : url);
     for (const alternate of LOCALES) {

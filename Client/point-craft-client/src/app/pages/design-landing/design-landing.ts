@@ -46,6 +46,7 @@ export class DesignLanding {
         title: t.design.homeTitle,
         description: t.design.homeDescription,
         path,
+        section: 'design',
         keywords: [...t.design.homeKeywords, ...BRAND_KEYWORDS.slice(0, 2)],
         jsonLd: [
           {

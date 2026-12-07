@@ -58,7 +58,7 @@ export class DesignServicePage {
 
       if (!service) {
         if (this.responseInit) this.responseInit.status = 404;
-        this.seo.update({ title: t.detail.notFoundTitle, description: t.detail.notFoundText, path, noindex: true });
+        this.seo.update({ title: t.detail.notFoundTitle, description: t.detail.notFoundText, path, noindex: true, section: 'design' });
         return;
       }
 
@@ -69,6 +69,7 @@ export class DesignServicePage {
         description: service.seoDescription,
         keywords: service.keywords,
         path,
+        section: 'design',
         jsonLd: [
           {
             '@type': 'Service',
