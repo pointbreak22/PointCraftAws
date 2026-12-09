@@ -16,6 +16,7 @@ namespace WebAPI.SeedData;
 //   revision 5 — tech stack: NestJS, wider Desktop, more technologies, Mobile/AI/Integrations cards.
 //   revision 6 — the "MVP launch in 3–6 weeks" trust point no longer promises a fixed timeline.
 //   revision 7 — the ARTstil case study gets its live site link and a fuller write-up.
+//   revision 8 — the "Website support & ongoing development" service, appended after the others.
 //
 // A table is only rewritten when it's empty or still holds exactly the original seed (matched
 // by English title); anything the admin added or renamed is kept and just gets a slug.
@@ -27,6 +28,7 @@ public static partial class ContentSeeder
     private const int TechStackExpansionRevision = 5;
     private const int MvpTrustPointRevision = 6;
     private const int ArtstilLiveSiteRevision = 7;
+    private const int SupportServiceRevision = 8;
     private static readonly string[] BackendLanguages = ["Python (Django / Flask)", "Java (Spring Boot)"];
 
     // English titles of the content seeded before the relaunch (revision 1, never recorded as a
@@ -83,6 +85,13 @@ public static partial class ContentSeeder
             db.AppliedContentRevisions.Add(new AppliedContentRevision { Revision = ArtstilLiveSiteRevision, AppliedAtUtc = DateTime.UtcNow });
             await db.SaveChangesAsync(cancellationToken);
         }
+
+        if (!applied.Contains(SupportServiceRevision))
+        {
+            await AddSupportServiceAsync(db, logger, cancellationToken);
+            db.AppliedContentRevisions.Add(new AppliedContentRevision { Revision = SupportServiceRevision, AppliedAtUtc = DateTime.UtcNow });
+            await db.SaveChangesAsync(cancellationToken);
+        }
     }
 
     // The live link is added unless the admin already set one; the texts and results are only
@@ -124,6 +133,21 @@ public static partial class ContentSeeder
 
     private const string MvpTrustPointEn = "MVP on a tight timeline";
     private const string MvpTrustPointRu = "MVP в сжатые сроки";
+
+    // Goes after the admin's current services; skipped if the admin already made one with this slug.
+    private static async Task AddSupportServiceAsync(ApplicationDbContext db, ILogger logger, CancellationToken cancellationToken)
+    {
+        if (await db.SiteServices.AnyAsync(x => x.Slug == SupportService.Slug, cancellationToken))
+        {
+            logger.LogInformation("Content revision {Revision}: service {Slug} already exists, kept as is.", SupportServiceRevision, SupportService.Slug);
+            return;
+        }
+
+        var service = SupportService.Create();
+        service.Id = Guid.NewGuid();
+        service.SortOrder = (await db.SiteServices.MaxAsync(x => (int?)x.SortOrder, cancellationToken) ?? 0) + 1;
+        db.SiteServices.Add(service);
+    }
 
     // Goes after the admin's current case studies; skipped if the admin already made one with this slug.
     private static async Task AddArtstilCaseStudyAsync(ApplicationDbContext db, ILogger logger, CancellationToken cancellationToken)

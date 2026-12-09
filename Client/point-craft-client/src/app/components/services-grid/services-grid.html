@@ -13,9 +13,10 @@
     </div>
 
     <div class="mt-10 sm:mt-14 grid grid-cols-1 gap-6 md:grid-cols-2">
-      @for (service of contentStore.services(); track service.id; let i = $index) {
+      @for (service of contentStore.services(); track service.id; let i = $index, last = $last) {
         <article
           [appRevealOnScroll]="(i % 2) * 100"
+          [class.md:col-span-2]="last && i % 2 === 0"
           appSpotlight
           class="surface-card tilt group relative flex flex-col rounded-2xl border border-border bg-surface p-5 transition duration-300 sm:p-7
                  card-glow motion-safe:hover:-translate-y-1 hover:border-transparent hover:shadow-2xl hover:shadow-accent-500/10"

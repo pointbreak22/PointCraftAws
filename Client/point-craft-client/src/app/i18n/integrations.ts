@@ -67,5 +67,6 @@ export const SERVICE_INTEGRATIONS: Record<string, string[]> = {
   'automation-parsing': ['1c', 'amocrm', 'bitrix24', 'googlesheets', 'telegram', 'wildberries', 'ozon', 'n8n', 'openai', 'anthropic'],
   'legacy-migration': ['laravel', 'php', 'wordpress', 'postgresql', 'dotnet', 'angular'],
   'seo-performance': ['googlesearchconsole', 'yandexwebmaster', 'googleanalytics', 'yandexmetrica', 'googletagmanager', 'cloudflare'],
+  'support-maintenance': ['githubactions', 'docker', 'sentry', 'grafana', 'cloudflare', 'wordpress', 'laravel', 'dotnet'],
   'devops-cloud': ['docker', 'githubactions', 'azure', 'aws', 'kubernetes', 'nginx', 'caddy', 'cloudflare', 'grafana', 'sentry'],
 };

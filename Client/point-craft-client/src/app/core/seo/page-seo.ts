@@ -97,6 +97,18 @@ const SERVICES: Record<string, Record<Locale, PageSeo>> = {
       keywords: ['technical SEO audit', 'website speed optimization', 'PageSpeed', 'Core Web Vitals', 'SSR SEO'],
     },
   },
+  'support-maintenance': {
+    ru: {
+      title: 'Техническая поддержка и сопровождение сайта: обновления, ошибки, доработки',
+      description: 'Техподдержка сайтов и веб-сервисов: мониторинг, резервные копии, обновления и безопасность, исправление ошибок и доработки. Берём и чужие проекты.',
+      keywords: ['техническая поддержка сайта', 'сопровождение сайта', 'поддержка веб-сервиса', 'доработка сайта', 'обслуживание сайта', 'аудит сайта'],
+    },
+    en: {
+      title: 'Website support & maintenance: updates, bug fixes, new features',
+      description: 'Support for websites and web services: monitoring, backups, updates and security, bug fixes and improvements. We take over projects built by others too.',
+      keywords: ['website support', 'website maintenance', 'web application support', 'website bug fixes', 'ongoing website development'],
+    },
+  },
   'devops-cloud': {
     ru: {
       title: 'DevOps, CI/CD и деплой в AWS и Azure на Docker',
