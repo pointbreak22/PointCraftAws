@@ -20,7 +20,7 @@ export const PROJECT_IDEA_DETAILS: Record<string, Record<Locale, ProjectIdeaDeta
     ru: {
       intro: [
         'Telegram Mini App — это полноценное веб-приложение, которое открывается внутри мессенджера. Клиенту не нужно скачивать приложение из стора или искать ваш сайт: он заходит в бота, листает каталог, оформляет заказ и оплачивает его в пару касаний.',
-        'Это один из самых частых запросов на фриланс-биржах: бизнес уже ведёт канал или чат в Telegram и хочет продавать там же, где живёт аудитория. Делаю Mini App вместе с ботом для уведомлений и админ-панелью для владельца.',
+        'Это один из самых частых запросов на фриланс-биржах: бизнес уже ведёт канал или чат в Telegram и хочет продавать там же, где живёт аудитория. Делаем Mini App вместе с ботом для уведомлений и админ-панелью для владельца.',
       ],
       features: [
         'Каталог товаров или услуг с фильтрами и корзиной',
@@ -46,7 +46,7 @@ export const PROJECT_IDEA_DETAILS: Record<string, Record<Locale, ProjectIdeaDeta
     en: {
       intro: [
         'A Telegram Mini App is a full web application that opens inside the messenger. Customers do not need to download anything or find your website: they open the bot, browse the catalog, place an order and pay in a couple of taps.',
-        'It is one of the most frequent requests on freelance marketplaces: the business already runs a Telegram channel or chat and wants to sell where its audience lives. I build the Mini App together with a notification bot and an admin panel for the owner.',
+        'It is one of the most frequent requests on freelance marketplaces: the business already runs a Telegram channel or chat and wants to sell where its audience lives. We build the Mini App together with a notification bot and an admin panel for the owner.',
       ],
       features: [
         'Product or service catalog with filters and a cart',
@@ -198,7 +198,7 @@ export const PROJECT_IDEA_DETAILS: Record<string, Record<Locale, ProjectIdeaDeta
     ru: {
       intro: [
         'Типичная картина: заказ приходит на сайт, менеджер переносит его в CRM, бухгалтер — в 1С, а остатки на маркетплейсах обновляют вручную раз в день. Каждое ручное действие — это время и ошибки, а несинхронные остатки приводят к отменам и штрафам.',
-        'Интеграции — самая частая задача в автоматизации, на биржах их заказывают постоянно. Делаю надёжный обмен с очередями и повторами: если одна из систем недоступна, данные не теряются, а дожидаются её.',
+        'Интеграции — самая частая задача в автоматизации, на биржах их заказывают постоянно. Делаем надёжный обмен с очередями и повторами: если одна из систем недоступна, данные не теряются, а дожидаются её.',
       ],
       features: [
         'Обмен заказами, остатками и ценами между сайтом и 1С',
@@ -217,7 +217,7 @@ export const PROJECT_IDEA_DETAILS: Record<string, Record<Locale, ProjectIdeaDeta
     en: {
       intro: [
         'A familiar picture: an order lands on the website, a manager re-enters it in the CRM, accounting types it into the ERP, and marketplace stock gets updated by hand once a day. Every manual step costs time and causes errors, and stale stock leads to cancellations and penalties.',
-        'Integrations are the most common automation job and are ordered on freelance marketplaces all the time. I build reliable sync with queues and retries: if one of the systems is down, data is not lost but waits for it to come back.',
+        'Integrations are the most common automation job and are ordered on freelance marketplaces all the time. We build reliable sync with queues and retries: if one of the systems is down, data is not lost but waits for it to come back.',
       ],
       features: [
         'Orders, stock and prices synced between your website and ERP/1C',
@@ -238,7 +238,7 @@ export const PROJECT_IDEA_DETAILS: Record<string, Record<Locale, ProjectIdeaDeta
     ru: {
       intro: [
         'Селлеры собирают отчёты из личных кабинетов вручную и сводят их в таблицах, чтобы понять, какой товар реально приносит прибыль после комиссий, логистики, хранения и рекламы. Чем больше артикулов и магазинов, тем дороже это ручное сведение.',
-        'Запросы «сделать аналитику для WB», «автоматизировать отчёты по Ozon», «следить за остатками на складах» — постоянный поток заказов от селлеров. Делаю внутренний сервис, который берёт данные через официальные API и показывает то, что важно именно вам.',
+        'Запросы «сделать аналитику для WB», «автоматизировать отчёты по Ozon», «следить за остатками на складах» — постоянный поток заказов от селлеров. Делаем внутренний сервис, который берёт данные через официальные API и показывает то, что важно именно вам.',
       ],
       features: [
         'Сбор продаж, заказов, возвратов и расходов через API Ozon и WB',
@@ -269,7 +269,7 @@ export const PROJECT_IDEA_DETAILS: Record<string, Record<Locale, ProjectIdeaDeta
     en: {
       intro: [
         'Sellers export reports from their seller accounts by hand and merge them in spreadsheets to see which product actually makes money after fees, logistics, storage and ads. The more SKUs and stores, the more that manual work costs.',
-        'Requests like “build analytics for my store”, “automate marketplace reports” or “track warehouse stock” come from sellers constantly. I build an internal service that pulls data through the official APIs and shows exactly what matters to you.',
+        'Requests like “build analytics for my store”, “automate marketplace reports” or “track warehouse stock” come from sellers constantly. We build an internal service that pulls data through the official APIs and shows exactly what matters to you.',
       ],
       features: [
         'Sales, orders, returns and costs pulled through marketplace APIs',
@@ -335,7 +335,7 @@ export const PROJECT_IDEA_DETAILS: Record<string, Record<Locale, ProjectIdeaDeta
     ru: {
       intro: [
         'Отслеживать цены конкурентов вручную долго и неточно, особенно если товаров сотни. Парсер обходит нужные сайты и маркетплейсы по расписанию, сопоставляет товары с вашими и показывает, где вы дороже или дешевле рынка.',
-        '«Нужен парсер» — один из самых массовых заказов на биржах. Делаю не одноразовый скрипт, а устойчивый сервис: расписание, прокси, обход защиты в рамках правил сайтов, повторы при сбоях и понятный результат для менеджера.',
+        '«Нужен парсер» — один из самых массовых заказов на биржах. Делаем не одноразовый скрипт, а устойчивый сервис: расписание, прокси, обход защиты в рамках правил сайтов, повторы при сбоях и понятный результат для менеджера.',
       ],
       features: [
         'Сбор цен, наличия, характеристик и отзывов',
@@ -354,7 +354,7 @@ export const PROJECT_IDEA_DETAILS: Record<string, Record<Locale, ProjectIdeaDeta
     en: {
       intro: [
         'Tracking competitor prices by hand is slow and inaccurate, especially with hundreds of products. A scraper visits the right websites and marketplaces on a schedule, matches products to yours and shows where you are above or below the market.',
-        '“I need a scraper” is one of the most frequent requests on freelance marketplaces. I build not a one-off script but a robust service: schedules, proxies, retries on failure and a clear result for the manager.',
+        '“I need a scraper” is one of the most frequent requests on freelance marketplaces. We build not a one-off script but a robust service: schedules, proxies, retries on failure and a clear result for the manager.',
       ],
       features: [
         'Prices, availability, specs and reviews',
@@ -415,7 +415,7 @@ export const PROJECT_IDEA_DETAILS: Record<string, Record<Locale, ProjectIdeaDeta
     ru: {
       intro: [
         'Руководитель каждую неделю ждёт отчёты, которые сотрудники вручную собирают из CRM, 1С, рекламных кабинетов и таблиц. Пока отчёт готов, данные уже устарели, а на сведение уходят часы.',
-        'Автоматизация отчётности и дашборды — одна из самых частых задач у малого бизнеса во всём мире. Подключаю ваши источники, считаю метрики по вашим правилам и показываю их там, где удобно: в веб-дашборде, в таблице или в Telegram.',
+        'Автоматизация отчётности и дашборды — одна из самых частых задач у малого бизнеса во всём мире. Подключаем ваши источники, считаем метрики по вашим правилам и показываем их там, где удобно: в веб-дашборде, в таблице или в Telegram.',
       ],
       features: [
         'Сбор данных из CRM, 1С, рекламы, маркетплейсов и таблиц',
@@ -441,7 +441,7 @@ export const PROJECT_IDEA_DETAILS: Record<string, Record<Locale, ProjectIdeaDeta
     en: {
       intro: [
         'Every week the owner waits for reports that staff assemble by hand from the CRM, accounting, ad accounts and spreadsheets. By the time a report is ready the data is stale, and assembling it takes hours.',
-        'Reporting automation and dashboards are among the most common small-business requests worldwide. I connect your sources, calculate metrics by your rules and show them where it is convenient: a web dashboard, a spreadsheet or Telegram.',
+        'Reporting automation and dashboards are among the most common small-business requests worldwide. We connect your sources, calculate metrics by your rules and show them where it is convenient: a web dashboard, a spreadsheet or Telegram.',
       ],
       features: [
         'Data from your CRM, accounting, ads, marketplaces and spreadsheets',
