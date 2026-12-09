@@ -117,6 +117,9 @@ export interface Translations {
     projectsCrumb: string;
     whatsIncluded: string;
     forWhom: string;
+    /** Logo wall on service pages (components/integration-logos). */
+    integrationsHeading: string;
+    integrationsText: string;
     relatedProjects: string;
     otherServices: string;
     task: string;
@@ -372,6 +375,8 @@ const en: Translations = {
     projectsCrumb: 'Projects',
     whatsIncluded: 'What’s included',
     forWhom: 'Who it’s for',
+    integrationsHeading: 'Integrations and services',
+    integrationsText: 'What we connect projects in this area to — data flows between systems on its own.',
     relatedProjects: 'Projects in this area',
     otherServices: 'Other services',
     task: 'Task',
@@ -383,7 +388,7 @@ const en: Translations = {
     otherProjects: 'Other projects',
     viewProject: 'Open project',
     ctaHeading: 'Need something similar?',
-    ctaText: 'Tell us about your task — we’ll reply with a timeline and cost estimate.',
+    ctaText: 'Tell us about your task — we’ll reply with a scope and cost estimate.',
     ctaButton: 'Discuss your project',
     loading: 'Loading…',
     notFoundTitle: 'Page not found',
@@ -635,6 +640,8 @@ const ru: Translations = {
     projectsCrumb: 'Проекты',
     whatsIncluded: 'Что входит',
     forWhom: 'Для кого',
+    integrationsHeading: 'Интеграции и сервисы',
+    integrationsText: 'С чем связываем проекты этого направления — данные ходят между системами сами.',
     relatedProjects: 'Проекты по направлению',
     otherServices: 'Другие услуги',
     task: 'Задача',
@@ -646,7 +653,7 @@ const ru: Translations = {
     otherProjects: 'Другие проекты',
     viewProject: 'Открыть проект',
     ctaHeading: 'Нужен похожий проект?',
-    ctaText: 'Расскажите о задаче — ответим с оценкой сроков и стоимости.',
+    ctaText: 'Расскажите о задаче — ответим с оценкой объёма и стоимости.',
     ctaButton: 'Обсудить проект',
     loading: 'Загрузка…',
     notFoundTitle: 'Страница не найдена',
