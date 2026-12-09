@@ -1,6 +1,8 @@
 import { ChangeDetectionStrategy, Component, RESPONSE_INIT, computed, effect, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Icon } from '../../components/icon/icon';
+import { IntegrationLogos } from '../../components/integration-logos/integration-logos';
+import { SERVICE_INTEGRATIONS } from '../../i18n/integrations';
 import { SiteFooter } from '../../components/site-footer/site-footer';
 import { SiteHeader } from '../../components/site-header/site-header';
 import { SeoService } from '../../core/seo/seo.service';
@@ -15,7 +17,7 @@ import { LocaleStore } from '../../stores/locale.store';
 // for its own queries instead of all of them competing as one section of the landing page.
 @Component({
   selector: 'app-service-page',
-  imports: [SiteHeader, SiteFooter, Icon, RouterLink],
+  imports: [SiteHeader, SiteFooter, Icon, RouterLink, IntegrationLogos],
   templateUrl: './service-page.html',
   styleUrl: './service-page.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -33,6 +35,7 @@ export class ServicePage {
   protected readonly home = this.localeStore.home;
   protected readonly prefix = this.localeStore.prefix;
   protected readonly detail = this.contentStore.serviceDetail;
+  protected readonly integrations = computed(() => SERVICE_INTEGRATIONS[this.slug()] ?? []);
   protected readonly paragraphs = computed(() => splitParagraphs(this.detail()?.body ?? ''));
   protected readonly otherServices = computed(() =>
     this.contentStore.services().filter((service) => service.slug !== this.slug()),

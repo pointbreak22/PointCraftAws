@@ -1,0 +1,29 @@
+<section class="border-t border-border px-4 py-14 sm:px-6">
+  <div class="mx-auto max-w-4xl">
+    <h2 class="text-2xl font-semibold text-foreground">{{ t().detail.integrationsHeading }}</h2>
+    <p class="mt-2 text-muted-foreground">{{ t().detail.integrationsText }}</p>
+
+    <ul class="mt-6 grid grid-cols-2 gap-3 min-[420px]:grid-cols-3 sm:grid-cols-4 lg:grid-cols-5">
+      @for (item of items(); track item.name) {
+        <li
+          class="surface-card flex items-center gap-3 rounded-xl border border-border bg-surface px-3.5 py-3 transition
+                 hover:-translate-y-0.5 hover:border-border-strong"
+        >
+          <span
+            aria-hidden="true"
+            class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg"
+            [style.color]="item.color"
+            [style.background-color]="item.color + '1f'"
+          >
+            @if (item.icon) {
+              <svg [appIcon]="item.icon" class="h-5 w-5"></svg>
+            } @else {
+              <span class="font-display text-xs font-extrabold leading-none tracking-tight">{{ item.mono }}</span>
+            }
+          </span>
+          <span class="min-w-0 break-words text-sm font-medium leading-tight text-foreground">{{ item.name }}</span>
+        </li>
+      }
+    </ul>
+  </div>
+</section>
