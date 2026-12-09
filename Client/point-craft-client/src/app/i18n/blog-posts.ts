@@ -32,6 +32,82 @@ export interface BlogPost {
 // time are "depends on the spec", estimated after a call.
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: 'online-store-development-cost',
+    published: '2026-12-10',
+    icon: 'cart',
+    services: ['marketplaces-ecommerce', 'seo-performance'],
+    ideas: ['1c-crm-integration', 'inventory-management'],
+    text: {
+      ru: {
+        title: 'Сколько стоит разработать интернет-магазин и от чего зависит цена',
+        summary:
+          'Из чего складывается стоимость интернет-магазина: каталог, оплата, доставка, личный кабинет, интеграция с 1С и маркетплейсами, SEO. И какие функции можно отложить.',
+      },
+      en: {
+        title: 'How much does an online store cost and what drives the price',
+        summary:
+          'What the cost of an online store is made of: catalog, payments, delivery, customer accounts, accounting and marketplace integrations, SEO — and which features can wait.',
+      },
+    },
+  },
+  {
+    slug: 'how-to-write-technical-specification',
+    published: '2026-12-10',
+    icon: 'layers',
+    services: ['web-services', 'automation-parsing'],
+    ideas: ['custom-crm', 'client-portal'],
+    text: {
+      ru: {
+        title: 'Как составить техническое задание на разработку сайта или сервиса',
+        summary:
+          'Что писать в ТЗ, чтобы оценка была точной, а результат совпал с ожиданиями: цели, роли, сценарии, интеграции и критерии приёмки. С готовой структурой.',
+      },
+      en: {
+        title: 'How to write a technical specification for a website or web service',
+        summary:
+          'What to put in a spec so the estimate is accurate and the result matches expectations: goals, roles, flows, integrations and acceptance criteria — with a ready structure.',
+      },
+    },
+  },
+  {
+    slug: 'how-to-choose-developer',
+    published: '2026-12-10',
+    icon: 'code',
+    services: ['web-services', 'legacy-migration'],
+    ideas: ['ai-assistant', 'business-dashboard'],
+    text: {
+      ru: {
+        title: 'Как выбрать разработчика для проекта: чек-лист перед заказом',
+        summary:
+          'Фрилансер, студия или свой штат; что спросить на первом созвоне, какие признаки должны насторожить и что обязательно закрепить в договоре.',
+      },
+      en: {
+        title: 'How to choose a developer for your project: a pre-order checklist',
+        summary:
+          'Freelancer, agency or in-house team; what to ask on the first call, which red flags to watch for and what to lock in the contract.',
+      },
+    },
+  },
+  {
+    slug: '1c-website-marketplace-integration',
+    published: '2026-12-10',
+    icon: 'plug',
+    services: ['automation-parsing', 'marketplaces-ecommerce'],
+    ideas: ['1c-crm-integration', 'marketplace-seller-analytics'],
+    text: {
+      ru: {
+        title: 'Интеграция 1С с сайтом и маркетплейсами: как настроить обмен без ошибок',
+        summary:
+          'Какие данные синхронизировать, какие бывают способы обмена, почему остатки расходятся и как сделать так, чтобы заказы и цены не терялись между системами.',
+      },
+      en: {
+        title: 'Integrating accounting (1C) with your website and marketplaces without errors',
+        summary:
+          'Which data to sync, the ways to exchange it, why stock levels drift apart and how to keep orders and prices from getting lost between systems.',
+      },
+    },
+  },
+  {
     slug: 'telegram-bot-development-cost',
     published: '2026-12-01',
     icon: 'send',

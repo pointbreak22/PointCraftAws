@@ -102,6 +102,10 @@ export interface Translations {
     ctaText: string;
     ctaButton: string;
     titleSuffix: string;
+    /** Blog teaser on the home page. */
+    homeHeading: string;
+    homeSubheading: string;
+    allPosts: string;
   };
   faq: {
     heading: string;
@@ -310,6 +314,9 @@ const en: Translations = {
     ctaText: 'Tell us about your task — we will suggest the scope of the first version and a cost estimate.',
     ctaButton: 'Get in touch',
     titleSuffix: 'POINTBREAK VexForge blog',
+    homeHeading: 'Useful reading before you order',
+    homeSubheading: 'The questions clients ask most: what drives the cost, how to write a spec, how to choose a developer.',
+    allPosts: 'All articles',
   },
   faq: {
     heading: 'Frequently asked questions',
@@ -570,6 +577,9 @@ const ru: Translations = {
     ctaText: 'Расскажите о задаче — предложим объём первой версии и оценку стоимости.',
     ctaButton: 'Связаться с нами',
     titleSuffix: 'блог POINTBREAK VexForge',
+    homeHeading: 'Полезно прочитать перед заказом',
+    homeSubheading: 'Ответы на самые частые вопросы: из чего складывается цена, как составить ТЗ и выбрать разработчика.',
+    allPosts: 'Все статьи',
   },
   faq: {
     heading: 'Частые вопросы',
