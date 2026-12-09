@@ -23,6 +23,528 @@ export interface BlogPostDetails {
 }
 
 export const BLOG_POST_DETAILS: Record<string, Record<Locale, BlogPostDetails>> = {
+  'online-store-development-cost': {
+    ru: {
+      lead:
+        'Короткий ответ: стоимость интернет-магазина зависит от каталога, способов оплаты и доставки, интеграций и того, как магазин должен продвигаться в поиске. Витрина на сотню товаров и магазин с оптовыми ценами, обменом с 1С и выгрузкой на маркетплейсы — разные по объёму проекты. Ниже разберём, из чего складывается цена и что можно отложить на потом.',
+      sections: [
+        {
+          heading: 'Из чего складывается стоимость',
+          paragraphs: ['Интернет-магазин — это не одна страница, а набор модулей. Каждый добавляет работы:'],
+          list: [
+            'Каталог: количество товаров, фильтры и фасеты, варианты (размеры, цвета), поиск.',
+            'Корзина и оформление заказа: регистрация или покупка без неё, промокоды, минимальная сумма.',
+            'Оплата: эквайринг банка, платёжные сервисы, оплата при получении, счета для юрлиц.',
+            'Доставка: расчёт стоимости, пункты выдачи, службы доставки, самовывоз.',
+            'Личный кабинет покупателя: история заказов, статусы, повторный заказ, оптовые цены.',
+            'Админ-панель: товары, заказы, клиенты, акции, отчёты.',
+            'Интеграции: 1С или складской учёт, CRM, маркетплейсы, рассылки.',
+          ],
+        },
+        {
+          heading: 'Готовая платформа, CMS или разработка на заказ',
+          paragraphs: [
+            'Конструкторы магазинов и готовые CMS подходят, когда товаров немного, а процесс продаж стандартный: быстро запуститься и проверить спрос. Ограничения начинаются с нестандартных цен, сложной доставки, обмена с учётом и высокой нагрузки.',
+            'Магазин на заказ строится под ваш процесс: оптовые и розничные цены, свои правила скидок, глубокая интеграция с 1С и маркетплейсами, быстрая загрузка страниц для SEO. Код и данные принадлежат вам, а развивать магазин можно без ограничений платформы.',
+          ],
+        },
+        {
+          heading: 'SEO и скорость — часть стоимости, а не опция',
+          paragraphs: [
+            'Большая часть покупателей приходит из поиска. Чтобы каталог индексировался, страницы должны отдаваться поисковикам готовым HTML, у каждой категории и товара должны быть свои заголовки, описания и микроразметка, а сайт должен быстро открываться на телефоне. Если заложить это сразу, не придётся переделывать магазин после запуска.',
+          ],
+        },
+        {
+          heading: 'Что можно отложить на вторую очередь',
+          paragraphs: ['Первая версия должна продавать. Всё, что не мешает этому, можно добавить позже:'],
+          list: [
+            'Программа лояльности и бонусы.',
+            'Сложные рекомендации и подборки «с этим покупают».',
+            'Мобильное приложение — на старте часто хватает адаптивного сайта или PWA.',
+            'Выгрузка на все маркетплейсы сразу — начните с одного.',
+          ],
+        },
+        {
+          heading: 'Как получить точную оценку',
+          paragraphs: [
+            'Опишите, сколько товаров и как они устроены, какие способы оплаты и доставки нужны, с какими системами магазин должен обмениваться данными. По такому описанию можно предложить объём первой версии и оценку стоимости по этапам — без лишних функций.',
+          ],
+        },
+      ],
+      faq: [
+        {
+          question: 'Можно ли перенести магазин с WordPress или другой платформы?',
+          answer: 'Да. Товары, категории, клиенты и заказы переносятся, а старые адреса страниц настраиваются с редиректами, чтобы не потерять позиции в поиске.',
+        },
+        {
+          question: 'Нужна ли интеграция с 1С с первого дня?',
+          answer: 'Если товаров много и остатки часто меняются — да, иначе их придётся обновлять вручную. Для небольшого каталога обмен можно подключить второй очередью.',
+        },
+        {
+          question: 'Сколько стоит интернет-магазин?',
+          answer: 'Зависит от ТЗ: размера каталога, способов оплаты и доставки, интеграций и требований к SEO. После разбора задачи вы получите объём первой версии и оценку по этапам.',
+        },
+      ],
+      seoTitle: 'Сколько стоит разработка интернет-магазина: из чего складывается цена',
+      seoDescription:
+        'Стоимость разработки интернет-магазина: каталог, оплата, доставка, 1С и маркетплейсы, SEO. Платформа или заказ и что отложить на потом.',
+      keywords: ['сколько стоит интернет-магазин', 'разработка интернет-магазина', 'стоимость интернет-магазина', 'интернет-магазин на заказ', 'интернет-магазин с 1С'],
+    },
+    en: {
+      lead:
+        'Short answer: the cost of an online store depends on the catalog, payment and delivery options, integrations and how the store should rank in search. A storefront with a hundred products and a store with wholesale prices, accounting sync and marketplace feeds are projects of very different size. Below is what the price is made of and what can wait.',
+      sections: [
+        {
+          heading: 'What the cost is made of',
+          paragraphs: ['An online store is not one page but a set of modules. Each adds work:'],
+          list: [
+            'Catalog: number of products, filters and facets, variants (sizes, colors), search.',
+            'Cart and checkout: sign-up or guest checkout, promo codes, minimum order.',
+            'Payments: bank acquiring, payment services, cash on delivery, invoices for companies.',
+            'Delivery: shipping cost calculation, pickup points, carriers, in-store pickup.',
+            'Customer account: order history, statuses, reorder, wholesale prices.',
+            'Admin panel: products, orders, customers, promotions, reports.',
+            'Integrations: accounting or inventory, CRM, marketplaces, newsletters.',
+          ],
+        },
+        {
+          heading: 'Hosted platform, CMS or custom development',
+          paragraphs: [
+            'Store builders and ready-made CMSs work when the catalog is small and the sales process is standard: launch fast and test demand. Limits appear with non-standard pricing, complex delivery, accounting sync and heavy load.',
+            'A custom store follows your process: wholesale and retail prices, your own discount rules, deep accounting and marketplace integration, fast pages for SEO. The code and data are yours, and the store can grow without platform limits.',
+          ],
+        },
+        {
+          heading: 'SEO and speed are part of the cost, not an option',
+          paragraphs: [
+            'Most buyers come from search. For the catalog to be indexed, pages must reach search engines as ready HTML, every category and product needs its own titles, descriptions and structured data, and the site must load fast on a phone. Building this in from the start saves a rebuild after launch.',
+          ],
+        },
+        {
+          heading: 'What can wait for the second stage',
+          paragraphs: ['The first version has to sell. Everything that does not block that can come later:'],
+          list: [
+            'Loyalty programs and bonuses.',
+            'Advanced recommendations and “frequently bought together”.',
+            'A mobile app — a responsive site or PWA is often enough at the start.',
+            'Feeds to every marketplace at once — start with one.',
+          ],
+        },
+        {
+          heading: 'How to get an accurate estimate',
+          paragraphs: [
+            'Describe how many products you have and how they are structured, which payment and delivery options you need, and which systems the store must exchange data with. From that, you get the scope of a first version and an estimate per stage — without unnecessary features.',
+          ],
+        },
+      ],
+      faq: [
+        {
+          question: 'Can a store be moved from WordPress or another platform?',
+          answer: 'Yes. Products, categories, customers and orders are migrated, and old URLs get redirects so search rankings are not lost.',
+        },
+        {
+          question: 'Is accounting integration needed from day one?',
+          answer: 'If the catalog is large and stock changes often — yes, otherwise it has to be updated by hand. For a small catalog, sync can come in the second stage.',
+        },
+        {
+          question: 'How much does an online store cost?',
+          answer: 'It depends on the spec: catalog size, payment and delivery options, integrations and SEO requirements. After reviewing the task you get a first-version scope and an estimate per stage.',
+        },
+      ],
+      seoTitle: 'How much does online store development cost: what drives the price',
+      seoDescription:
+        'Online store development cost: catalog, payments, delivery, accounting and marketplace sync, SEO. Platform vs custom and what can wait.',
+      keywords: ['online store development cost', 'ecommerce website cost', 'custom online store', 'build an online store', 'ecommerce development'],
+    },
+  },
+  'how-to-write-technical-specification': {
+    ru: {
+      lead:
+        'Техническое задание — это не толстый документ «для галочки», а договорённость о том, что должно получиться. Хорошее ТЗ даёт точную оценку, защищает от бесконечных доработок и помогает принять работу. Ниже — структура, которую можно заполнить самостоятельно, даже без технического опыта.',
+      sections: [
+        {
+          heading: 'Зачем нужно ТЗ',
+          paragraphs: [
+            'Без описания задачи разработчик оценивает «на глаз», а заказчик держит детали в голове. Итог — расхождение ожиданий, споры о том, что входит в работу, и переделки. ТЗ фиксирует, что делаем, для кого и как поймём, что всё готово.',
+          ],
+        },
+        {
+          heading: 'Структура ТЗ',
+          paragraphs: ['Этих разделов достаточно для большинства сайтов, сервисов и ботов:'],
+          list: [
+            'Цель проекта: какую задачу бизнеса он решает и как измерить успех.',
+            'Пользователи и роли: клиенты, менеджеры, администраторы — кто что может делать.',
+            'Ключевые сценарии: путь пользователя от входа до результата, по шагам.',
+            'Список страниц или экранов с кратким описанием содержимого.',
+            'Интеграции: CRM, 1С, оплата, доставка, мессенджеры, внешние API.',
+            'Нефункциональные требования: нагрузка, скорость, SEO, языки, безопасность.',
+            'Критерии приёмки: что проверяем, чтобы считать этап выполненным.',
+          ],
+        },
+        {
+          heading: 'Как описывать функции, чтобы их поняли одинаково',
+          paragraphs: [
+            'Пишите сценариями, а не общими словами. Вместо «удобный личный кабинет» — «клиент видит список своих заказов со статусами, может скачать счёт и повторить заказ в один клик». Добавьте примеры, ссылки на сайты, которые нравятся, и скриншоты текущего процесса — это экономит часы обсуждений.',
+          ],
+        },
+        {
+          heading: 'Частые ошибки',
+          paragraphs: [],
+          list: [
+            'Описывать технологии вместо задач: выбор стека лучше оставить разработчику.',
+            'Пытаться описать всё и сразу вместо первой версии.',
+            'Не указывать, кто будет наполнять сайт и управлять контентом.',
+            'Забывать про права на код, доступы и сопровождение после запуска.',
+          ],
+        },
+        {
+          heading: 'Если ТЗ пока нет',
+          paragraphs: [
+            'Это нормально. Достаточно описать идею, пользователей и главный сценарий — остальное можно составить вместе на этапе анализа. В результате у вас будет документ, по которому работу можно оценить, разбить на этапы и принять.',
+          ],
+        },
+      ],
+      faq: [
+        {
+          question: 'Кто должен писать ТЗ — заказчик или разработчик?',
+          answer: 'Лучше вместе: заказчик знает бизнес-процесс, разработчик — как превратить его в требования. Обычно заказчик даёт описание задачи, а техническая часть дописывается на этапе анализа.',
+        },
+        {
+          question: 'Можно ли менять ТЗ в процессе?',
+          answer: 'Да, но через согласование: изменение фиксируется, и становится понятно, как оно влияет на объём работ. Так проект остаётся управляемым.',
+        },
+        {
+          question: 'Насколько подробным должно быть ТЗ?',
+          answer: 'Настолько, чтобы два разных человека поняли его одинаково. Для первой версии достаточно ключевых сценариев, ролей и интеграций.',
+        },
+      ],
+      seoTitle: 'Как составить техническое задание на разработку сайта: структура ТЗ',
+      seoDescription:
+        'Как написать ТЗ на разработку сайта, сервиса или бота: структура, примеры формулировок, частые ошибки и что делать, если ТЗ ещё нет.',
+      keywords: ['как составить техническое задание', 'тз на разработку сайта', 'техническое задание пример', 'как написать тз', 'тз на веб-сервис'],
+    },
+    en: {
+      lead:
+        'A technical specification is not a thick document for the sake of it, but an agreement on what should be built. A good spec gives an accurate estimate, prevents endless rework and makes acceptance simple. Below is a structure you can fill in yourself, even without a technical background.',
+      sections: [
+        {
+          heading: 'Why you need a spec',
+          paragraphs: [
+            'Without a written task the developer estimates by eye and the client keeps details in their head. The result is mismatched expectations, arguments over scope and rework. A spec records what is built, for whom, and how you know it is done.',
+          ],
+        },
+        {
+          heading: 'Spec structure',
+          paragraphs: ['These sections cover most websites, services and bots:'],
+          list: [
+            'Project goal: which business problem it solves and how success is measured.',
+            'Users and roles: customers, managers, admins — who can do what.',
+            'Key flows: the user’s path from entry to result, step by step.',
+            'List of pages or screens with a short description of each.',
+            'Integrations: CRM, accounting, payments, delivery, messengers, external APIs.',
+            'Non-functional requirements: load, speed, SEO, languages, security.',
+            'Acceptance criteria: what is checked to consider a stage complete.',
+          ],
+        },
+        {
+          heading: 'How to describe features so everyone reads them the same way',
+          paragraphs: [
+            'Write flows, not general words. Instead of “a convenient customer account” — “the customer sees a list of their orders with statuses, can download an invoice and reorder in one click”. Add examples, links to sites you like and screenshots of the current process — it saves hours of discussion.',
+          ],
+        },
+        {
+          heading: 'Common mistakes',
+          paragraphs: [],
+          list: [
+            'Describing technologies instead of tasks: the stack is better left to the developer.',
+            'Trying to describe everything at once instead of a first version.',
+            'Not saying who will fill the site with content and manage it.',
+            'Forgetting about code ownership, access and support after launch.',
+          ],
+        },
+        {
+          heading: 'If you do not have a spec yet',
+          paragraphs: [
+            'That is fine. Describe the idea, the users and the main flow — the rest can be written together during analysis. You end up with a document the work can be estimated, split into stages and accepted against.',
+          ],
+        },
+      ],
+      faq: [
+        {
+          question: 'Who should write the spec — the client or the developer?',
+          answer: 'Ideally together: the client knows the business process, the developer knows how to turn it into requirements. Usually the client describes the task and the technical part is added during analysis.',
+        },
+        {
+          question: 'Can the spec change along the way?',
+          answer: 'Yes, through agreement: the change is recorded and its effect on scope becomes clear. That keeps the project manageable.',
+        },
+        {
+          question: 'How detailed should a spec be?',
+          answer: 'Detailed enough that two different people read it the same way. For a first version, key flows, roles and integrations are enough.',
+        },
+      ],
+      seoTitle: 'How to write a technical specification for website development',
+      seoDescription:
+        'How to write a spec for a website, web service or bot: structure, example wording, common mistakes and what to do if you have no spec yet.',
+      keywords: ['how to write a technical specification', 'website development spec', 'software requirements template', 'project specification example'],
+    },
+  },
+  'how-to-choose-developer': {
+    ru: {
+      lead:
+        'От выбора исполнителя зависит не только результат, но и то, сможете ли вы развивать проект дальше. Ниже — чек-лист, который помогает сравнить фрилансеров и студии по делу, а не по красивому портфолио, и избежать типичных проблем после запуска.',
+      sections: [
+        {
+          heading: 'Фрилансер, студия или свой штат',
+          paragraphs: [
+            'Фрилансер подходит для небольших и понятных задач. Студия или небольшая команда — когда нужны дизайн, бэкенд, фронтенд и сопровождение в одних руках. Свой штат оправдан, когда продукт — основа бизнеса и развивается постоянно. Часто разумно начать с внешней команды, а штат собирать после того, как продукт подтвердил спрос.',
+          ],
+        },
+        {
+          heading: 'Что проверить до начала работы',
+          paragraphs: [],
+          list: [
+            'Похожие проекты: не просто скриншоты, а задача, решение и результат.',
+            'Живые ссылки на работающие сайты и сервисы.',
+            'Как исполнитель задаёт вопросы: хороший разработчик сначала разбирается в задаче, а не сразу называет цену.',
+            'Предлагает ли первую версию и этапы вместо «сделаем всё сразу».',
+            'Как устроены сопровождение и исправление ошибок после запуска.',
+          ],
+        },
+        {
+          heading: 'Признаки, которые должны насторожить',
+          paragraphs: [],
+          list: [
+            'Оценка без вопросов о задаче.',
+            'Отказ передавать исходный код и доступы.',
+            'Сайт или сервис размещается только на аккаунтах исполнителя.',
+            'Нет промежуточных демо — результат обещают показать только в конце.',
+          ],
+        },
+        {
+          heading: 'Что закрепить в договоре',
+          paragraphs: [
+            'Этапы с понятными результатами и критериями приёмки, права на код и дизайн, передачу доступов к домену, хостингу и репозиторию, условия гарантийных исправлений и поддержки. Это защищает вложения и позволяет при необходимости сменить подрядчика без потерь.',
+          ],
+        },
+        {
+          heading: 'Как начать с минимальным риском',
+          paragraphs: [
+            'Начните с небольшого этапа: анализ задачи и прототип, аудит существующего проекта или первая версия с одним ключевым сценарием. Так вы увидите, как исполнитель работает и общается, прежде чем вкладываться в весь проект.',
+          ],
+        },
+      ],
+      faq: [
+        {
+          question: 'Почему у разных исполнителей такая разная оценка?',
+          answer: 'Они по-разному понимают задачу и закладывают разное качество: тесты, архитектуру, SEO, сопровождение. Сравнивайте не итоговую сумму, а что именно в неё входит.',
+        },
+        {
+          question: 'Кому должны принадлежать код и аккаунты?',
+          answer: 'Заказчику. Домен, хостинг, репозиторий и сторонние сервисы лучше регистрировать на вас, а исполнителю выдавать доступ.',
+        },
+        {
+          question: 'Можно ли передать проект другому разработчику?',
+          answer: 'Да, если есть исходный код, доступы и понятная архитектура. Новый исполнитель обычно начинает с аудита, чтобы оценить состояние проекта.',
+        },
+      ],
+      seoTitle: 'Как выбрать разработчика сайта или приложения: чек-лист',
+      seoDescription:
+        'Как выбрать разработчика или студию: фрилансер или команда, что проверить, тревожные признаки и что закрепить в договоре.',
+      keywords: ['как выбрать разработчика', 'выбор подрядчика на разработку', 'как выбрать студию разработки', 'заказать разработку сайта', 'чек-лист выбора разработчика'],
+    },
+    en: {
+      lead:
+        'The choice of developer affects not only the result but whether you can keep growing the project afterwards. Below is a checklist that helps compare freelancers and agencies on substance rather than a pretty portfolio, and avoid typical problems after launch.',
+      sections: [
+        {
+          heading: 'Freelancer, agency or in-house team',
+          paragraphs: [
+            'A freelancer fits small, well-defined tasks. An agency or small team fits when you need design, backend, frontend and support in one place. An in-house team makes sense when the product is the core of the business and evolves constantly. It is often wise to start with an external team and hire once the product has proven demand.',
+          ],
+        },
+        {
+          heading: 'What to check before work starts',
+          paragraphs: [],
+          list: [
+            'Similar projects: not just screenshots, but the task, the solution and the result.',
+            'Live links to working sites and services.',
+            'How they ask questions: a good developer first understands the task instead of quoting right away.',
+            'Whether they propose a first version and stages instead of “we will build everything at once”.',
+            'How support and bug fixes work after launch.',
+          ],
+        },
+        {
+          heading: 'Red flags',
+          paragraphs: [],
+          list: [
+            'An estimate with no questions about the task.',
+            'Refusal to hand over source code and access.',
+            'The site or service is hosted only on the developer’s accounts.',
+            'No interim demos — the result is promised only at the end.',
+          ],
+        },
+        {
+          heading: 'What to lock in the contract',
+          paragraphs: [
+            'Stages with clear results and acceptance criteria, rights to code and design, handover of domain, hosting and repository access, warranty fixes and support terms. This protects the investment and lets you switch contractors without losses if needed.',
+          ],
+        },
+        {
+          heading: 'How to start with minimal risk',
+          paragraphs: [
+            'Start with a small stage: task analysis and a prototype, an audit of the existing project or a first version with one key flow. You see how the developer works and communicates before investing in the whole project.',
+          ],
+        },
+      ],
+      faq: [
+        {
+          question: 'Why do estimates from different developers differ so much?',
+          answer: 'They understand the task differently and build in different quality: tests, architecture, SEO, support. Compare not the total but what exactly it includes.',
+        },
+        {
+          question: 'Who should own the code and accounts?',
+          answer: 'The client. Domain, hosting, repository and third-party services are best registered to you, with access granted to the developer.',
+        },
+        {
+          question: 'Can the project be handed to another developer?',
+          answer: 'Yes, if there is source code, access and a clear architecture. A new developer usually starts with an audit to assess the project’s state.',
+        },
+      ],
+      seoTitle: 'How to choose a website or app developer: a checklist',
+      seoDescription:
+        'How to choose a developer or agency: freelancer vs team, what to check, red flags and what to lock in the contract.',
+      keywords: ['how to choose a developer', 'hire a web developer', 'choose a software agency', 'developer checklist', 'outsourcing development'],
+    },
+  },
+  '1c-website-marketplace-integration': {
+    ru: {
+      lead:
+        'Когда заказы приходят с сайта и маркетплейсов, а учёт ведётся в 1С, ручной перенос данных быстро становится узким местом: остатки расходятся, цены отстают, заказы теряются. Ниже — какие данные стоит синхронизировать, какими способами и как сделать обмен надёжным.',
+      sections: [
+        {
+          heading: 'Какие данные синхронизировать',
+          paragraphs: [],
+          list: [
+            'Товары и характеристики: из 1С на сайт и маркетплейсы.',
+            'Остатки по складам: чтобы не продавать то, чего нет.',
+            'Цены: розничные, оптовые, акционные — по правилам для каждой площадки.',
+            'Заказы: с сайта и маркетплейсов в 1С, обратно — статусы и отгрузки.',
+            'Клиенты и оплаты: для сверки и отчётности.',
+          ],
+        },
+        {
+          heading: 'Способы обмена',
+          paragraphs: [
+            'Стандартный обмен через выгрузку файлов подходит для простых случаев, но часто работает по расписанию и плохо переносит ошибки. Обмен через API или HTTP-сервисы 1С быстрее и гибче. Для нескольких систем сразу — сайта, CRM и нескольких маркетплейсов — надёжнее промежуточный сервис интеграции, который принимает данные, проверяет их и раскладывает по нужным системам.',
+          ],
+        },
+        {
+          heading: 'Почему остатки и заказы расходятся',
+          paragraphs: [],
+          list: [
+            'Обмен идёт раз в несколько часов, а продажи — постоянно.',
+            'При сбое одной системы данные теряются, а не дожидаются повтора.',
+            'У товаров разные идентификаторы в 1С, на сайте и на маркетплейсах.',
+            'Нет журнала: непонятно, что и когда не синхронизировалось.',
+          ],
+        },
+        {
+          heading: 'Как сделать обмен надёжным',
+          paragraphs: [
+            'Обмен строится на очередях с повторными попытками: если 1С или маркетплейс недоступны, данные ждут и уходят позже. У каждого товара — сопоставление артикулов между системами. Все операции пишутся в журнал, а при остановке обмена приходит уведомление в Telegram. Так ошибки видны сразу, а не в конце месяца при сверке.',
+          ],
+        },
+        {
+          heading: 'С чего начать',
+          paragraphs: [
+            'Опишите, какие системы используются, откуда и куда сейчас вручную переносятся данные и где чаще всего возникают ошибки. Начать стоит с самого болезненного потока — обычно это остатки или заказы с маркетплейсов, — а остальные подключать следующими этапами.',
+          ],
+        },
+      ],
+      faq: [
+        {
+          question: 'Подходит ли интеграция для любой конфигурации 1С?',
+          answer: 'Для типовых конфигураций (УТ, КА, Розница, УНФ) обмен настраивается проще. Для доработанных сначала разбирается структура данных, но интеграция возможна почти всегда.',
+        },
+        {
+          question: 'Можно ли подключить несколько маркетплейсов сразу?',
+          answer: 'Да. Ozon, Wildberries, Яндекс Маркет и другие подключаются к одному сервису интеграции, а правила цен и остатков задаются для каждой площадки отдельно.',
+        },
+        {
+          question: 'Что будет, если 1С временно недоступна?',
+          answer: 'При обмене через очередь данные не теряются: заказы и изменения сохраняются и отправляются, как только 1С снова доступна.',
+        },
+      ],
+      seoTitle: 'Интеграция 1С с сайтом и маркетплейсами: обмен без ошибок',
+      seoDescription:
+        'Как интегрировать 1С с сайтом, Ozon и Wildberries: какие данные синхронизировать, способы обмена, почему расходятся остатки и как это исправить.',
+      keywords: ['интеграция 1с с сайтом', 'интеграция 1с с маркетплейсами', 'обмен 1с с ozon', 'интеграция 1с wildberries', 'синхронизация остатков 1с'],
+    },
+    en: {
+      lead:
+        'When orders come from a website and marketplaces while accounting runs in 1C, copying data by hand quickly becomes a bottleneck: stock drifts, prices lag behind, orders get lost. Below is which data to sync, how, and how to make the exchange reliable.',
+      sections: [
+        {
+          heading: 'Which data to sync',
+          paragraphs: [],
+          list: [
+            'Products and attributes: from accounting to the website and marketplaces.',
+            'Stock per warehouse: so you never sell what you do not have.',
+            'Prices: retail, wholesale and promo — with rules per channel.',
+            'Orders: from the website and marketplaces into accounting, and statuses and shipments back.',
+            'Customers and payments: for reconciliation and reporting.',
+          ],
+        },
+        {
+          heading: 'Ways to exchange data',
+          paragraphs: [
+            'Standard file-based exchange fits simple cases, but it often runs on a schedule and handles errors poorly. Exchange through APIs or 1C HTTP services is faster and more flexible. For several systems at once — website, CRM and multiple marketplaces — an intermediate integration service is more reliable: it receives data, validates it and routes it to the right systems.',
+          ],
+        },
+        {
+          heading: 'Why stock and orders drift apart',
+          paragraphs: [],
+          list: [
+            'Sync runs every few hours while sales happen constantly.',
+            'When one system fails, data is lost instead of waiting for a retry.',
+            'Products have different IDs in accounting, on the website and on marketplaces.',
+            'There is no log: it is unclear what failed to sync and when.',
+          ],
+        },
+        {
+          heading: 'How to make the exchange reliable',
+          paragraphs: [
+            'The exchange is built on queues with retries: if accounting or a marketplace is down, data waits and goes later. Every product has a SKU mapping across systems. All operations are logged, and a Telegram alert fires when the exchange stops. Errors become visible immediately, not at month-end reconciliation.',
+          ],
+        },
+        {
+          heading: 'Where to start',
+          paragraphs: [
+            'Describe which systems you use, where data is copied by hand today and where errors occur most often. Start with the most painful flow — usually stock or marketplace orders — and connect the rest in later stages.',
+          ],
+        },
+      ],
+      faq: [
+        {
+          question: 'Does integration work with any 1C configuration?',
+          answer: 'Standard configurations are simpler to connect. Customized ones need a look at the data structure first, but integration is almost always possible.',
+        },
+        {
+          question: 'Can several marketplaces be connected at once?',
+          answer: 'Yes. Ozon, Wildberries, Amazon and others connect to one integration service, with price and stock rules set separately for each channel.',
+        },
+        {
+          question: 'What happens if accounting is temporarily unavailable?',
+          answer: 'With queue-based exchange nothing is lost: orders and changes are stored and sent as soon as the system is back.',
+        },
+      ],
+      seoTitle: 'Integrating 1C with your website and marketplaces without errors',
+      seoDescription:
+        'How to integrate 1C accounting with your website, Ozon and Wildberries: which data to sync, exchange methods, why stock drifts and how to fix it.',
+      keywords: ['1c website integration', '1c marketplace integration', 'inventory sync', 'ozon integration', 'wildberries integration'],
+    },
+  },
   'telegram-bot-development-cost': {
     ru: {
       lead:

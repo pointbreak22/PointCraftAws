@@ -24,7 +24,7 @@ export interface ProjectIdea {
   text: Record<Locale, ProjectIdeaText>;
 }
 
-// "Projects I can take on at any moment" — ten ready-to-start product ideas shown on the home
+// "Projects we can take on at any moment" — ten ready-to-start product ideas shown on the home
 // page between the case studies and the contact form, ranked by demand and by the lack of
 // ready-made alternatives (ideaScore), each with its own page at /ideas/:slug.
 // Picked from what clients most often order on freelance marketplaces (FL.ru, Kwork, Upwork) and
@@ -133,13 +133,13 @@ export const PROJECT_IDEAS: ProjectIdea[] = [
       ru: {
         title: 'Интеграция сайта, 1С, CRM и маркетплейсов',
         summary:
-          'Связываю системы, между которыми сейчас вручную переносят данные: заказы, остатки, цены и клиенты синхронизируются сами.',
+          'Связываем системы, между которыми сейчас вручную переносят данные: заказы, остатки, цены и клиенты синхронизируются сами.',
         edge: 'Коробки нет: у каждой компании своя связка 1С, CRM, сайта и маркетплейсов.',
       },
       en: {
         title: 'Website, ERP, CRM & marketplace integration',
         summary:
-          'I connect the systems your team currently copies data between by hand: orders, stock, prices and customers sync on their own.',
+          'We connect the systems your team currently copies data between by hand: orders, stock, prices and customers sync on their own.',
         edge: 'There is no box for this: every company has its own mix of ERP, CRM, website and marketplaces.',
       },
     },

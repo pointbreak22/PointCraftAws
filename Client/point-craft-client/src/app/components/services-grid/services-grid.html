@@ -43,8 +43,8 @@
           <p class="mt-2 text-sm leading-relaxed text-muted-foreground">{{ service.description }}</p>
 
           <ul class="mt-5 flex-1 space-y-2.5">
-            @for (feature of service.features; track feature) {
-              <li class="flex items-start gap-2 text-sm text-foreground">
+            @for (feature of service.features; track feature; let fi = $index) {
+              <li [class]="(fi >= 3 ? 'hidden sm:flex' : 'flex') + ' items-start gap-2 text-sm text-foreground'">
                 <span class="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-online/15">
                   <svg appIcon="check" class="h-3 w-3 text-online"></svg>
                 </span>
@@ -53,7 +53,7 @@
             }
           </ul>
 
-          <div class="mt-6 flex flex-col items-start gap-3 border-t border-border pt-4 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+          <div class="mt-6 flex flex-col items-start gap-3 border-t border-border pt-4 lg:flex-row lg:items-center lg:justify-between lg:gap-4">
             <p class="text-xs font-medium uppercase tracking-wide text-faint-foreground">{{ service.audience }}</p>
             <span
               aria-hidden="true"

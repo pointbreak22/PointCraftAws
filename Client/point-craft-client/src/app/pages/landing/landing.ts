@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, effect, inject } from '@angular/cor
 import { CaseStudiesSection } from '../../components/case-studies-section/case-studies-section';
 import { ContactSection } from '../../components/contact-section/contact-section';
 import { FaqSection } from '../../components/faq-section/faq-section';
+import { BlogPreviewSection } from '../../components/blog-preview-section/blog-preview-section';
 import { HeroSection } from '../../components/hero-section/hero-section';
 import { ProjectIdeasSection } from '../../components/project-ideas-section/project-ideas-section';
 import { ProcessSection } from '../../components/process-section/process-section';
@@ -27,6 +28,7 @@ import { LocaleStore } from '../../stores/locale.store';
     CaseStudiesSection,
     ProjectIdeasSection,
     FaqSection,
+    BlogPreviewSection,
     ContactSection,
     SiteFooter,
   ],

@@ -41,6 +41,10 @@ public class SeoController(
     // Blog articles (/blog/:slug), static in the client (src/app/i18n/blog-posts.ts) — keep in sync.
     private static readonly string[] BlogSlugs =
     [
+        "online-store-development-cost",
+        "how-to-write-technical-specification",
+        "how-to-choose-developer",
+        "1c-website-marketplace-integration",
         "telegram-bot-development-cost",
         "how-to-build-mvp",
         "website-builder-vs-custom-website",
