@@ -22,11 +22,19 @@ export class IntegrationLogos {
     return this.ids()
       .map((id) => INTEGRATIONS[id])
       .filter((item) => item !== undefined)
-      .map((item) => ({
-        name: typeof item.name === 'string' ? item.name : item.name[locale],
-        color: item.color,
-        icon: item.icon,
-        mono: item.mono,
-      }));
+      .map((item) => {
+        const name = typeof item.name === 'string' ? item.name : item.name[locale];
+        return { name, fontSize: fitFontSize(name), color: item.color, icon: item.icon, mono: item.mono };
+      });
   });
+}
+
+// A name with a long single word (e.g. "WooCommerce") gets a font size tied to the tile's width
+// (container query units), so on narrow phones the word shrinks instead of breaking mid-word.
+// ~0.7em covers wide Latin glyphs (W, m) in Inter; 14px (text-sm) stays the cap, 11px the floor.
+function fitFontSize(name: string): string | null {
+  const longest = Math.max(...name.split(/\s+/).map((word) => word.length));
+  if (longest < 7) return null;
+  const cqi = Math.floor(1000 / (0.7 * longest)) / 10;
+  return `clamp(0.6875rem, ${cqi}cqi, 0.875rem)`;
 }

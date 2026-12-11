@@ -3,10 +3,10 @@
     <h2 class="text-2xl font-semibold text-foreground">{{ t().detail.integrationsHeading }}</h2>
     <p class="mt-2 text-muted-foreground">{{ t().detail.integrationsText }}</p>
 
-    <ul class="mt-6 grid grid-cols-2 gap-3 min-[420px]:grid-cols-3 sm:grid-cols-4 lg:grid-cols-5">
+    <ul class="mt-6 grid grid-cols-1 gap-3 min-[340px]:grid-cols-2 min-[540px]:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
       @for (item of items(); track item.name) {
         <li
-          class="surface-card flex items-center gap-3 rounded-xl border border-border bg-surface px-3.5 py-3 transition
+          class="surface-card flex items-center gap-2 rounded-xl border border-border bg-surface px-2.5 py-3 transition min-[400px]:gap-3 min-[400px]:px-3.5
                  hover:-translate-y-0.5 hover:border-border-strong"
         >
           <span
@@ -21,7 +21,11 @@
               <span class="font-display text-xs font-extrabold leading-none tracking-tight">{{ item.mono }}</span>
             }
           </span>
-          <span class="min-w-0 break-words text-sm font-medium leading-tight text-foreground">{{ item.name }}</span>
+          <!-- Long single-word names shrink to fit the tile (see fitFontSize); hyphenation is the fallback. -->
+          <span class="@container min-w-0 flex-1">
+            <span class="block hyphens-auto break-words text-sm font-medium leading-tight text-foreground"
+              [style.font-size]="item.fontSize">{{ item.name }}</span>
+          </span>
         </li>
       }
     </ul>

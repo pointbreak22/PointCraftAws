@@ -79,8 +79,8 @@ export const CASE_MEDIA: Record<string, CaseMedia> = {
       wide('Главная страница', 'Home page'),
       wide('Каталог', 'Catalog'),
       wide('Категория товаров', 'Product category'),
-      wide('Калькуляторы стоимости', 'Price calculators'),
-      { width: 390, height: 844, caption: { ru: 'Мобильная версия', en: 'Mobile version' } },
+      wide('Калькуляторы стоимости: световые короба', 'Price calculators: light boxes'),
+      { width: 585, height: 1266, caption: { ru: 'Мобильная версия', en: 'Mobile version' } },
     ],
   },
   'docmind-rag-assistant': {
