@@ -39,7 +39,7 @@
             <h1 class="mt-8 text-3xl font-extrabold text-foreground sm:text-5xl">{{ d.caseStudy.title }}</h1>
 
             @if (d.caseStudy.results.length) {
-              <dl class="mt-8 flex flex-wrap gap-x-10 gap-y-4">
+              <dl class="mt-8 grid grid-cols-2 gap-x-6 gap-y-4 sm:flex sm:flex-wrap sm:gap-x-10">
                 @for (result of d.caseStudy.results; track result.label) {
                   <!-- dt must come first in the markup; flex-col-reverse shows the value on top. -->
                   <div class="flex flex-col-reverse">
