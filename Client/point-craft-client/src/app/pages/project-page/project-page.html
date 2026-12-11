@@ -119,6 +119,39 @@
             }
           </aside>
         </div>
+
+        @if (media(); as m) {
+          <section class="mx-auto max-w-4xl px-4 pb-14 sm:px-6" aria-labelledby="project-screenshots">
+            <h2 id="project-screenshots" class="text-xl font-semibold text-foreground">{{ t().detail.screenshots }}</h2>
+            <ul class="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2">
+              @for (shot of m.shots; track $index) {
+                <li [class.sm:row-span-2]="shot.height > shot.width">
+                  <figure class="h-full">
+                    <a
+                      [href]="shotUrl(d.caseStudy.slug, $index)"
+                      target="_blank"
+                      class="block overflow-hidden rounded-xl border border-border bg-surface-alt transition hover:border-accent-500/40
+                             focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500"
+                      [class.mx-auto]="shot.height > shot.width"
+                      [class.max-w-[16rem]]="shot.height > shot.width"
+                    >
+                      <img
+                        [src]="shotUrl(d.caseStudy.slug, $index)"
+                        [alt]="d.caseStudy.title + ' — ' + shot.caption[locale()]"
+                        [width]="shot.width"
+                        [height]="shot.height"
+                        loading="lazy"
+                        decoding="async"
+                        class="h-auto w-full"
+                      />
+                    </a>
+                    <figcaption class="mt-2 text-center text-xs text-muted-foreground">{{ shot.caption[locale()] }}</figcaption>
+                  </figure>
+                </li>
+              }
+            </ul>
+          </section>
+        }
       </article>
 
       <section class="border-t border-border bg-surface-alt px-4 py-14 sm:px-6">

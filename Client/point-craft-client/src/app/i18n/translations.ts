@@ -130,6 +130,7 @@ export interface Translations {
     relatedServices: string;
     otherProjects: string;
     viewProject: string;
+    screenshots: string;
     ctaHeading: string;
     ctaText: string;
     ctaButton: string;
@@ -386,7 +387,8 @@ const en: Translations = {
     results: 'In numbers',
     relatedServices: 'Related services',
     otherProjects: 'Other projects',
-    viewProject: 'Open project',
+    viewProject: 'Visit the website',
+    screenshots: 'Screenshots',
     ctaHeading: 'Need something similar?',
     ctaText: 'Tell us about your task — we’ll reply with a scope and cost estimate.',
     ctaButton: 'Discuss your project',
@@ -651,7 +653,8 @@ const ru: Translations = {
     results: 'В цифрах',
     relatedServices: 'Связанные услуги',
     otherProjects: 'Другие проекты',
-    viewProject: 'Открыть проект',
+    viewProject: 'Открыть сайт',
+    screenshots: 'Скриншоты',
     ctaHeading: 'Нужен похожий проект?',
     ctaText: 'Расскажите о задаче — ответим с оценкой объёма и стоимости.',
     ctaButton: 'Обсудить проект',

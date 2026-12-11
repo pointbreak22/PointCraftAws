@@ -31,6 +31,8 @@ export interface SeoData {
   noindex?: boolean;
   /** Which link-preview card to show: the development one (default) or the design one. */
   section?: 'dev' | 'design';
+  /** Page-specific link-preview picture (absolute URL), instead of the site-wide card. */
+  image?: { url: string; width: number; height: number; alt: string };
 }
 
 const OG_LOCALE: Record<Locale, string> = { ru: 'ru_RU', en: 'en_US' };
@@ -50,7 +52,8 @@ export class SeoService {
     const locale = this.localeStore.locale();
     const url = SITE_URL + localizePath(data.path, locale);
     const isDesign = data.section === 'design';
-    const ogImage = (isDesign ? OG_IMAGE_DESIGN : OG_IMAGE)[locale];
+    const ogImage = data.image?.url ?? (isDesign ? OG_IMAGE_DESIGN : OG_IMAGE)[locale];
+    const ogImageSize = data.image ?? OG_IMAGE_SIZE;
 
     this.title.setTitle(data.title);
     this.meta.updateTag({ name: 'description', content: data.description });
@@ -64,9 +67,9 @@ export class SeoService {
     this.meta.updateTag({ property: 'og:title', content: data.title });
     this.meta.updateTag({ property: 'og:description', content: data.description });
     this.meta.updateTag({ property: 'og:image', content: ogImage });
-    this.meta.updateTag({ property: 'og:image:width', content: String(OG_IMAGE_SIZE.width) });
-    this.meta.updateTag({ property: 'og:image:height', content: String(OG_IMAGE_SIZE.height) });
-    this.meta.updateTag({ property: 'og:image:alt', content: `${SITE_NAME} — ${isDesign ? this.localeStore.t().design.footerTagline : this.localeStore.t().seo.organizationDescription}` });
+    this.meta.updateTag({ property: 'og:image:width', content: String(ogImageSize.width) });
+    this.meta.updateTag({ property: 'og:image:height', content: String(ogImageSize.height) });
+    this.meta.updateTag({ property: 'og:image:alt', content: data.image?.alt ?? `${SITE_NAME} — ${isDesign ? this.localeStore.t().design.footerTagline : this.localeStore.t().seo.organizationDescription}` });
     this.meta.updateTag({ property: 'og:locale', content: OG_LOCALE[locale] });
     this.meta.updateTag({ property: 'og:locale:alternate', content: OG_LOCALE[locale === 'ru' ? 'en' : 'ru'] });
     this.meta.updateTag({ name: 'twitter:card', content: 'summary_large_image' });

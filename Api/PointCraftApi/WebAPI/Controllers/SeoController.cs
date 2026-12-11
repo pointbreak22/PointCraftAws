@@ -21,6 +21,21 @@ public class SeoController(
 {
     private static readonly XNamespace Sitemap = "http://www.sitemaps.org/schemas/sitemap/0.9";
     private static readonly XNamespace Xhtml = "http://www.w3.org/1999/xhtml";
+    private static readonly XNamespace Image = "http://www.google.com/schemas/sitemap-image/1.1";
+
+    // Case study pictures (public/img/projects/<slug>/cover.webp, 1.webp…), static in the client
+    // (src/app/i18n/case-media.ts) — keep the screenshot counts in sync with it.
+    private static readonly Dictionary<string, int> ProjectScreenshotCounts = new()
+    {
+        ["realtime-messenger"] = 5,
+        ["seo-link-marketplace"] = 5,
+        ["msys-music-workstation"] = 7,
+        ["wholesale-ecommerce-store"] = 5,
+        ["browser-automation-platform"] = 2,
+        ["artstil-advertising-store"] = 5,
+        ["docmind-rag-assistant"] = 4,
+        ["priceradar-price-forecasting"] = 4,
+    };
 
     // "Projects I can take on at any moment" (/ideas/:slug). Their content is static in the
     // client (src/app/i18n/project-ideas.ts), not in the CMS — keep this list in sync with it.
@@ -84,15 +99,29 @@ public class SeoController(
 
         var urlset = new XElement(Sitemap + "urlset",
             new XAttribute(XNamespace.Xmlns + "xhtml", Xhtml),
+            new XAttribute(XNamespace.Xmlns + "image", Image),
             paths.SelectMany(page => new[] { "ru", "en" }.Select(locale => new XElement(Sitemap + "url",
                 new XElement(Sitemap + "loc", baseUrl + Localize(page.Path, locale)),
                 new XElement(Sitemap + "changefreq", "weekly"),
                 new XElement(Sitemap + "priority", page.Priority),
                 Alternate("ru", baseUrl + Localize(page.Path, "ru")),
                 Alternate("en", baseUrl + Localize(page.Path, "en")),
-                Alternate("x-default", baseUrl + Localize(page.Path, "ru"))))));
+                Alternate("x-default", baseUrl + Localize(page.Path, "ru")),
+                ProjectImages(baseUrl, page.Path)))));
 
         return Content("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n" + urlset, "application/xml; charset=utf-8");
+    }
+
+    private static IEnumerable<XElement> ProjectImages(string baseUrl, string path)
+    {
+        const string prefix = "/projects/";
+        if (!path.StartsWith(prefix) || !ProjectScreenshotCounts.TryGetValue(path[prefix.Length..], out var count))
+            return [];
+
+        var folder = $"{baseUrl}/img/projects/{path[prefix.Length..]}/";
+        return new[] { "cover.webp" }
+            .Concat(Enumerable.Range(1, count).Select(i => $"{i}.webp"))
+            .Select(file => new XElement(Image + "image", new XElement(Image + "loc", folder + file)));
     }
 
     private static string Localize(string path, string locale) =>

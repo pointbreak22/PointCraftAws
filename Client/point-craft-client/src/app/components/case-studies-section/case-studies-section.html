@@ -21,6 +21,19 @@
           class="surface-card tilt group relative flex flex-col rounded-2xl border border-border bg-surface p-5 transition duration-300 sm:p-7
                    card-glow motion-safe:hover:-translate-y-1 hover:border-transparent hover:shadow-2xl hover:shadow-accent-500/10"
           >
+            @if (caseMedia[item.slug]; as media) {
+              <div class="-mx-5 -mt-5 mb-5 overflow-hidden rounded-t-2xl border-b border-border bg-surface-alt sm:-mx-7 sm:-mt-7 sm:mb-6">
+                <img
+                  [src]="coverUrl(item.slug)"
+                  [alt]="media.coverAlt[locale()]"
+                  [width]="coverSize.width"
+                  [height]="coverSize.height"
+                  loading="lazy"
+                  decoding="async"
+                  class="aspect-[16/10] w-full object-cover object-top transition duration-500 motion-safe:group-hover:scale-[1.03]"
+                />
+              </div>
+            }
             <h3 class="text-lg font-bold text-foreground sm:text-xl">
               <a
                 [routerLink]="prefix() + '/projects/' + item.slug"
@@ -47,8 +60,8 @@
               </ul>
             }
 
-            <div class="-mx-5 -mb-5 mt-6 flex flex-col gap-4 rounded-b-2xl border-t border-border bg-surface-alt/60 px-5 py-5 sm:-mx-7 sm:-mb-7 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between sm:px-7">
-              <div class="grid grid-cols-3 gap-3 sm:flex sm:flex-wrap sm:gap-5">
+            <div class="-mx-5 -mb-5 mt-6 flex flex-col gap-4 rounded-b-2xl border-t border-border bg-surface-alt/60 px-5 py-5 sm:-mx-7 sm:-mb-7 sm:px-7">
+              <div class="grid gap-x-4 gap-y-3 {{ item.results.length === 4 ? 'grid-cols-2 lg:grid-cols-4' : item.results.length === 2 ? 'grid-cols-2' : 'grid-cols-3' }}">
                 @for (result of item.results; track result.label) {
                   <div class="min-w-0">
                     <p class="text-gradient break-words font-display text-base font-extrabold leading-tight sm:text-xl">{{ result.value }}</p>

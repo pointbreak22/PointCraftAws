@@ -17,6 +17,10 @@ namespace WebAPI.SeedData;
 //   revision 6 — the "MVP launch in 3–6 weeks" trust point no longer promises a fixed timeline.
 //   revision 7 — the ARTstil case study gets its live site link and a fuller write-up.
 //   revision 8 — the "Website support & ongoing development" service, appended after the others.
+//   revision 9 — the ARTstil "Migration" result reads "WordPress → Next + Nest" (backend is NestJS too).
+//   revision 10 — case studies no longer link to their GitHub repositories (the footer links the
+//                 GitHub profile); the messenger links to its live demo instead.
+//   revision 11 — two Python case studies (DocMind, PriceRadar), appended after the existing ones.
 //
 // A table is only rewritten when it's empty or still holds exactly the original seed (matched
 // by English title); anything the admin added or renamed is kept and just gets a slug.
@@ -29,6 +33,9 @@ public static partial class ContentSeeder
     private const int MvpTrustPointRevision = 6;
     private const int ArtstilLiveSiteRevision = 7;
     private const int SupportServiceRevision = 8;
+    private const int ArtstilMigrationResultRevision = 9;
+    private const int ProjectLinksRevision = 10;
+    private const int PythonCaseStudiesRevision = 11;
     private static readonly string[] BackendLanguages = ["Python (Django / Flask)", "Java (Spring Boot)"];
 
     // English titles of the content seeded before the relaunch (revision 1, never recorded as a
@@ -92,6 +99,43 @@ public static partial class ContentSeeder
             db.AppliedContentRevisions.Add(new AppliedContentRevision { Revision = SupportServiceRevision, AppliedAtUtc = DateTime.UtcNow });
             await db.SaveChangesAsync(cancellationToken);
         }
+
+        if (!applied.Contains(ArtstilMigrationResultRevision))
+        {
+            await UpdateArtstilMigrationResultAsync(db, logger, cancellationToken);
+            db.AppliedContentRevisions.Add(new AppliedContentRevision { Revision = ArtstilMigrationResultRevision, AppliedAtUtc = DateTime.UtcNow });
+            await db.SaveChangesAsync(cancellationToken);
+        }
+
+        if (!applied.Contains(ProjectLinksRevision))
+        {
+            await ReplaceRepositoryLinksAsync(db, logger, cancellationToken);
+            db.AppliedContentRevisions.Add(new AppliedContentRevision { Revision = ProjectLinksRevision, AppliedAtUtc = DateTime.UtcNow });
+            await db.SaveChangesAsync(cancellationToken);
+        }
+
+        if (!applied.Contains(PythonCaseStudiesRevision))
+        {
+            await AddPythonCaseStudiesAsync(db, logger, cancellationToken);
+            db.AppliedContentRevisions.Add(new AppliedContentRevision { Revision = PythonCaseStudiesRevision, AppliedAtUtc = DateTime.UtcNow });
+            await db.SaveChangesAsync(cancellationToken);
+        }
+    }
+
+    // Only a result that still holds the seeded value is rewritten; anything the admin changed is kept.
+    private static async Task UpdateArtstilMigrationResultAsync(ApplicationDbContext db, ILogger logger, CancellationToken cancellationToken)
+    {
+        var caseStudy = await db.SiteCaseStudies.FirstOrDefaultAsync(x => x.Slug == ArtstilCaseStudy.Slug, cancellationToken);
+        if (caseStudy is null || !caseStudy.Results.Any(x => x.Value == ArtstilCaseStudy.Revision4MigrationValue))
+        {
+            logger.LogInformation("Content revision {Revision}: no seeded migration result on {Slug}, kept as is.", ArtstilMigrationResultRevision, ArtstilCaseStudy.Slug);
+            return;
+        }
+
+        // A new list (not an in-place edit) so EF sees the JSON column change.
+        caseStudy.Results = caseStudy.Results
+            .Select(x => x.Value == ArtstilCaseStudy.Revision4MigrationValue ? x with { Value = ArtstilCaseStudy.MigrationValue } : x)
+            .ToList();
     }
 
     // The live link is added unless the admin already set one; the texts and results are only
@@ -116,6 +160,41 @@ public static partial class ContentSeeder
         }
 
         caseStudy.Url = url;
+    }
+
+    // A case study page links to a live site only: a link to one of our GitHub repositories is
+    // dropped (the messenger gets its live demo instead); any other link the admin set is kept.
+    private static async Task ReplaceRepositoryLinksAsync(ApplicationDbContext db, ILogger logger, CancellationToken cancellationToken)
+    {
+        var caseStudies = await db.SiteCaseStudies
+            .Where(x => x.Url != null && x.Url.StartsWith(RepositoryLinkPrefix))
+            .ToListAsync(cancellationToken);
+        foreach (var caseStudy in caseStudies)
+        {
+            caseStudy.Url = caseStudy.Slug == RelaunchContent.MessengerSlug ? RelaunchContent.MessengerLiveUrl : null;
+        }
+
+        logger.LogInformation("Content revision {Revision}: {Count} repository link(s) replaced.", ProjectLinksRevision, caseStudies.Count);
+    }
+
+    private const string RepositoryLinkPrefix = "https://github.com/pointbreak22/";
+
+    // Appended after the admin's current case studies; one whose slug already exists is kept as is.
+    private static async Task AddPythonCaseStudiesAsync(ApplicationDbContext db, ILogger logger, CancellationToken cancellationToken)
+    {
+        var sortOrder = await db.SiteCaseStudies.MaxAsync(x => (int?)x.SortOrder, cancellationToken) ?? 0;
+        foreach (var caseStudy in PythonCaseStudies.Create())
+        {
+            if (await db.SiteCaseStudies.AnyAsync(x => x.Slug == caseStudy.Slug, cancellationToken))
+            {
+                logger.LogInformation("Content revision {Revision}: case study {Slug} already exists, kept as is.", PythonCaseStudiesRevision, caseStudy.Slug);
+                continue;
+            }
+
+            caseStudy.Id = Guid.NewGuid();
+            caseStudy.SortOrder = ++sortOrder;
+            db.SiteCaseStudies.Add(caseStudy);
+        }
     }
 
     // Only the seeded wording is replaced; a trust point the admin already reworded is kept as is.

@@ -367,11 +367,14 @@ public static class RelaunchContent
         },
     ];
 
+    public const string MessengerSlug = "realtime-messenger";
+    public const string MessengerLiveUrl = "https://messenger.pointbreakvexforge.com";
+
     public static List<SiteCaseStudy> CaseStudies() =>
     [
         new()
         {
-            SortOrder = 1, Slug = "realtime-messenger",
+            SortOrder = 1, Slug = MessengerSlug,
             TitleEn = "Real-time messenger with video calls on Azure", TitleRu = "Real-time мессенджер с видеозвонками в Azure",
             TaskEn = "Build a full messenger: private and group chats, attachments, presence, audio/video calls, and moderation — deployed in the cloud.",
             TaskRu = "Сделать полноценный мессенджер: личные и групповые чаты, вложения, онлайн-статусы, аудио- и видеозвонки и модерация — с развёртыванием в облаке.",
@@ -393,7 +396,7 @@ public static class RelaunchContent
                 """,
             Stack = [".NET 10", "ASP.NET Core", "MediatR (CQRS)", "SignalR", "WebRTC", "Redis", "PostgreSQL", "Angular 21", "Azure", "OpenTelemetry"],
             ServiceSlugs = ["realtime-apps", "web-services", "devops-cloud"],
-            Url = "https://github.com/pointbreak22/MessengerApi",
+            Url = MessengerLiveUrl,
             Results =
             [
                 new("Calls", "Звонки", "WebRTC"),
@@ -425,7 +428,6 @@ public static class RelaunchContent
                 """,
             Stack = [".NET 10", "MediatR (CQRS)", "EF Core", "PostgreSQL", "SignalR", "JWT + refresh tokens", "Angular 21", "xUnit", "Testcontainers", "GitHub Actions"],
             ServiceSlugs = ["marketplaces-ecommerce", "legacy-migration", "realtime-apps", "web-services"],
-            Url = "https://github.com/pointbreak22/PointBreakLinks",
             Results =
             [
                 new("Business modules", "Бизнес-модулей", "15"),
