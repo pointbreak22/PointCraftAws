@@ -10,6 +10,10 @@ public static class ArtstilCaseStudy
     public const string Slug = "artstil-advertising-store";
     public const string LiveUrl = "https://premierartstil.eu";
 
+    // The "Migration" result: revision 9 rewrites the old value while the case study still holds it.
+    public const string Revision4MigrationValue = "WordPress → Next.js";
+    public const string MigrationValue = "WordPress → Next + Nest";
+
     // English task and solution as revision 4 seeded them: revision 7 only rewrites the texts
     // while they still match, so a case study the admin already edited keeps their wording.
     public const string Revision4TaskEn = "Replace an advertising agency's WordPress site with a custom store: products with prices go to the cart and checkout, services priced on request become lead forms, and every order and lead reaches 1C.";
@@ -57,7 +61,7 @@ public static class ArtstilCaseStudy
             new("Products and services in the catalog", "Товаров и услуг в каталоге", "2 000+"),
             new("Storefront languages", "Языка витрины", "3"),
             new("Currencies", "Валюты", "4"),
-            new("Migration", "Миграция", "WordPress → Next.js"),
+            new("Migration", "Миграция", MigrationValue),
         ];
     }
 }
