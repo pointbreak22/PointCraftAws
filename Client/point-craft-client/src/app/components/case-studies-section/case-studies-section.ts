@@ -5,6 +5,7 @@ import { ContentStore } from '../../stores/content.store';
 import { LocaleStore } from '../../stores/locale.store';
 import { RevealOnScroll } from '../../shared/reveal-on-scroll.directive';
 import { Spotlight } from '../../shared/spotlight.directive';
+import { CASE_COVER_SIZE, CASE_MEDIA, caseCoverUrl } from '../../i18n/case-media';
 
 @Component({
   selector: 'app-case-studies-section',
@@ -18,4 +19,8 @@ export class CaseStudiesSection {
   private readonly localeStore = inject(LocaleStore);
   protected readonly t = this.localeStore.t;
   protected readonly prefix = this.localeStore.prefix;
+  protected readonly locale = this.localeStore.locale;
+  protected readonly caseMedia = CASE_MEDIA;
+  protected readonly coverSize = CASE_COVER_SIZE;
+  protected readonly coverUrl = caseCoverUrl;
 }

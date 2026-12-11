@@ -7,6 +7,7 @@ import { SeoService } from '../../core/seo/seo.service';
 import { projectPageSeo, snippet } from '../../core/seo/page-seo';
 import { ORGANIZATION_ID, SITE_URL } from '../../core/seo/site';
 import { breadcrumbJsonLd } from '../../core/seo/structured-data';
+import { CASE_COVER_SIZE, CASE_MEDIA, caseOgImageUrl, caseShotUrl } from '../../i18n/case-media';
 import { localizePath } from '../../shared/locale-path';
 import { splitParagraphs } from '../../shared/paragraphs';
 import { ContentStore } from '../../stores/content.store';
@@ -34,6 +35,9 @@ export class ProjectPage {
   protected readonly prefix = this.localeStore.prefix;
   protected readonly detail = this.contentStore.caseStudyDetail;
   protected readonly paragraphs = computed(() => splitParagraphs(this.detail()?.body ?? ''));
+  protected readonly locale = this.localeStore.locale;
+  protected readonly media = computed(() => CASE_MEDIA[this.slug()] ?? null);
+  protected readonly shotUrl = caseShotUrl;
   protected readonly otherProjects = computed(() =>
     this.contentStore.caseStudies().filter((item) => item.slug !== this.slug()),
   );
@@ -56,12 +60,17 @@ export class ProjectPage {
       const locale = this.localeStore.locale();
       const path = `/projects/${caseStudy.slug}`;
       const pageSeo = projectPageSeo(caseStudy.slug, locale);
+      const media = CASE_MEDIA[caseStudy.slug];
+      const coverUrl = media ? SITE_URL + caseOgImageUrl(caseStudy.slug) : null;
       this.seo.update({
         title: pageSeo ? `${pageSeo.title} | ${t.seo.serviceTitleSuffix}` : `${caseStudy.title} — ${t.seo.projectTitleSuffix}`,
         description: pageSeo?.description ?? snippet(caseStudy.task),
         keywords: [...(pageSeo?.keywords ?? []), ...caseStudy.stack],
         path,
         type: 'article',
+        ...(media && coverUrl
+          ? { image: { url: coverUrl, ...CASE_COVER_SIZE, alt: media.coverAlt[locale] } }
+          : {}),
         jsonLd: [
           {
             '@type': 'CreativeWork',
@@ -74,6 +83,14 @@ export class ProjectPage {
             keywords: [...(pageSeo?.keywords ?? []), ...caseStudy.stack].join(', '),
             creator: { '@id': ORGANIZATION_ID },
             ...(caseStudy.url ? { sameAs: caseStudy.url } : {}),
+            ...(media
+              ? {
+                  image: [
+                    coverUrl,
+                    ...media.shots.map((_, index) => SITE_URL + caseShotUrl(caseStudy.slug, index)),
+                  ],
+                }
+              : {}),
             about: detail.services.map((service) => ({
               '@type': 'Service',
               name: service.title,

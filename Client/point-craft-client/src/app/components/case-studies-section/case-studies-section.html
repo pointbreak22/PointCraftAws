@@ -21,6 +21,19 @@
           class="surface-card tilt group relative flex flex-col rounded-2xl border border-border bg-surface p-5 transition duration-300 sm:p-7
                    card-glow motion-safe:hover:-translate-y-1 hover:border-transparent hover:shadow-2xl hover:shadow-accent-500/10"
           >
+            @if (caseMedia[item.slug]; as media) {
+              <div class="-mx-5 -mt-5 mb-5 overflow-hidden rounded-t-2xl border-b border-border bg-surface-alt sm:-mx-7 sm:-mt-7 sm:mb-6">
+                <img
+                  [src]="coverUrl(item.slug)"
+                  [alt]="media.coverAlt[locale()]"
+                  [width]="coverSize.width"
+                  [height]="coverSize.height"
+                  loading="lazy"
+                  decoding="async"
+                  class="aspect-[16/10] w-full object-cover object-top transition duration-500 motion-safe:group-hover:scale-[1.03]"
+                />
+              </div>
+            }
             <h3 class="text-lg font-bold text-foreground sm:text-xl">
               <a
                 [routerLink]="prefix() + '/projects/' + item.slug"

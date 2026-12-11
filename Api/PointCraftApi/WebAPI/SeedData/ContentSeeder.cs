@@ -17,6 +17,8 @@ namespace WebAPI.SeedData;
 //   revision 6 — the "MVP launch in 3–6 weeks" trust point no longer promises a fixed timeline.
 //   revision 7 — the ARTstil case study gets its live site link and a fuller write-up.
 //   revision 8 — the "Website support & ongoing development" service, appended after the others.
+//   revision 10 — case studies no longer link to their GitHub repositories (the footer links the
+//                 GitHub profile); the messenger links to its live demo instead.
 //
 // A table is only rewritten when it's empty or still holds exactly the original seed (matched
 // by English title); anything the admin added or renamed is kept and just gets a slug.
@@ -29,6 +31,7 @@ public static partial class ContentSeeder
     private const int MvpTrustPointRevision = 6;
     private const int ArtstilLiveSiteRevision = 7;
     private const int SupportServiceRevision = 8;
+    private const int ProjectLinksRevision = 10;
     private static readonly string[] BackendLanguages = ["Python (Django / Flask)", "Java (Spring Boot)"];
 
     // English titles of the content seeded before the relaunch (revision 1, never recorded as a
@@ -92,6 +95,13 @@ public static partial class ContentSeeder
             db.AppliedContentRevisions.Add(new AppliedContentRevision { Revision = SupportServiceRevision, AppliedAtUtc = DateTime.UtcNow });
             await db.SaveChangesAsync(cancellationToken);
         }
+
+        if (!applied.Contains(ProjectLinksRevision))
+        {
+            await ReplaceRepositoryLinksAsync(db, logger, cancellationToken);
+            db.AppliedContentRevisions.Add(new AppliedContentRevision { Revision = ProjectLinksRevision, AppliedAtUtc = DateTime.UtcNow });
+            await db.SaveChangesAsync(cancellationToken);
+        }
     }
 
     // The live link is added unless the admin already set one; the texts and results are only
@@ -117,6 +127,23 @@ public static partial class ContentSeeder
 
         caseStudy.Url = url;
     }
+
+    // A case study page links to a live site only: a link to one of our GitHub repositories is
+    // dropped (the messenger gets its live demo instead); any other link the admin set is kept.
+    private static async Task ReplaceRepositoryLinksAsync(ApplicationDbContext db, ILogger logger, CancellationToken cancellationToken)
+    {
+        var caseStudies = await db.SiteCaseStudies
+            .Where(x => x.Url != null && x.Url.StartsWith(RepositoryLinkPrefix))
+            .ToListAsync(cancellationToken);
+        foreach (var caseStudy in caseStudies)
+        {
+            caseStudy.Url = caseStudy.Slug == RelaunchContent.MessengerSlug ? RelaunchContent.MessengerLiveUrl : null;
+        }
+
+        logger.LogInformation("Content revision {Revision}: {Count} repository link(s) replaced.", ProjectLinksRevision, caseStudies.Count);
+    }
+
+    private const string RepositoryLinkPrefix = "https://github.com/pointbreak22/";
 
     // Only the seeded wording is replaced; a trust point the admin already reworded is kept as is.
     private static async Task RewordMvpTrustPointAsync(ApplicationDbContext db, ILogger logger, CancellationToken cancellationToken)
