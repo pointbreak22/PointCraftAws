@@ -196,6 +196,30 @@ const PROJECTS: Record<string, Record<Locale, PageSeo>> = {
       keywords: ['online store with 1C integration', 'WordPress migration', 'advertising agency website', 'Next.js', 'NestJS', 'e-commerce case study'],
     },
   },
+  'docmind-rag-assistant': {
+    ru: {
+      title: 'Кейс: DocMind, ИИ-ассистент по документам на Python (RAG)',
+      description: 'RAG-сервис на Python: вопросы к PDF, Word и Markdown с ответами и ссылками на страницы, гибридный поиск в Qdrant, Claude и локальные LLM, FastAPI.',
+      keywords: ['RAG на Python', 'ИИ-ассистент по документам', 'чат-бот по базе знаний', 'Qdrant', 'FastAPI', 'Claude API', 'разработка на Python'],
+    },
+    en: {
+      title: 'Case study: DocMind, a Python RAG assistant for your documents',
+      description: 'A Python RAG service: ask PDF, Word and Markdown files and get answers with page citations; hybrid search in Qdrant, Claude or local LLMs, FastAPI.',
+      keywords: ['Python RAG', 'AI document assistant', 'knowledge base chatbot', 'Qdrant', 'FastAPI', 'Claude API', 'Python development'],
+    },
+  },
+  'priceradar-price-forecasting': {
+    ru: {
+      title: 'Кейс: PriceRadar, мониторинг цен с ML-прогнозом на Python',
+      description: 'Мониторинг цен на маркетплейсах на Python: очистка данных в pandas, прогноз на 14 дней в scikit-learn, сигналы «покупать/ждать» и уведомления в Telegram.',
+      keywords: ['мониторинг цен', 'парсинг цен на Python', 'прогноз цен машинное обучение', 'pandas', 'scikit-learn', 'Telegram-бот', 'разработка на Python'],
+    },
+    en: {
+      title: 'Case study: PriceRadar, price tracking with ML forecasts in Python',
+      description: 'Marketplace price tracking in Python: pandas data cleaning, a 14-day scikit-learn forecast, buy/wait signals and Telegram alerts.',
+      keywords: ['price monitoring', 'Python price scraping', 'ML price forecasting', 'pandas', 'scikit-learn', 'Telegram bot', 'Python development'],
+    },
+  },
 };
 
 export function servicePageSeo(slug: string, locale: Locale): PageSeo | undefined {

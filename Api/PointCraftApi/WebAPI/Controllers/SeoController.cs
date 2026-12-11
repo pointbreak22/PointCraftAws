@@ -33,6 +33,8 @@ public class SeoController(
         ["wholesale-ecommerce-store"] = 5,
         ["browser-automation-platform"] = 2,
         ["artstil-advertising-store"] = 5,
+        ["docmind-rag-assistant"] = 4,
+        ["priceradar-price-forecasting"] = 4,
     };
 
     // "Projects I can take on at any moment" (/ideas/:slug). Their content is static in the

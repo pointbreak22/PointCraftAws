@@ -83,6 +83,24 @@ export const CASE_MEDIA: Record<string, CaseMedia> = {
       { width: 390, height: 844, caption: { ru: 'Мобильная версия', en: 'Mobile version' } },
     ],
   },
+  'docmind-rag-assistant': {
+    coverAlt: { ru: 'DocMind: ответ по загруженному PDF со ссылками на страницы', en: 'DocMind: an answer from an uploaded PDF with page citations' },
+    shots: [
+      wide('Вопрос к загруженному PDF: ответ со ссылками на страницы', 'Question to an uploaded PDF: answer with page citations'),
+      wide('Вопрос на русском, ответ из английского документа; фрагмент-источник', 'Question in Russian answered from an English document; the source passage'),
+      wide('Уточняющий вопрос в том же чате', 'Follow-up question in the same chat'),
+      wide('Чаты, загрузка файлов и режимы поиска', 'Chats, file upload and search modes'),
+    ],
+  },
+  'priceradar-price-forecasting': {
+    coverAlt: { ru: 'PriceRadar: дашборд цен с прогнозом', en: 'PriceRadar: price dashboard with a forecast' },
+    shots: [
+      { width: 1440, height: 1010, caption: { ru: 'Сигнал «Покупать»: история цены и прогноз на 14 дней', en: '“Buy” signal: price history and a 14-day forecast' } },
+      { width: 1440, height: 1010, caption: { ru: 'Сигнал «Подождать»: модель ждёт снижения цены', en: '“Wait” signal: the model expects a price drop' } },
+      { width: 1440, height: 1010, caption: { ru: 'Тёмная тема и алерты в Telegram', en: 'Dark theme and Telegram alerts' } },
+      { width: 585, height: 996, caption: { ru: 'Мобильная версия', en: 'Mobile version' } },
+    ],
+  },
 };
 
 export const caseCoverUrl = (slug: string): string => `/img/projects/${slug}/cover.webp`;

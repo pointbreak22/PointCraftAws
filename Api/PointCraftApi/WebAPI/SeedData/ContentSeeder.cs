@@ -19,6 +19,7 @@ namespace WebAPI.SeedData;
 //   revision 8 — the "Website support & ongoing development" service, appended after the others.
 //   revision 10 — case studies no longer link to their GitHub repositories (the footer links the
 //                 GitHub profile); the messenger links to its live demo instead.
+//   revision 11 — two Python case studies (DocMind, PriceRadar), appended after the existing ones.
 //
 // A table is only rewritten when it's empty or still holds exactly the original seed (matched
 // by English title); anything the admin added or renamed is kept and just gets a slug.
@@ -32,6 +33,7 @@ public static partial class ContentSeeder
     private const int ArtstilLiveSiteRevision = 7;
     private const int SupportServiceRevision = 8;
     private const int ProjectLinksRevision = 10;
+    private const int PythonCaseStudiesRevision = 11;
     private static readonly string[] BackendLanguages = ["Python (Django / Flask)", "Java (Spring Boot)"];
 
     // English titles of the content seeded before the relaunch (revision 1, never recorded as a
@@ -102,6 +104,13 @@ public static partial class ContentSeeder
             db.AppliedContentRevisions.Add(new AppliedContentRevision { Revision = ProjectLinksRevision, AppliedAtUtc = DateTime.UtcNow });
             await db.SaveChangesAsync(cancellationToken);
         }
+
+        if (!applied.Contains(PythonCaseStudiesRevision))
+        {
+            await AddPythonCaseStudiesAsync(db, logger, cancellationToken);
+            db.AppliedContentRevisions.Add(new AppliedContentRevision { Revision = PythonCaseStudiesRevision, AppliedAtUtc = DateTime.UtcNow });
+            await db.SaveChangesAsync(cancellationToken);
+        }
     }
 
     // The live link is added unless the admin already set one; the texts and results are only
@@ -144,6 +153,24 @@ public static partial class ContentSeeder
     }
 
     private const string RepositoryLinkPrefix = "https://github.com/pointbreak22/";
+
+    // Appended after the admin's current case studies; one whose slug already exists is kept as is.
+    private static async Task AddPythonCaseStudiesAsync(ApplicationDbContext db, ILogger logger, CancellationToken cancellationToken)
+    {
+        var sortOrder = await db.SiteCaseStudies.MaxAsync(x => (int?)x.SortOrder, cancellationToken) ?? 0;
+        foreach (var caseStudy in PythonCaseStudies.Create())
+        {
+            if (await db.SiteCaseStudies.AnyAsync(x => x.Slug == caseStudy.Slug, cancellationToken))
+            {
+                logger.LogInformation("Content revision {Revision}: case study {Slug} already exists, kept as is.", PythonCaseStudiesRevision, caseStudy.Slug);
+                continue;
+            }
+
+            caseStudy.Id = Guid.NewGuid();
+            caseStudy.SortOrder = ++sortOrder;
+            db.SiteCaseStudies.Add(caseStudy);
+        }
+    }
 
     // Only the seeded wording is replaced; a trust point the admin already reworded is kept as is.
     private static async Task RewordMvpTrustPointAsync(ApplicationDbContext db, ILogger logger, CancellationToken cancellationToken)
