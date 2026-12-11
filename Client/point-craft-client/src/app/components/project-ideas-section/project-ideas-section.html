@@ -24,7 +24,7 @@
       </p>
     </div>
 
-    <!-- Top 3: large cards with the rank as a gradient numeral. -->
+    <!-- Top 3: large cards with the rank as a gradient numeral, kept inside the card padding and faded downwards. -->
     <ol class="mt-10 grid grid-cols-1 gap-5 sm:mt-14 lg:grid-cols-3">
       @for (idea of top(); track idea.slug; let i = $index) {
         <li
@@ -35,8 +35,8 @@
         >
           <span
             aria-hidden="true"
-            class="text-gradient pointer-events-none absolute -right-2 -top-4 select-none font-display text-[7rem] font-extrabold leading-none opacity-20
-                   transition-opacity duration-300 group-hover:opacity-35"
+            class="text-gradient pointer-events-none absolute right-5 top-4 select-none font-display text-[4.5rem] font-extrabold leading-[0.85] tracking-tight opacity-30
+                   [mask-image:linear-gradient(to_bottom,black_35%,transparent)] transition-opacity duration-300 group-hover:opacity-50 sm:right-6 sm:top-5 sm:text-[5.5rem]"
           >{{ idea.rank }}</span>
 
           <div class="flex items-center gap-3">

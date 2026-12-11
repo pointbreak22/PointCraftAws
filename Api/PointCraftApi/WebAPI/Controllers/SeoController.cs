@@ -32,7 +32,7 @@ public class SeoController(
         ["msys-music-workstation"] = 7,
         ["wholesale-ecommerce-store"] = 5,
         ["browser-automation-platform"] = 2,
-        ["artstil-advertising-store"] = 3,
+        ["artstil-advertising-store"] = 5,
         ["docmind-rag-assistant"] = 4,
         ["priceradar-price-forecasting"] = 4,
     };
