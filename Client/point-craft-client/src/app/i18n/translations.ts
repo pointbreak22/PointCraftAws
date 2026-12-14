@@ -470,7 +470,7 @@ const en: Translations = {
     contactPlaceholders: {
       whatsapp: 'Phone number or @username',
       telegram: '@username or phone number',
-      viber: '',
+      viber: 'Phone number or username',
       phone: '',
       email: 'name@mail.com',
     },
@@ -745,7 +745,7 @@ const ru: Translations = {
     contactPlaceholders: {
       whatsapp: 'Номер телефона или @username',
       telegram: '@username или номер телефона',
-      viber: '',
+      viber: 'Номер телефона или имя пользователя',
       phone: '',
       email: 'name@mail.ru',
     },

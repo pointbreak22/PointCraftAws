@@ -81,12 +81,12 @@ export class ContactSection {
   protected readonly contactInputType = computed(() => (this.selectedMethod() === 'email' ? 'email' : 'text'));
   protected readonly contactInputMode = computed(() => {
     const method = this.selectedMethod();
-    // WhatsApp and Telegram take a @username too, so their keyboard must have letters.
-    return method === 'email' ? 'email' : method === 'telegram' || method === 'whatsapp' ? 'text' : 'tel';
+    // Messengers take a username too, so their keyboard must have letters; only a call is digits-only.
+    return method === 'email' ? 'email' : method === 'phone' ? 'tel' : 'text';
   });
   protected readonly contactAutocomplete = computed(() => {
     const method = this.selectedMethod();
-    return method === 'email' ? 'email' : method === 'telegram' || method === 'whatsapp' ? 'off' : 'tel';
+    return method === 'email' ? 'email' : method === 'phone' ? 'tel' : 'off';
   });
 
   submit(): void {
