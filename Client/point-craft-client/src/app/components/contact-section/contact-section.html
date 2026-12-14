@@ -69,6 +69,7 @@
             id="contact-method"
             type="text"
             formControlName="contact"
+            [placeholder]="t().contact.contactPlaceholder"
             [attr.aria-invalid]="form.controls.contact.invalid && form.controls.contact.touched"
             [attr.aria-describedby]="form.controls.contact.invalid && form.controls.contact.touched ? 'contact-method-error' : null"
             class="w-full rounded-xl border border-border-strong bg-surface-alt px-4 py-3 text-sm text-foreground transition

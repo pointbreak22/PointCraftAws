@@ -195,6 +195,7 @@ export interface Translations {
     nameLabel: string;
     nameError: string;
     contactLabel: string;
+    contactPlaceholder: string;
     contactError: string;
     projectTypeLabel: string;
     projectTypePlaceholder: string;
@@ -460,8 +461,9 @@ const en: Translations = {
     successMessage: "Request sent. We'll get back to you shortly.",
     nameLabel: 'Name',
     nameError: 'Please enter your name',
-    contactLabel: 'Email or Telegram',
-    contactError: 'Please enter an email or Telegram handle',
+    contactLabel: 'Phone (WhatsApp, Viber), Telegram or email',
+    contactPlaceholder: '+373 … , @username or name@mail.com',
+    contactError: 'Please enter a phone number, Telegram handle or email',
     projectTypeLabel: 'Project type',
     projectTypePlaceholder: 'Need advice first',
     messageLabel: 'What do you need built',
@@ -726,8 +728,9 @@ const ru: Translations = {
     successMessage: 'Заявка отправлена. Мы свяжемся с вами в ближайшее время.',
     nameLabel: 'Имя',
     nameError: 'Укажите имя',
-    contactLabel: 'Email или Telegram',
-    contactError: 'Укажите email или Telegram',
+    contactLabel: 'Телефон (WhatsApp, Viber), Telegram или email',
+    contactPlaceholder: '+373 … , @username или name@mail.ru',
+    contactError: 'Укажите телефон, Telegram или email',
     projectTypeLabel: 'Тип проекта',
     projectTypePlaceholder: 'Нужна консультация',
     messageLabel: 'Что нужно сделать',
