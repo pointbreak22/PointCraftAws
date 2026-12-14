@@ -50,8 +50,8 @@ export class SiteHeader {
 
   private readonly devLinks = [
     { fragment: 'services', key: 'services' as const },
-    { fragment: 'stack', key: 'stack' as const },
     { fragment: 'cases', key: 'cases' as const },
+    { fragment: 'stack', key: 'stack' as const },
     { fragment: 'faq', key: 'faq' as const },
   ];
 
