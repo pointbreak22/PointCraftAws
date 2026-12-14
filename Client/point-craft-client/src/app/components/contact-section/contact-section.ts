@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { AnalyticsService } from '../../core/analytics/analytics.service';
 import { Icon } from '../icon/icon';
@@ -8,6 +9,8 @@ import { DESIGN_SERVICES } from '../../i18n/design-services';
 import { ContentStore } from '../../stores/content.store';
 import { LocaleStore } from '../../stores/locale.store';
 import { RevealOnScroll } from '../../shared/reveal-on-scroll.directive';
+
+type ContactMethod = 'whatsapp' | 'telegram' | 'viber' | 'phone' | 'email';
 
 @Component({
   selector: 'app-contact-section',
@@ -61,12 +64,28 @@ export class ContactSection {
 
   protected readonly form = this.fb.group({
     name: this.fb.control('', Validators.required),
+    contactMethod: this.fb.control<ContactMethod>('whatsapp'),
     contact: this.fb.control('', Validators.required),
     projectType: this.fb.control(''),
     message: this.fb.control('', Validators.required),
     // Honeypot: real visitors never see this field, so anything a bot's autofill puts here
     // marks the submission as spam. See ContactRequestsController.Submit.
     website: this.fb.control(''),
+  });
+
+  /** Order of the "how to reach you" dropdown; WhatsApp first, as most leads ask for it. */
+  protected readonly contactMethods: readonly ContactMethod[] = ['whatsapp', 'telegram', 'viber', 'phone', 'email'];
+  protected readonly selectedMethod = toSignal(this.form.controls.contactMethod.valueChanges, {
+    initialValue: this.form.controls.contactMethod.value,
+  });
+  protected readonly contactInputType = computed(() => (this.selectedMethod() === 'email' ? 'email' : 'text'));
+  protected readonly contactInputMode = computed(() => {
+    const method = this.selectedMethod();
+    return method === 'email' ? 'email' : method === 'telegram' ? 'text' : 'tel';
+  });
+  protected readonly contactAutocomplete = computed(() => {
+    const method = this.selectedMethod();
+    return method === 'email' ? 'email' : method === 'telegram' ? 'off' : 'tel';
   });
 
   submit(): void {
@@ -76,7 +95,9 @@ export class ContactSection {
     }
 
     this.submitting.set(true);
-    const request = this.form.getRawValue();
+    const { contactMethod, ...request } = this.form.getRawValue();
+    // The API keeps one free-text contact, so the channel goes in front: "WhatsApp: +373…".
+    request.contact = `${this.t().contact.contactMethods[contactMethod]}: ${request.contact.trim()}`;
     // A design request with no service picked is still marked as design.
     if (this.variant() === 'design' && !request.projectType) request.projectType = this.t().design.requestPrefix;
 

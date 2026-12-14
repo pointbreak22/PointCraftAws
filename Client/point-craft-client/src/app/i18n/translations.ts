@@ -195,7 +195,10 @@ export interface Translations {
     nameLabel: string;
     nameError: string;
     contactLabel: string;
-    contactPlaceholder: string;
+    /** Dropdown "how to reach you" — keys are the ContactMethod ids in contact-section.ts. */
+    contactMethodLabel: string;
+    contactMethods: Record<'whatsapp' | 'telegram' | 'viber' | 'phone' | 'email', string>;
+    contactPlaceholders: Record<'whatsapp' | 'telegram' | 'viber' | 'phone' | 'email', string>;
     contactError: string;
     projectTypeLabel: string;
     projectTypePlaceholder: string;
@@ -461,9 +464,17 @@ const en: Translations = {
     successMessage: "Request sent. We'll get back to you shortly.",
     nameLabel: 'Name',
     nameError: 'Please enter your name',
-    contactLabel: 'Phone (WhatsApp, Viber), Telegram or email',
-    contactPlaceholder: '+373 … , @username or name@mail.com',
-    contactError: 'Please enter a phone number, Telegram handle or email',
+    contactLabel: 'Your contact',
+    contactMethodLabel: 'How to reach you',
+    contactMethods: { whatsapp: 'WhatsApp', telegram: 'Telegram', viber: 'Viber', phone: 'Phone call', email: 'Email' },
+    contactPlaceholders: {
+      whatsapp: '+373 777 12 345',
+      telegram: '@username or phone number',
+      viber: '+373 777 12 345',
+      phone: '+373 777 12 345',
+      email: 'name@mail.com',
+    },
+    contactError: 'Please enter where we can reach you',
     projectTypeLabel: 'Project type',
     projectTypePlaceholder: 'Need advice first',
     messageLabel: 'What do you need built',
@@ -728,9 +739,17 @@ const ru: Translations = {
     successMessage: 'Заявка отправлена. Мы свяжемся с вами в ближайшее время.',
     nameLabel: 'Имя',
     nameError: 'Укажите имя',
-    contactLabel: 'Телефон (WhatsApp, Viber), Telegram или email',
-    contactPlaceholder: '+373 … , @username или name@mail.ru',
-    contactError: 'Укажите телефон, Telegram или email',
+    contactLabel: 'Ваш контакт',
+    contactMethodLabel: 'Как с вами связаться',
+    contactMethods: { whatsapp: 'WhatsApp', telegram: 'Telegram', viber: 'Viber', phone: 'Звонок', email: 'Email' },
+    contactPlaceholders: {
+      whatsapp: '+373 777 12 345',
+      telegram: '@username или номер телефона',
+      viber: '+373 777 12 345',
+      phone: '+373 777 12 345',
+      email: 'name@mail.ru',
+    },
+    contactError: 'Укажите, куда вам написать',
     projectTypeLabel: 'Тип проекта',
     projectTypePlaceholder: 'Нужна консультация',
     messageLabel: 'Что нужно сделать',
