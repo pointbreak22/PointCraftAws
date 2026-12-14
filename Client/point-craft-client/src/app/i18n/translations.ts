@@ -192,6 +192,7 @@ export interface Translations {
     heading: string;
     subheading: string;
     successMessage: string;
+    sendError: string;
     nameLabel: string;
     nameError: string;
     contactLabel: string;
@@ -462,6 +463,7 @@ const en: Translations = {
     heading: "Let's discuss your project",
     subheading: "Tell us what you need — we'll reply and suggest the best way to start.",
     successMessage: "Request sent. We'll get back to you shortly.",
+    sendError: "Couldn't send the request. Please try again in a few minutes or message us directly via the buttons above.",
     nameLabel: 'Name',
     nameError: 'Please enter your name',
     contactLabel: 'Your contact',
@@ -737,6 +739,7 @@ const ru: Translations = {
     heading: 'Обсудим ваш проект',
     subheading: 'Расскажите, что нужно, — ответим и подскажем, с чего лучше начать.',
     successMessage: 'Заявка отправлена. Мы свяжемся с вами в ближайшее время.',
+    sendError: 'Не удалось отправить заявку. Попробуйте ещё раз через пару минут или напишите нам напрямую кнопками выше.',
     nameLabel: 'Имя',
     nameError: 'Укажите имя',
     contactLabel: 'Ваш контакт',
