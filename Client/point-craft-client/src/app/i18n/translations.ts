@@ -468,7 +468,7 @@ const en: Translations = {
     contactMethodLabel: 'How to reach you',
     contactMethods: { whatsapp: 'WhatsApp', telegram: 'Telegram', viber: 'Viber', phone: 'Phone call', email: 'Email' },
     contactPlaceholders: {
-      whatsapp: '',
+      whatsapp: 'Phone number or @username',
       telegram: '@username or phone number',
       viber: '',
       phone: '',
@@ -743,7 +743,7 @@ const ru: Translations = {
     contactMethodLabel: 'Как с вами связаться',
     contactMethods: { whatsapp: 'WhatsApp', telegram: 'Telegram', viber: 'Viber', phone: 'Звонок', email: 'Email' },
     contactPlaceholders: {
-      whatsapp: '',
+      whatsapp: 'Номер телефона или @username',
       telegram: '@username или номер телефона',
       viber: '',
       phone: '',
