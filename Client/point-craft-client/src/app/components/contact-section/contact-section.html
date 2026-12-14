@@ -61,25 +61,45 @@
           }
         </div>
 
-        <div>
-          <label for="contact-method" class="mb-1.5 block text-sm font-medium text-foreground">
-            {{ t().contact.contactLabel }}
-          </label>
-          <input
-            id="contact-method"
-            type="text"
-            formControlName="contact"
-            [placeholder]="t().contact.contactPlaceholder"
-            [attr.aria-invalid]="form.controls.contact.invalid && form.controls.contact.touched"
-            [attr.aria-describedby]="form.controls.contact.invalid && form.controls.contact.touched ? 'contact-method-error' : null"
-            class="w-full rounded-xl border border-border-strong bg-surface-alt px-4 py-3 text-sm text-foreground transition
-                   placeholder:text-faint-foreground hover:border-faint-foreground focus:border-accent-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500"
-          />
-          @if (form.controls.contact.invalid && form.controls.contact.touched) {
-            <p id="contact-method-error" class="mt-1 text-xs text-danger" role="alert">
-              {{ t().contact.contactError }}
-            </p>
-          }
+        <div class="grid gap-4 sm:grid-cols-[11rem_1fr]">
+          <div>
+            <label for="contact-channel" class="mb-1.5 block text-sm font-medium text-foreground">
+              {{ t().contact.contactMethodLabel }}
+            </label>
+            <select
+              id="contact-channel"
+              formControlName="contactMethod"
+              class="w-full rounded-xl border border-border-strong bg-surface-alt px-4 py-3 text-sm text-foreground transition
+                     hover:border-faint-foreground focus:border-accent-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500"
+            >
+              @for (method of contactMethods; track method) {
+                <option [value]="method">{{ t().contact.contactMethods[method] }}</option>
+              }
+            </select>
+          </div>
+
+          <div>
+            <label for="contact-method" class="mb-1.5 block text-sm font-medium text-foreground">
+              {{ t().contact.contactLabel }}
+            </label>
+            <input
+              id="contact-method"
+              [type]="contactInputType()"
+              [attr.inputmode]="contactInputMode()"
+              [attr.autocomplete]="contactAutocomplete()"
+              formControlName="contact"
+              [placeholder]="t().contact.contactPlaceholders[selectedMethod()]"
+              [attr.aria-invalid]="form.controls.contact.invalid && form.controls.contact.touched"
+              [attr.aria-describedby]="form.controls.contact.invalid && form.controls.contact.touched ? 'contact-method-error' : null"
+              class="w-full rounded-xl border border-border-strong bg-surface-alt px-4 py-3 text-sm text-foreground transition
+                     placeholder:text-faint-foreground hover:border-faint-foreground focus:border-accent-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500"
+            />
+            @if (form.controls.contact.invalid && form.controls.contact.touched) {
+              <p id="contact-method-error" class="mt-1 text-xs text-danger" role="alert">
+                {{ t().contact.contactError }}
+              </p>
+            }
+          </div>
         </div>
 
         <div>
