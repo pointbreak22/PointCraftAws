@@ -61,6 +61,7 @@ export class ContactSection {
 
   protected readonly submitting = signal(false);
   protected readonly submitted = signal(false);
+  protected readonly sendFailed = signal(false);
 
   protected readonly form = this.fb.group({
     name: this.fb.control('', Validators.required),
@@ -81,11 +82,12 @@ export class ContactSection {
   protected readonly contactInputType = computed(() => (this.selectedMethod() === 'email' ? 'email' : 'text'));
   protected readonly contactInputMode = computed(() => {
     const method = this.selectedMethod();
-    return method === 'email' ? 'email' : method === 'telegram' ? 'text' : 'tel';
+    // Messengers take a username too, so their keyboard must have letters; only a call is digits-only.
+    return method === 'email' ? 'email' : method === 'phone' ? 'tel' : 'text';
   });
   protected readonly contactAutocomplete = computed(() => {
     const method = this.selectedMethod();
-    return method === 'email' ? 'email' : method === 'telegram' ? 'off' : 'tel';
+    return method === 'email' ? 'email' : method === 'phone' ? 'tel' : 'off';
   });
 
   submit(): void {
@@ -101,11 +103,20 @@ export class ContactSection {
     // A design request with no service picked is still marked as design.
     if (this.variant() === 'design' && !request.projectType) request.projectType = this.t().design.requestPrefix;
 
-    this.contactService.send(request).subscribe(() => {
-      this.submitting.set(false);
-      this.submitted.set(true);
-      this.analytics.reachGoal('contact_form_submit');
-      this.form.reset();
+    this.sendFailed.set(false);
+    this.contactService.send(request).subscribe({
+      next: () => {
+        this.submitting.set(false);
+        this.submitted.set(true);
+        this.analytics.reachGoal('contact_form_submit');
+        this.form.reset();
+      },
+      // Without this the button stayed on "Sending…" forever and the visitor never knew
+      // the request was lost (rate limit, network, API down). Keep what they typed.
+      error: () => {
+        this.submitting.set(false);
+        this.sendFailed.set(true);
+      },
     });
   }
 }

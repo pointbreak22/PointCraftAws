@@ -152,6 +152,9 @@
           <svg appIcon="send" class="h-4 w-4"></svg>
           {{ submitting() ? t().contact.submitting : t().contact.submit }}
         </button>
+        @if (sendFailed()) {
+          <p class="text-center text-sm text-danger" role="alert">{{ t().contact.sendError }}</p>
+        }
       </form>
     }
   </div>

@@ -192,6 +192,7 @@ export interface Translations {
     heading: string;
     subheading: string;
     successMessage: string;
+    sendError: string;
     nameLabel: string;
     nameError: string;
     contactLabel: string;
@@ -462,16 +463,17 @@ const en: Translations = {
     heading: "Let's discuss your project",
     subheading: "Tell us what you need — we'll reply and suggest the best way to start.",
     successMessage: "Request sent. We'll get back to you shortly.",
+    sendError: "Couldn't send the request. Please try again in a few minutes or message us directly via the buttons above.",
     nameLabel: 'Name',
     nameError: 'Please enter your name',
     contactLabel: 'Your contact',
     contactMethodLabel: 'How to reach you',
     contactMethods: { whatsapp: 'WhatsApp', telegram: 'Telegram', viber: 'Viber', phone: 'Phone call', email: 'Email' },
     contactPlaceholders: {
-      whatsapp: '+373 777 12 345',
+      whatsapp: 'Phone number or @username',
       telegram: '@username or phone number',
-      viber: '+373 777 12 345',
-      phone: '+373 777 12 345',
+      viber: 'Phone number or username',
+      phone: '',
       email: 'name@mail.com',
     },
     contactError: 'Please enter where we can reach you',
@@ -737,16 +739,17 @@ const ru: Translations = {
     heading: 'Обсудим ваш проект',
     subheading: 'Расскажите, что нужно, — ответим и подскажем, с чего лучше начать.',
     successMessage: 'Заявка отправлена. Мы свяжемся с вами в ближайшее время.',
+    sendError: 'Не удалось отправить заявку. Попробуйте ещё раз через пару минут или напишите нам напрямую кнопками выше.',
     nameLabel: 'Имя',
     nameError: 'Укажите имя',
     contactLabel: 'Ваш контакт',
     contactMethodLabel: 'Как с вами связаться',
     contactMethods: { whatsapp: 'WhatsApp', telegram: 'Telegram', viber: 'Viber', phone: 'Звонок', email: 'Email' },
     contactPlaceholders: {
-      whatsapp: '+373 777 12 345',
+      whatsapp: 'Номер телефона или @username',
       telegram: '@username или номер телефона',
-      viber: '+373 777 12 345',
-      phone: '+373 777 12 345',
+      viber: 'Номер телефона или имя пользователя',
+      phone: '',
       email: 'name@mail.ru',
     },
     contactError: 'Укажите, куда вам написать',
