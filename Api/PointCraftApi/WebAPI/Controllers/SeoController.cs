@@ -79,6 +79,18 @@ public class SeoController(
         "packaging-design",
     ];
 
+    // Design portfolio on /design (public/img/design-portfolio/<slug>/cover.webp, 1.webp…), static in
+    // the client (src/app/i18n/design-portfolio.ts) — keep the shot counts in sync with it.
+    private static readonly Dictionary<string, int> DesignPortfolioImageCounts = new()
+    {
+        ["grido-coffee-to-go"] = 10,
+        ["trailpeak-banner"] = 1,
+        ["vector-emblems"] = 2,
+        ["art-supplies-pattern"] = 1,
+        ["decorative-lettering"] = 2,
+        ["minimal-art"] = 3,
+    };
+
     [HttpGet("sitemap.xml")]
     public async Task<IActionResult> GetSitemap(CancellationToken cancellationToken)
     {
@@ -107,7 +119,8 @@ public class SeoController(
                 Alternate("ru", baseUrl + Localize(page.Path, "ru")),
                 Alternate("en", baseUrl + Localize(page.Path, "en")),
                 Alternate("x-default", baseUrl + Localize(page.Path, "ru")),
-                ProjectImages(baseUrl, page.Path)))));
+                ProjectImages(baseUrl, page.Path),
+                DesignPortfolioImages(baseUrl, page.Path)))));
 
         return Content("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n" + urlset, "application/xml; charset=utf-8");
     }
@@ -122,6 +135,17 @@ public class SeoController(
         return new[] { "cover.webp" }
             .Concat(Enumerable.Range(1, count).Select(i => $"{i}.webp"))
             .Select(file => new XElement(Image + "image", new XElement(Image + "loc", folder + file)));
+    }
+
+    private static IEnumerable<XElement> DesignPortfolioImages(string baseUrl, string path)
+    {
+        if (path != "/design")
+            return [];
+
+        return DesignPortfolioImageCounts.SelectMany(work => new[] { "cover.webp" }
+                .Concat(Enumerable.Range(1, work.Value).Select(i => $"{i}.webp"))
+                .Select(file => $"{baseUrl}/img/design-portfolio/{work.Key}/{file}"))
+            .Select(loc => new XElement(Image + "image", new XElement(Image + "loc", loc)));
     }
 
     private static string Localize(string path, string locale) =>

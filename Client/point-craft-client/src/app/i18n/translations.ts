@@ -148,6 +148,7 @@ export interface Translations {
     crumb: string;
     navServices: string;
     navProcess: string;
+    navPortfolio: string;
     navFaq: string;
     heroBadge: string;
     heroTitle: string;
@@ -158,6 +159,14 @@ export interface Translations {
     servicesHeading: string;
     servicesSubheading: string;
     more: string;
+    portfolioHeading: string;
+    portfolioSubheading: string;
+    portfolioOpen: string;
+    portfolioImages: string;
+    portfolioBehance: string;
+    portfolioAllWorks: string;
+    portfolioService: string;
+    portfolioClose: string;
     processHeading: string;
     processSubheading: string;
     processSteps: { title: string; description: string }[];
@@ -410,6 +419,7 @@ const en: Translations = {
     crumb: 'Design',
     navServices: 'Services',
     navProcess: 'Process',
+    navPortfolio: 'Work',
     navFaq: 'FAQ',
     heroBadge: 'Design studio · taking new projects',
     heroTitle: 'Design that makes your business easy to choose',
@@ -420,6 +430,14 @@ const en: Translations = {
     servicesHeading: 'Design services',
     servicesSubheading: 'Pick what you need — or describe the task and we will suggest the right format.',
     more: 'Learn more',
+    portfolioHeading: 'Our work',
+    portfolioSubheading: 'Brand identity, packaging, banners, emblems, patterns and lettering — selected projects by our designer.',
+    portfolioOpen: 'View work',
+    portfolioImages: 'images',
+    portfolioBehance: 'On Behance',
+    portfolioAllWorks: 'Full portfolio on Behance',
+    portfolioService: 'Related service',
+    portfolioClose: 'Close',
     processHeading: 'How we work',
     processSubheading: 'Clear stages, so you always know what happens next.',
     processSteps: [
@@ -686,6 +704,7 @@ const ru: Translations = {
     crumb: 'Дизайн',
     navServices: 'Услуги',
     navProcess: 'Процесс',
+    navPortfolio: 'Работы',
     navFaq: 'Вопросы',
     heroBadge: 'Студия дизайна · берём новые проекты',
     heroTitle: 'Дизайн, с которым ваш бизнес легко выбрать',
@@ -696,6 +715,14 @@ const ru: Translations = {
     servicesHeading: 'Услуги дизайна',
     servicesSubheading: 'Выберите, что нужно, — или опишите задачу, и мы подскажем подходящий формат.',
     more: 'Подробнее',
+    portfolioHeading: 'Наши работы',
+    portfolioSubheading: 'Айдентика, упаковка, баннеры, эмблемы, паттерны и леттеринг — избранные проекты нашего дизайнера.',
+    portfolioOpen: 'Смотреть работу',
+    portfolioImages: 'изобр.',
+    portfolioBehance: 'На Behance',
+    portfolioAllWorks: 'Всё портфолио на Behance',
+    portfolioService: 'Похожая услуга',
+    portfolioClose: 'Закрыть',
     processHeading: 'Как проходит работа',
     processSubheading: 'Понятные этапы — вы всегда знаете, что будет дальше.',
     processSteps: [
