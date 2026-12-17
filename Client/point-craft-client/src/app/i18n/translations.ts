@@ -162,7 +162,6 @@ export interface Translations {
     portfolioHeading: string;
     portfolioSubheading: string;
     portfolioOpen: string;
-    portfolioImages: string;
     portfolioBehance: string;
     portfolioAllWorks: string;
     portfolioService: string;
@@ -433,7 +432,6 @@ const en: Translations = {
     portfolioHeading: 'Our work',
     portfolioSubheading: 'Brand identity, packaging, banners, emblems, patterns and lettering — selected projects by our designer.',
     portfolioOpen: 'View work',
-    portfolioImages: 'images',
     portfolioBehance: 'On Behance',
     portfolioAllWorks: 'Full portfolio on Behance',
     portfolioService: 'Related service',
@@ -718,7 +716,6 @@ const ru: Translations = {
     portfolioHeading: 'Наши работы',
     portfolioSubheading: 'Айдентика, упаковка, баннеры, эмблемы, паттерны и леттеринг — избранные проекты нашего дизайнера.',
     portfolioOpen: 'Смотреть работу',
-    portfolioImages: 'изобр.',
     portfolioBehance: 'На Behance',
     portfolioAllWorks: 'Всё портфолио на Behance',
     portfolioService: 'Похожая услуга',
