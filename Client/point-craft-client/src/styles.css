@@ -478,3 +478,8 @@ html {
     background: none;
   }
 }
+
+/* Page behind an open modal <dialog> (design portfolio gallery) does not scroll. */
+html:has(dialog[open]) {
+  overflow: hidden;
+}

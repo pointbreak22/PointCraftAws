@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, effect, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, computed, effect, inject, signal, viewChild } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ContactSection } from '../../components/contact-section/contact-section';
 import { Icon } from '../../components/icon/icon';
@@ -6,6 +6,13 @@ import { SiteFooter } from '../../components/site-footer/site-footer';
 import { SiteHeader } from '../../components/site-header/site-header';
 import { SeoService } from '../../core/seo/seo.service';
 import { BRAND_KEYWORDS, ORGANIZATION_ID, SITE_URL } from '../../core/seo/site';
+import {
+  DESIGNER_BEHANCE_URL,
+  DESIGN_PORTFOLIO,
+  PORTFOLIO_COVER_SIZE,
+  portfolioCoverUrl,
+  portfolioShotUrl,
+} from '../../i18n/design-portfolio';
 import { DESIGN_SERVICES } from '../../i18n/design-services';
 import { localizePath } from '../../shared/locale-path';
 import { RevealOnScroll } from '../../shared/reveal-on-scroll.directive';
@@ -34,6 +41,44 @@ export class DesignLanding {
     const locale = this.localeStore.locale();
     return DESIGN_SERVICES.map((service) => ({ slug: service.slug, icon: service.icon, ...service.text[locale] }));
   });
+
+  // Portfolio («Работы»): cards with a local cover; a card opens its shots in a modal <dialog>.
+  protected readonly coverSize = PORTFOLIO_COVER_SIZE;
+  protected readonly behanceProfile = DESIGNER_BEHANCE_URL;
+  protected readonly coverUrl = portfolioCoverUrl;
+  protected readonly shotUrl = portfolioShotUrl;
+  protected readonly works = computed(() => {
+    const locale = this.localeStore.locale();
+    return DESIGN_PORTFOLIO.map((work) => ({
+      slug: work.slug,
+      behanceUrl: work.behanceUrl,
+      coverAlt: work.coverAlt[locale],
+      service: this.services().find((service) => service.slug === work.service),
+      shots: work.shots.map((shot) => ({ width: shot.width, height: shot.height, caption: shot.caption[locale] })),
+      ...work.text[locale],
+    }));
+  });
+  private readonly openSlug = signal<string | null>(null);
+  protected readonly openWork = computed(() => this.works().find((work) => work.slug === this.openSlug()) ?? null);
+  private readonly gallery = viewChild<ElementRef<HTMLDialogElement>>('gallery');
+
+  protected openGallery(slug: string): void {
+    this.openSlug.set(slug);
+    const dialog = this.gallery()?.nativeElement;
+    if (dialog && !dialog.open) {
+      dialog.showModal();
+      dialog.scrollTop = 0;
+    }
+  }
+
+  protected closeGallery(): void {
+    this.gallery()?.nativeElement.close();
+  }
+
+  /** Clicks on the backdrop (the <dialog> itself, outside its content) close it. */
+  protected onDialogClick(event: MouseEvent): void {
+    if (event.target === event.currentTarget) this.closeGallery();
+  }
 
   constructor() {
     effect(() => {
@@ -71,6 +116,24 @@ export class DesignLanding {
                 serviceType: service.title,
                 url: SITE_URL + localizePath(`/design/${service.slug}`, locale),
                 provider: { '@id': ORGANIZATION_ID },
+              },
+            })),
+          },
+          {
+            '@type': 'ItemList',
+            name: t.design.portfolioHeading,
+            itemListElement: this.works().map((work, index) => ({
+              '@type': 'ListItem',
+              position: index + 1,
+              item: {
+                '@type': 'CreativeWork',
+                name: work.title,
+                description: work.description,
+                genre: work.category,
+                keywords: work.tags.join(', '),
+                image: SITE_URL + portfolioCoverUrl(work.slug),
+                url: work.behanceUrl,
+                creator: { '@id': ORGANIZATION_ID },
               },
             })),
           },

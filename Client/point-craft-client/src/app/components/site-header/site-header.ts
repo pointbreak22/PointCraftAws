@@ -60,6 +60,7 @@ export class SiteHeader {
     if (this.isDesign()) {
       return [
         { fragment: 'services', label: t.design.navServices },
+        { fragment: 'portfolio', label: t.design.navPortfolio },
         { fragment: 'process', label: t.design.navProcess },
         { fragment: 'faq', label: t.design.navFaq },
       ];
