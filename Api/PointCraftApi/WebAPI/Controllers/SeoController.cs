@@ -83,7 +83,7 @@ public class SeoController(
     // the client (src/app/i18n/design-portfolio.ts) — keep the shot counts in sync with it.
     private static readonly Dictionary<string, int> DesignPortfolioImageCounts = new()
     {
-        ["grido-coffee-to-go"] = 10,
+        ["grido-coffee-to-go"] = 20,
         ["trailpeak-banner"] = 1,
         ["vector-emblems"] = 2,
         ["art-supplies-pattern"] = 1,
