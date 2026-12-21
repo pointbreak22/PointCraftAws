@@ -545,9 +545,9 @@ export const PRICES_TEXT: Record<
   }
 > = {
   ru: {
-    title: 'Цены на разработку сайтов, ботов и дизайн — POINTBREAK VexForge Lab',
+    title: 'Цены на разработку сайтов, ботов и дизайн в Молдове и удалённо — POINTBREAK VexForge Lab',
     description:
-      'Стоимость MVP, веб-сервиса, SaaS, интернет-магазина, Telegram-бота, парсера, интеграции ИИ и дизайна.',
+      'Сколько стоит сайт, MVP, веб-сервис, SaaS, интернет-магазин, Telegram-бот, парсер, интеграция ИИ и дизайн. Кишинёв, Тирасполь, вся Молдова и удалённо.',
     heading: 'Цены',
     subheading:
       'Стартовые цены на основные услуги. Итоговую сумму и сроки фиксируем после короткого брифа.',
@@ -600,9 +600,9 @@ export const PRICES_TEXT: Record<
     ctaButton: 'Обсудить проект',
   },
   en: {
-    title: 'Prices for websites, bots & design — POINTBREAK VexForge Lab',
+    title: 'Website, bot & design prices in Moldova and worldwide — POINTBREAK VexForge Lab',
     description:
-      'What an MVP, a web service, SaaS, an online store, a Telegram bot, a scraper, AI integration or a design costs.',
+      'What a website, MVP, web service, SaaS, online store, Telegram bot, scraper, AI integration or design costs. Chișinău, Tiraspol, Moldova and remote.',
     heading: 'Prices',
     subheading:
       'Starting prices for the main services. The final quote and timeline are fixed after a short brief.',

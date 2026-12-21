@@ -7,7 +7,7 @@ import { SiteFooter } from '../../components/site-footer/site-footer';
 import { SiteHeader } from '../../components/site-header/site-header';
 import { SeoService } from '../../core/seo/seo.service';
 import { servicePageSeo, snippet } from '../../core/seo/page-seo';
-import { ORGANIZATION_ID } from '../../core/seo/site';
+import { AREA_SERVED, ORGANIZATION_ID } from '../../core/seo/site';
 import { breadcrumbJsonLd } from '../../core/seo/structured-data';
 import { splitParagraphs } from '../../shared/paragraphs';
 import { formatPrice } from '../../shared/price-format';
@@ -82,7 +82,7 @@ export class ServicePage {
             ...(pageSeo ? { alternateName: pageSeo.title, keywords: pageSeo.keywords.join(', ') } : {}),
             audience: { '@type': 'Audience', audienceType: service.audience },
             provider: { '@id': ORGANIZATION_ID },
-            areaServed: 'Worldwide',
+            areaServed: AREA_SERVED,
           },
           breadcrumbJsonLd(
             [

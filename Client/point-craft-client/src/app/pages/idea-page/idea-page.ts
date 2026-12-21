@@ -5,7 +5,7 @@ import { IdeaMeter } from '../../components/idea-meter/idea-meter';
 import { SiteFooter } from '../../components/site-footer/site-footer';
 import { SiteHeader } from '../../components/site-header/site-header';
 import { SeoService } from '../../core/seo/seo.service';
-import { ORGANIZATION_ID, SITE_URL } from '../../core/seo/site';
+import { AREA_SERVED, ORGANIZATION_ID, SITE_URL } from '../../core/seo/site';
 import { breadcrumbJsonLd } from '../../core/seo/structured-data';
 import { PROJECT_IDEA_DETAILS } from '../../i18n/project-idea-details';
 import { RANKED_PROJECT_IDEAS, findProjectIdea } from '../../i18n/project-ideas';
@@ -83,7 +83,7 @@ export class IdeaPage {
             description: idea.seoDescription,
             url,
             inLanguage: locale,
-            areaServed: 'Worldwide',
+            areaServed: AREA_SERVED,
             audience: idea.audience.map((name) => ({ '@type': 'Audience', audienceType: name })),
             keywords: idea.keywords.join(', '),
             provider: { '@id': ORGANIZATION_ID },

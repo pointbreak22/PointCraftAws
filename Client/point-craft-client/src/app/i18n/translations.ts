@@ -234,16 +234,16 @@ export interface Translations {
 
 const en: Translations = {
   seo: {
-    homeTitle: 'Custom web, mobile & desktop app development — POINTBREAK VexForge Lab',
+    homeTitle: 'Custom website, web service & app development in Moldova (Chișinău, Tiraspol) and worldwide — POINTBREAK VexForge Lab',
     homeDescription:
-      'Custom development: web services, SaaS, marketplaces, messengers, mobile and desktop apps, 1C and CRM integrations, AI bots. .NET, Angular, React.',
+      'Custom development for clients in Chișinău, Tiraspol, across Moldova and remotely worldwide: websites, web services, SaaS, marketplaces, mobile and desktop apps, CRM and 1C, AI bots.',
     homeKeywords: [
       'custom software development', 'web development studio', 'web service development', 'marketplace development',
       'mobile app development', 'desktop app development', 'CRM integration', '1C integration', 'AI chatbot development',
       'Telegram bot development', '.NET', 'Angular', 'React', 'NestJS',
     ],
     organizationDescription:
-      'Development studio: web services, SaaS, marketplaces, real-time, mobile and desktop apps, integrations and AI automation.',
+      'Development studio in Moldova (Chișinău, Tiraspol) working remotely worldwide: web services, SaaS, marketplaces, real-time, mobile and desktop apps, integrations and AI automation.',
     serviceTitleSuffix: 'PointBreak VexForge',
     projectTitleSuffix: 'PointBreak VexForge case study',
   },
@@ -522,16 +522,16 @@ const en: Translations = {
 
 const ru: Translations = {
   seo: {
-    homeTitle: 'Разработка веб-сервисов, мобильных и десктоп-приложений на заказ — POINTBREAK VexForge Lab',
+    homeTitle: 'Разработка сайтов, веб-сервисов и приложений на заказ в Кишинёве, Тирасполе и удалённо — POINTBREAK VexForge Lab',
     homeDescription:
-      'Разработка на заказ: веб-сервисы, SaaS, маркетплейсы, мессенджеры, мобильные и десктоп-приложения, интеграции с 1С и CRM, ИИ-боты.',
+      'Создание сайтов и приложений на заказ в Кишинёве, Тирасполе, по всей Молдове и удалённо по всему миру: веб-сервисы, SaaS, маркетплейсы, мобильные и десктоп-приложения, 1С, CRM, ИИ-боты.',
     homeKeywords: [
       'разработка на заказ', 'студия разработки', 'разработка веб-сервисов', 'разработка сайта на заказ',
       'разработка маркетплейса', 'разработка мобильных приложений', 'разработка десктоп-приложений', 'интеграция с 1С',
       'интеграция с CRM', 'разработка чат-бота', 'Telegram-бот на заказ', '.NET', 'Angular', 'React', 'NestJS',
     ],
     organizationDescription:
-      'Студия разработки: веб-сервисы, SaaS, маркетплейсы, real-time, мобильные и десктоп-приложения, интеграции и ИИ-автоматизация.',
+      'Студия разработки в Молдове (Кишинёв, Тирасполь), работаем удалённо по всему миру: веб-сервисы, SaaS, маркетплейсы, real-time, мобильные и десктоп-приложения, интеграции и ИИ-автоматизация.',
     serviceTitleSuffix: 'PointBreak VexForge',
     projectTitleSuffix: 'кейс PointBreak VexForge',
   },
