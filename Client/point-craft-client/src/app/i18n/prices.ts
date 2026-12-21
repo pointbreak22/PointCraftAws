@@ -62,17 +62,17 @@ export const PRICE_GROUPS: PriceGroup[] = [
       },
       {
         id: 'web-services',
-        from: 1800,
+        from: 1200,
         href: '/services/web-services',
         text: {
           ru: {
             title: 'MVP, веб-сервис, SaaS или личный кабинет',
-            includes: 'ТЗ, прототип, бэкенд и фронтенд, роли и авторизация, админка, деплой.',
+            includes: 'Бэкенд и фронтенд (SPA), роли и авторизация, админка, подписки и тарифы, деплой.',
             term: 'от 4 недель',
           },
           en: {
             title: 'MVP, web service, SaaS or client portal',
-            includes: 'Spec, prototype, backend and frontend, roles and auth, admin panel, deployment.',
+            includes: 'Backend and SPA frontend, roles and auth, admin panel, subscriptions and plans, deployment.',
             term: 'from 4 weeks',
           },
         },
@@ -84,12 +84,12 @@ export const PRICE_GROUPS: PriceGroup[] = [
         text: {
           ru: {
             title: 'Маркетплейс или интернет-магазин на заказ',
-            includes: 'SSR для SEO, каталог с фильтрами, оплата, кабинеты продавцов и покупателей, интеграции.',
+            includes: 'Каталог с фильтрами, платёжная система, SEO (SSR, мета, sitemap), кабинеты покупателей и продавцов, интеграции.',
             term: 'от 4 недель',
           },
           en: {
             title: 'Custom marketplace or online store',
-            includes: 'SSR for SEO, filtered catalog, payments, seller and buyer accounts, integrations.',
+            includes: 'Filtered catalog, payment system, SEO (SSR, meta, sitemap), buyer and seller accounts, integrations.',
             term: 'from 4 weeks',
           },
         },
