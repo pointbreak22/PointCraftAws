@@ -11,7 +11,7 @@ import { SiteFooter } from '../../components/site-footer/site-footer';
 import { SiteHeader } from '../../components/site-header/site-header';
 import { TechStackSection } from '../../components/tech-stack-section/tech-stack-section';
 import { SeoService } from '../../core/seo/seo.service';
-import { BRAND_KEYWORDS, ORGANIZATION_ID, SITE_ALTERNATE_NAMES, SITE_NAME, SITE_URL } from '../../core/seo/site';
+import { BRAND_KEYWORDS, GEO_KEYWORDS, ORGANIZATION_ID, SITE_ALTERNATE_NAMES, SITE_NAME, SITE_URL } from '../../core/seo/site';
 import { RANKED_PROJECT_IDEAS } from '../../i18n/project-ideas';
 import { localizePath } from '../../shared/locale-path';
 import { ContentStore } from '../../stores/content.store';
@@ -52,7 +52,7 @@ export class Landing {
         title: t.seo.homeTitle,
         description: t.seo.homeDescription,
         path: '/',
-        keywords: [...BRAND_KEYWORDS, ...t.seo.homeKeywords],
+        keywords: [...BRAND_KEYWORDS, ...t.seo.homeKeywords, ...GEO_KEYWORDS[locale]],
         jsonLd: [
           {
             '@type': 'WebSite',

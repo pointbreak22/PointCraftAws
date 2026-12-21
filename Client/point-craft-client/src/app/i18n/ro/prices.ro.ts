@@ -115,9 +115,9 @@ export const PRICE_BADGES_RO: Record<string, string[]> = {
 };
 
 export const PRICES_TEXT_RO = {
-  title: 'Prețuri pentru dezvoltare web, boți și design — POINTBREAK VexForge Lab',
+  title: 'Prețuri creare site-uri, boți și design în Moldova — POINTBREAK VexForge Lab',
   description:
-    'Cât costă un MVP, un serviciu web, SaaS, un magazin online, un bot Telegram, un parser, integrarea AI și designul.',
+    'Cât costă un site, un MVP, un serviciu web, SaaS, un magazin online, un bot Telegram, un parser, integrarea AI și designul. Chișinău, Tiraspol și la distanță.',
   heading: 'Prețuri',
   subheading:
     'Prețuri de pornire pentru serviciile principale. Suma finală și termenele le fixăm după un scurt brief.',

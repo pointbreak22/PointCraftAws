@@ -40,4 +40,35 @@ export const CONTACT_LINKS = {
   telegram: 'https://t.me/new_pointbreak22',
   phone: 'tel:+37377722568',
 } as const;
+/**
+ * Where we work, for JSON-LD areaServed: Moldova and its main cities first, so local searches
+ * ("разработка сайтов Кишинёв", "creare site Chișinău", "создание сайтов Тирасполь") match, then
+ * the rest of the world, because orders come in remotely from anywhere.
+ */
+export const AREA_SERVED = [
+  { '@type': 'Country', name: 'Moldova', alternateName: ['Молдова', 'Republica Moldova'] },
+  { '@type': 'City', name: 'Chișinău', alternateName: ['Кишинёв', 'Кишинев', 'Chisinau'] },
+  { '@type': 'City', name: 'Tiraspol', alternateName: ['Тирасполь'] },
+  { '@type': 'City', name: 'Bălți', alternateName: ['Бельцы', 'Balti'] },
+  { '@type': 'City', name: 'Bender', alternateName: ['Бендеры', 'Tighina'] },
+  'Worldwide',
+];
+/** Country of the business for JSON-LD address (no street address is published). */
+export const SITE_ADDRESS = { '@type': 'PostalAddress', addressCountry: 'MD' } as const;
+/** Local search phrases (city/country + service) for <meta name="keywords">, per locale. */
+export const GEO_KEYWORDS = {
+  ru: [
+    'разработка сайтов Кишинёв', 'создание сайтов Кишинёв', 'заказать сайт Кишинёв', 'разработка сайтов Молдова',
+    'заказать сайт Молдова', 'создание сайтов Молдова', 'разработка сайтов Тирасполь', 'создание сайтов Тирасполь',
+    'заказать сайт Тирасполь', 'разработка сайтов ПМР', 'веб-студия Кишинёв', 'разработка приложений Молдова',
+  ],
+  en: [
+    'web development Moldova', 'website development Chisinau', 'web developer Chisinau', 'web design Moldova',
+    'web development Tiraspol', 'software development company Moldova', 'app development Moldova', 'remote web development team',
+  ],
+  ro: [
+    'creare site Chișinău', 'creare site chisinau', 'creare site-uri Moldova', 'dezvoltare web Chișinău', 'comandă site Moldova',
+    'creare site Tiraspol', 'web studio Chișinău', 'dezvoltare aplicații Moldova', 'creare magazin online Moldova',
+  ],
+} as const;
 export const ORGANIZATION_ID = `${SITE_URL}/#organization`;

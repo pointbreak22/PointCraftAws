@@ -3,16 +3,16 @@ import type { Translations } from '../translations';
 // Romanian (/ro). The blog and case studies have no Romanian version; their links lead to English.
 export const ro: Translations = {
   seo: {
-    homeTitle: 'Dezvoltare de servicii web, aplicații mobile și desktop la comandă — POINTBREAK VexForge Lab',
+    homeTitle: 'Creare site-uri, servicii web și aplicații la comandă în Chișinău, Tiraspol și Moldova — POINTBREAK VexForge Lab',
     homeDescription:
-      'Dezvoltare la comandă în Moldova: servicii web, SaaS, marketplace-uri, mesagerie, aplicații mobile și desktop, integrări cu 1C și CRM, boți cu AI.',
+      'Creare site-uri și dezvoltare la comandă în Chișinău, Tiraspol, în toată Moldova și la distanță în toată lumea: servicii web, SaaS, marketplace-uri, aplicații mobile și desktop, 1C, CRM, AI.',
     homeKeywords: [
       'dezvoltare software la comandă', 'creare site web Moldova', 'dezvoltare aplicații web', 'creare site Chișinău',
       'dezvoltare marketplace', 'dezvoltare aplicații mobile', 'dezvoltare aplicații desktop', 'integrare 1C',
       'integrare CRM', 'dezvoltare chatbot', 'bot Telegram la comandă', '.NET', 'Angular', 'React', 'NestJS',
     ],
     organizationDescription:
-      'Studio de dezvoltare: servicii web, SaaS, marketplace-uri, aplicații în timp real, mobile și desktop, integrări și automatizare cu AI.',
+      'Studio de dezvoltare din Moldova (Chișinău, Tiraspol), lucrăm la distanță în toată lumea: servicii web, SaaS, marketplace-uri, aplicații în timp real, mobile și desktop, integrări și automatizare cu AI.',
     serviceTitleSuffix: 'PointBreak VexForge',
     projectTitleSuffix: 'proiect PointBreak VexForge',
   },

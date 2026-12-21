@@ -5,7 +5,7 @@ import { Icon } from '../../components/icon/icon';
 import { SiteFooter } from '../../components/site-footer/site-footer';
 import { SiteHeader } from '../../components/site-header/site-header';
 import { SeoService } from '../../core/seo/seo.service';
-import { ORGANIZATION_ID, SITE_URL } from '../../core/seo/site';
+import { AREA_SERVED, ORGANIZATION_ID, SITE_URL } from '../../core/seo/site';
 import { breadcrumbJsonLd } from '../../core/seo/structured-data';
 import { DESIGN_SERVICE_DETAILS } from '../../i18n/design-service-details';
 import { DESIGN_SERVICES, findDesignService } from '../../i18n/design-services';
@@ -80,7 +80,7 @@ export class DesignServicePage {
             description: service.seoDescription,
             url,
             inLanguage: locale,
-            areaServed: 'Worldwide',
+            areaServed: AREA_SERVED,
             audience: { '@type': 'Audience', audienceType: service.audience },
             keywords: service.keywords.join(', '),
             provider: { '@id': ORGANIZATION_ID },

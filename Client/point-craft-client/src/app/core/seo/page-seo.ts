@@ -16,26 +16,26 @@ export interface PageSeo {
 const BASE_SERVICES: Record<string, Record<ContentLocale, PageSeo>> = {
   'web-services': {
     ru: {
-      title: 'Разработка веб-сервисов, SaaS и личных кабинетов на .NET и Angular',
+      title: 'Разработка сайтов, веб-сервисов, SaaS и личных кабинетов в Молдове и удалённо',
       description: 'Разработка веб-сервисов, SaaS, B2B-порталов и личных кабинетов под ключ: .NET, Angular с SSR, API, админ-панель, деплой в облако.',
-      keywords: ['разработка веб-сервиса', 'разработка SaaS', 'личный кабинет', 'B2B-портал', 'веб-приложение на заказ', 'разработка CRM', '.NET', 'Angular', 'React', 'NestJS'],
+      keywords: ['разработка веб-сервиса', 'разработка SaaS', 'личный кабинет', 'B2B-портал', 'веб-приложение на заказ', 'разработка CRM', 'разработка сайтов Кишинёв', 'разработка сайтов Тирасполь', 'заказать сайт Молдова', '.NET', 'Angular', 'React', 'NestJS'],
     },
     en: {
-      title: 'Web service, SaaS & client portal development on .NET and Angular',
+      title: 'Website, web service, SaaS & client portal development in Moldova and worldwide',
       description: 'Custom web services, SaaS products, B2B portals and client dashboards: .NET backend, Angular with SSR, APIs, admin panel and cloud deployment.',
-      keywords: ['web service development', 'SaaS development', 'client portal', 'B2B portal', 'custom web application', 'custom CRM development', '.NET', 'Angular', 'React', 'NestJS'],
+      keywords: ['web service development', 'SaaS development', 'client portal', 'B2B portal', 'custom web application', 'custom CRM development', 'web development Moldova', 'website development Chisinau', '.NET', 'Angular', 'React', 'NestJS'],
     },
   },
   'marketplaces-ecommerce': {
     ru: {
-      title: 'Разработка маркетплейса и интернет-магазина под ключ',
+      title: 'Разработка маркетплейса и интернет-магазина под ключ в Кишинёве, Тирасполе и удалённо',
       description: 'Создание маркетплейсов и интернет-магазинов с SEO из коробки: каталог с фильтрами, личные кабинеты продавцов, оплата, доставка, админ-панель.',
-      keywords: ['разработка маркетплейса', 'создать маркетплейс', 'разработка интернет-магазина', 'оптовый интернет-магазин', 'e-commerce', 'SSR'],
+      keywords: ['разработка маркетплейса', 'создать маркетплейс', 'разработка интернет-магазина', 'оптовый интернет-магазин', 'создание интернет-магазина Кишинёв', 'интернет-магазин Молдова', 'создание интернет-магазина Тирасполь', 'e-commerce', 'SSR'],
     },
     en: {
-      title: 'Marketplace & online store development',
+      title: 'Marketplace & online store development in Moldova and worldwide',
       description: 'Multi-vendor marketplaces and online stores built SEO-first: filtered catalog, seller accounts, payments, delivery and a full admin panel.',
-      keywords: ['marketplace development', 'build a marketplace', 'online store development', 'e-commerce development', 'multi-vendor platform'],
+      keywords: ['marketplace development', 'build a marketplace', 'online store development', 'e-commerce development', 'multi-vendor platform', 'online store development Moldova'],
     },
   },
   'realtime-apps': {
@@ -88,26 +88,26 @@ const BASE_SERVICES: Record<string, Record<ContentLocale, PageSeo>> = {
   },
   'seo-performance': {
     ru: {
-      title: 'Технический SEO-аудит и ускорение сайта (PageSpeed, SSR)',
+      title: 'Технический SEO-аудит и ускорение сайта в Молдове и удалённо (PageSpeed, SSR)',
       description: 'Технический SEO-аудит и ускорение сайта: SSR, Core Web Vitals, PageSpeed 90+, микроразметка, индексация. Исправляем проблемы в коде.',
-      keywords: ['SEO-аудит сайта', 'технический SEO', 'ускорение сайта', 'PageSpeed', 'Core Web Vitals', 'SSR для SEO'],
+      keywords: ['SEO-аудит сайта', 'технический SEO', 'ускорение сайта', 'PageSpeed', 'Core Web Vitals', 'SSR для SEO', 'SEO-аудит Кишинёв', 'SEO Молдова'],
     },
     en: {
-      title: 'Technical SEO audit & website speed optimization',
+      title: 'Technical SEO audit & website speed optimization in Moldova and worldwide',
       description: 'Technical SEO audits and speed work: SSR, Core Web Vitals, PageSpeed 90+, structured data and indexing, fixed at the code level.',
-      keywords: ['technical SEO audit', 'website speed optimization', 'PageSpeed', 'Core Web Vitals', 'SSR SEO'],
+      keywords: ['technical SEO audit', 'website speed optimization', 'PageSpeed', 'Core Web Vitals', 'SSR SEO', 'SEO audit Moldova'],
     },
   },
   'support-maintenance': {
     ru: {
-      title: 'Техническая поддержка и сопровождение сайта: обновления, ошибки, доработки',
+      title: 'Техподдержка и сопровождение сайтов в Молдове и удалённо: обновления, ошибки, доработки',
       description: 'Техподдержка сайтов и веб-сервисов: мониторинг, резервные копии, обновления и безопасность, исправление ошибок и доработки. Берём и чужие проекты.',
-      keywords: ['техническая поддержка сайта', 'сопровождение сайта', 'поддержка веб-сервиса', 'доработка сайта', 'обслуживание сайта', 'аудит сайта'],
+      keywords: ['техническая поддержка сайта', 'сопровождение сайта', 'поддержка веб-сервиса', 'доработка сайта', 'обслуживание сайта', 'аудит сайта', 'поддержка сайта Кишинёв', 'поддержка сайта Тирасполь'],
     },
     en: {
-      title: 'Website support & maintenance: updates, bug fixes, new features',
+      title: 'Website support & maintenance in Moldova and remotely: updates, bug fixes, new features',
       description: 'Support for websites and web services: monitoring, backups, updates and security, bug fixes and improvements. We take over projects built by others too.',
-      keywords: ['website support', 'website maintenance', 'web application support', 'website bug fixes', 'ongoing website development'],
+      keywords: ['website support', 'website maintenance', 'web application support', 'website bug fixes', 'ongoing website development', 'website support Moldova'],
     },
   },
   'telegram-bots': {

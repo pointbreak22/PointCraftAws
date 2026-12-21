@@ -3,14 +3,14 @@ import type { PageSeo } from '../../core/seo/page-seo';
 // Romanian titles/descriptions/keywords for the service pages (/ro/services/:slug).
 export const SERVICE_SEO_RO: Record<string, PageSeo> = {
   'web-services': {
-    title: 'Dezvoltare servicii web, SaaS și cabinete personale pe .NET și Angular',
+    title: 'Creare site-uri, servicii web, SaaS și cabinete personale în Chișinău și Moldova',
     description: 'Dezvoltare la cheie de servicii web, SaaS, portaluri B2B și cabinete personale: .NET, Angular cu SSR, API, panou de administrare, lansare în cloud.',
-    keywords: ['dezvoltare servicii web', 'dezvoltare SaaS', 'cabinet personal', 'aplicație web la comandă', 'dezvoltare MVP', 'portal B2B'],
+    keywords: ['dezvoltare servicii web', 'dezvoltare SaaS', 'cabinet personal', 'aplicație web la comandă', 'dezvoltare MVP', 'portal B2B', 'creare site Chișinău', 'creare site Tiraspol', 'dezvoltare web Moldova'],
   },
   'marketplaces-ecommerce': {
-    title: 'Dezvoltare marketplace și magazin online la cheie',
+    title: 'Creare magazin online și marketplace la cheie în Chișinău și Moldova',
     description: 'Creare de marketplace-uri și magazine online cu SEO inclus: catalog cu filtre, cabinete pentru vânzători, plăți, livrare, panou de administrare.',
-    keywords: ['creare magazin online', 'dezvoltare marketplace', 'magazin online Moldova', 'creare magazin online Chișinău', 'e-commerce la comandă'],
+    keywords: ['creare magazin online', 'dezvoltare marketplace', 'magazin online Moldova', 'creare magazin online Chișinău', 'magazin online Tiraspol', 'e-commerce la comandă'],
   },
   'realtime-apps': {
     title: 'Dezvoltare mesagerie, chat și apeluri video (SignalR, WebRTC)',
@@ -33,14 +33,14 @@ export const SERVICE_SEO_RO: Record<string, PageSeo> = {
     keywords: ['migrare Laravel .NET', 'refactorizare cod', 'modernizare aplicație', 'cod legacy', 'migrare site'],
   },
   'seo-performance': {
-    title: 'Audit SEO tehnic și accelerarea site-ului (PageSpeed, SSR)',
+    title: 'Audit SEO tehnic și accelerarea site-ului în Moldova (PageSpeed, SSR)',
     description: 'Audit SEO tehnic și accelerarea site-ului: SSR, Core Web Vitals, PageSpeed 90+, date structurate, indexare. Corectăm problemele din cod.',
-    keywords: ['audit SEO', 'optimizare SEO Moldova', 'accelerare site', 'PageSpeed', 'Core Web Vitals'],
+    keywords: ['audit SEO', 'optimizare SEO Moldova', 'audit SEO Chișinău', 'accelerare site', 'PageSpeed', 'Core Web Vitals'],
   },
   'support-maintenance': {
-    title: 'Suport tehnic și mentenanță site: actualizări, erori, îmbunătățiri',
+    title: 'Suport tehnic și mentenanță site în Chișinău și Moldova: actualizări, erori, îmbunătățiri',
     description: 'Suport tehnic pentru site-uri și servicii web: monitorizare, backup-uri, actualizări și securitate, corectarea erorilor și îmbunătățiri. Preluăm și proiecte străine.',
-    keywords: ['suport tehnic site', 'mentenanță site', 'administrare site', 'corectare erori site', 'dezvoltare continuă'],
+    keywords: ['suport tehnic site', 'mentenanță site', 'administrare site', 'corectare erori site', 'dezvoltare continuă', 'mentenanță site Chișinău'],
   },
   'telegram-bots': {
     title: 'Dezvoltare de boți Telegram și Mini Apps la comandă',
