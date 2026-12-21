@@ -6,7 +6,7 @@ import { PRICE_BADGES_RO, PRICE_GROUPS_RO, PRICE_ITEMS_RO, PRICES_TEXT_RO } from
 // How the numbers were set (Dec 2026): the typical starting price in Moldova for each item, minus
 // 10%, rounded DOWN to a multiple of 50 (so the discount never rounds away). Custom development
 // is benchmarked against Moldovan freelancers (~25 $/h × typical hours), not studios; design and
-// small jobs against studio starting prices. No Tilda/WordPress work is offered on purpose.
+// small jobs against studio starting prices. WordPress/Tilda sites are offered since Dec 2026.
 // Prices are "from", in USD. Update the date in PRICES_UPDATED when you revise them.
 
 export const PRICES_UPDATED = '2026-12-21';
@@ -45,14 +45,64 @@ const BASE_PRICE_GROUPS: BaseGroup[] = [
     text: {
       ru: {
         title: 'Разработка на заказ',
-        note: 'Свой код без ограничений конструкторов: .NET, Angular, Python, PostgreSQL.',
+        note: 'Свой код на .NET, Angular, Python и PostgreSQL или быстрый сайт на WordPress и Tilda.',
       },
       en: {
         title: 'Custom development',
-        note: 'Your own code with no builder limits: .NET, Angular, Python, PostgreSQL.',
+        note: 'Custom code on .NET, Angular, Python and PostgreSQL, or a quick site on WordPress or Tilda.',
       },
     },
     items: [
+      {
+        id: 'wordpress-tilda',
+        from: 300,
+        badges: { ru: ['WordPress', 'Tilda', 'С админкой'], en: ['WordPress', 'Tilda', 'Admin panel'] },
+        text: {
+          ru: {
+            title: 'Сайт на WordPress или Tilda',
+            includes: 'Сайт на готовой платформе со своей темой или вёрсткой: страницы, формы, адаптив, базовое SEO. Тексты, фото и новости вы правите сами в админке, без программиста.',
+            term: 'от 1 недели',
+          },
+          en: {
+            title: 'WordPress or Tilda website',
+            includes: 'A website on a ready-made platform with a custom theme or layout: pages, forms, mobile-friendly design, basic SEO. You edit texts, photos and news yourself in the admin panel, no developer needed.',
+            term: 'from 1 week',
+          },
+        },
+      },
+      {
+        id: 'landing',
+        from: 350,
+        badges: { ru: ['Под ключ', 'Адаптив', 'SEO'], en: ['Turnkey', 'Responsive', 'SEO'] },
+        text: {
+          ru: {
+            title: 'Лендинг под ключ',
+            includes: 'Одностраничный сайт под продукт или услугу: дизайн, вёрстка, форма заявки с уведомлением в Telegram или на почту, адаптив под телефоны, базовое SEO и запуск на домене.',
+            term: 'от 1 недели',
+          },
+          en: {
+            title: 'Turnkey landing page',
+            includes: 'A one-page site for a product or service: design, build, a lead form with Telegram or email alerts, mobile-friendly layout, basic SEO and launch on your domain.',
+            term: 'from 1 week',
+          },
+        },
+      },
+      {
+        id: 'redesign',
+        from: 400,
+        text: {
+          ru: {
+            title: 'Редизайн сайта',
+            includes: 'Новый современный дизайн и вёрстка для вашего сайта: разбираем, что мешает клиентам, переделываем структуру и экраны, адаптируем под телефоны и переносим контент без потери позиций в поиске.',
+            term: 'от 2 недель',
+          },
+          en: {
+            title: 'Website redesign',
+            includes: 'A fresh, modern design and build for your existing site: we find what gets in customers’ way, rework the structure and screens, make it mobile-friendly and move the content over without losing search rankings.',
+            term: 'from 2 weeks',
+          },
+        },
+      },
       {
         id: 'corporate-site',
         from: 600,
