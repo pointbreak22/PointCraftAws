@@ -16,7 +16,7 @@ export interface PriceItem {
   /** Starting price in USD. */
   from: number;
   /** Shown after the price, e.g. "/ month". Optional. */
-  per?: 'month';
+  per?: 'month' | 'hour';
   /** Link to the detailed page, without locale prefix. Omit when there is none. */
   href?: string;
   text: Record<Locale, { title: string; includes: string; term: string }>;
@@ -44,6 +44,22 @@ export const PRICE_GROUPS: PriceGroup[] = [
       },
     },
     items: [
+      {
+        id: 'spec',
+        from: 100,
+        text: {
+          ru: {
+            title: 'Техническое задание (ТЗ)',
+            includes: 'Разбор идеи, список функций и ролей, структура экранов, стек и оценка сроков — документ, по которому можно заказывать разработку у любого исполнителя.',
+            term: 'от 2 дней',
+          },
+          en: {
+            title: 'Technical specification',
+            includes: 'Idea breakdown, features and roles, screen map, stack and time estimate — a document any developer can build from.',
+            term: 'from 2 days',
+          },
+        },
+      },
       {
         id: 'web-services',
         from: 1800,
@@ -152,13 +168,30 @@ export const PRICE_GROUPS: PriceGroup[] = [
         text: {
           ru: {
             title: 'Telegram-бот',
-            includes: 'Меню и сценарии, заявки и оплата, уведомления менеджеру, админка; Mini App — отдельно.',
+            includes: 'Меню и сценарии, заявки и оплата, уведомления менеджеру, админка.',
             term: 'от 1 недели',
           },
           en: {
             title: 'Telegram bot',
-            includes: 'Menus and flows, orders and payments, manager notifications, admin; Mini App quoted separately.',
+            includes: 'Menus and flows, orders and payments, manager notifications, admin.',
             term: 'from 1 week',
+          },
+        },
+      },
+      {
+        id: 'tg-mini-app',
+        from: 1050,
+        href: '/ideas/telegram-mini-app',
+        text: {
+          ru: {
+            title: 'Telegram Mini App',
+            includes: 'Веб-приложение внутри Telegram: каталог, корзина, запись или личный кабинет, вход без регистрации, оплата, бот в комплекте.',
+            term: 'от 2 недель',
+          },
+          en: {
+            title: 'Telegram Mini App',
+            includes: 'A web app inside Telegram: catalog, cart, booking or dashboard, no-signup login, payments, bot included.',
+            term: 'from 2 weeks',
           },
         },
       },
@@ -226,6 +259,23 @@ export const PRICE_GROUPS: PriceGroup[] = [
             title: 'Deployment, Docker & CI/CD',
             includes: 'Server or cloud, Docker, auto-deploy, HTTPS, backups and monitoring.',
             term: 'from 3 days',
+          },
+        },
+      },
+      {
+        id: 'hourly',
+        from: 25,
+        per: 'hour',
+        text: {
+          ru: {
+            title: 'Почасовые доработки',
+            includes: 'Задачи, которые не подходят под пакеты: правки, новые функции, консультации, код-ревью. Оценка в часах до начала работы.',
+            term: 'от 1 часа',
+          },
+          en: {
+            title: 'Hourly work',
+            includes: 'Tasks that don’t fit a package: fixes, new features, consulting, code review. Estimated in hours before work starts.',
+            term: 'from 1 hour',
           },
         },
       },
@@ -357,6 +407,9 @@ export const PRICES_TEXT: Record<
     subheading: string;
     from: string;
     perMonth: string;
+    perHour: string;
+    faqHeading: string;
+    faq: { q: string; a: string }[];
     more: string;
     updated: string;
     notesHeading: string;
@@ -375,6 +428,34 @@ export const PRICES_TEXT: Record<
       'Стартовые цены на основные услуги. Они примерно на 10% ниже средних по рынку Молдовы — итоговую сумму и сроки фиксирую после короткого брифа.',
     from: 'от',
     perMonth: '/ мес',
+    perHour: '/ час',
+    faqHeading: 'Вопросы о цене',
+    faq: [
+      {
+        q: 'Почему цена указана «от»?',
+        a: 'Это стоимость базового объёма из карточки. Точная сумма зависит от числа экранов, ролей, интеграций и сроков — её я называю после брифа и фиксирую до начала работы.',
+      },
+      {
+        q: 'Можно сделать дешевле?',
+        a: 'Да, если урезать первую версию: запустить MVP с главными функциями, а остальное добавить позже. Скидку ради скидки не даю — экономия идёт за счёт объёма, а не качества.',
+      },
+      {
+        q: 'Изменится ли цена в процессе?',
+        a: 'Нет, если не меняется задача. Новые функции, которых не было в ТЗ, оцениваю отдельно и начинаю только после вашего согласия.',
+      },
+      {
+        q: 'Как оплатить, если я не в Молдове?',
+        a: 'Договоримся об удобном способе: банковский перевод в евро или долларах, карта или платёжный сервис.',
+      },
+      {
+        q: 'Почему у вас дешевле, чем в студиях?',
+        a: 'Нет офиса, менеджеров и наценок агентства: вы общаетесь напрямую с разработчиком, который пишет код. Цены примерно на 10% ниже средних по Молдове.',
+      },
+      {
+        q: 'Что входит в поддержку после запуска?',
+        a: '2 недели бесплатно исправляю найденные ошибки. Дальше — пакет поддержки от $350 в месяц или почасовые доработки от $25 в час.',
+      },
+    ],
     more: 'Подробнее',
     updated: 'Цены актуальны на',
     notesHeading: 'Как формируется цена',
@@ -397,6 +478,34 @@ export const PRICES_TEXT: Record<
       'Starting prices for the main services, about 10% below the Moldovan market average. The final quote and timeline are fixed after a short brief.',
     from: 'from',
     perMonth: '/ mo',
+    perHour: '/ hr',
+    faqHeading: 'Pricing questions',
+    faq: [
+      {
+        q: 'Why are prices shown as “from”?',
+        a: 'That is the price of the basic scope on the card. The exact amount depends on screens, roles, integrations and deadlines — I quote it after a brief and fix it before work starts.',
+      },
+      {
+        q: 'Can it be cheaper?',
+        a: 'Yes, by trimming the first version: launch an MVP with the core features and add the rest later. Savings come from scope, not quality.',
+      },
+      {
+        q: 'Can the price change during the project?',
+        a: 'Not unless the task changes. Features that weren’t in the spec are estimated separately and started only after you agree.',
+      },
+      {
+        q: 'How do I pay from outside Moldova?',
+        a: 'We agree on whatever suits you: bank transfer in EUR or USD, card or a payment service.',
+      },
+      {
+        q: 'Why is it cheaper than a studio?',
+        a: 'No office, account managers or agency markup: you talk directly to the developer who writes the code. Prices are about 10% below the Moldovan average.',
+      },
+      {
+        q: 'What support do I get after launch?',
+        a: '2 weeks of free bug fixes. After that, a support plan from $350 a month or hourly work from $25 an hour.',
+      },
+    ],
     more: 'Details',
     updated: 'Prices as of',
     notesHeading: 'How pricing works',
