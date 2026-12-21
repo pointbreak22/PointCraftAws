@@ -2,10 +2,10 @@ import { Locale } from '../interfaces/locale';
 
 // /prices (and /en/prices) — the public price list. Static content, not CMS.
 //
-// How the numbers were set (Dec 2026): the typical starting price of Moldovan studios and
-// freelancers for each item, minus 10%, rounded DOWN to a multiple of 50 (so the discount never
-// rounds away). Anchors: landing 50–1000 €, corporate site 150–3000 €, online store usually
-// 1200–4500 €, a Moldovan developer hour 25–45 €; the rest is that hourly rate × typical hours.
+// How the numbers were set (Dec 2026): the typical starting price in Moldova for each item, minus
+// 10%, rounded DOWN to a multiple of 50 (so the discount never rounds away). Custom development
+// is benchmarked against Moldovan freelancers (~25 $/h × typical hours), not studios; design and
+// small jobs against studio starting prices. No Tilda/WordPress work is offered on purpose.
 // Prices are "from", in USD. Update the date in PRICES_UPDATED when you revise them.
 
 export const PRICES_UPDATED = '2026-12-21';
@@ -31,70 +31,6 @@ export interface PriceGroup {
 
 export const PRICE_GROUPS: PriceGroup[] = [
   {
-    id: 'sites',
-    icon: 'layout',
-    text: {
-      ru: {
-        title: 'Сайты на Tilda и WordPress',
-        note: 'Быстрый старт для малого бизнеса: сайт, который вы сами редактируете в визуальном редакторе.',
-      },
-      en: {
-        title: 'Websites on Tilda & WordPress',
-        note: 'A quick start for small businesses: a site you edit yourself in a visual editor.',
-      },
-    },
-    items: [
-      {
-        id: 'landing-cms',
-        from: 350,
-        text: {
-          ru: {
-            title: 'Лендинг',
-            includes: 'Одна страница под услугу или акцию: структура, адаптив, форма заявки, базовое SEO, подключение аналитики.',
-            term: 'от 5 дней',
-          },
-          en: {
-            title: 'Landing page',
-            includes: 'One page for a service or campaign: structure, responsive layout, lead form, basic SEO, analytics.',
-            term: 'from 5 days',
-          },
-        },
-      },
-      {
-        id: 'corporate-cms',
-        from: 700,
-        text: {
-          ru: {
-            title: 'Сайт компании до 7 страниц',
-            includes: 'Главная, услуги, о компании, контакты, блог или портфолио; 2 языка по запросу.',
-            term: 'от 2 недель',
-          },
-          en: {
-            title: 'Company website, up to 7 pages',
-            includes: 'Home, services, about, contacts, blog or portfolio; two languages on request.',
-            term: 'from 2 weeks',
-          },
-        },
-      },
-      {
-        id: 'store-cms',
-        from: 1250,
-        text: {
-          ru: {
-            title: 'Интернет-магазин на WooCommerce или Tilda',
-            includes: 'Каталог, корзина, онлайн-оплата и доставка по Молдове, импорт товаров, панель управления.',
-            term: 'от 3 недель',
-          },
-          en: {
-            title: 'Online store on WooCommerce or Tilda',
-            includes: 'Catalog, cart, online payments and delivery, product import, admin panel.',
-            term: 'from 3 weeks',
-          },
-        },
-      },
-    ],
-  },
-  {
     id: 'development',
     icon: 'code',
     text: {
@@ -110,7 +46,7 @@ export const PRICE_GROUPS: PriceGroup[] = [
     items: [
       {
         id: 'web-services',
-        from: 3150,
+        from: 1800,
         href: '/services/web-services',
         text: {
           ru: {
@@ -127,7 +63,7 @@ export const PRICE_GROUPS: PriceGroup[] = [
       },
       {
         id: 'marketplaces',
-        from: 2700,
+        from: 1550,
         href: '/services/marketplaces-ecommerce',
         text: {
           ru: {
@@ -144,7 +80,7 @@ export const PRICE_GROUPS: PriceGroup[] = [
       },
       {
         id: 'realtime',
-        from: 1800,
+        from: 900,
         href: '/services/realtime-apps',
         text: {
           ru: {
@@ -161,7 +97,7 @@ export const PRICE_GROUPS: PriceGroup[] = [
       },
       {
         id: 'desktop',
-        from: 2250,
+        from: 1100,
         href: '/services/desktop-apps',
         text: {
           ru: {
@@ -178,7 +114,7 @@ export const PRICE_GROUPS: PriceGroup[] = [
       },
       {
         id: 'legacy',
-        from: 1500,
+        from: 650,
         href: '/services/legacy-migration',
         text: {
           ru: {
@@ -433,7 +369,7 @@ export const PRICES_TEXT: Record<
   ru: {
     title: 'Цены на разработку сайтов, ботов и дизайн — POINTBREAK VexForge Lab',
     description:
-      'Стоимость лендинга, сайта на Tilda и WordPress, интернет-магазина, MVP, Telegram-бота, парсера и дизайна. Цены ниже средних по Молдове.',
+      'Стоимость MVP, веб-сервиса, интернет-магазина, Telegram-бота, парсера и дизайна. Цены ниже средних по Молдове.',
     heading: 'Цены',
     subheading:
       'Стартовые цены на основные услуги. Они примерно на 10% ниже средних по рынку Молдовы — итоговую сумму и сроки фиксирую после короткого брифа.',
@@ -445,7 +381,7 @@ export const PRICES_TEXT: Record<
     notes: [
       'Цена «от» — за базовый объём, описанный в карточке. Дополнительные страницы, языки и интеграции считаются отдельно.',
       'Работаю по этапам: предоплата 30–50%, остаток после сдачи. Можно платить в леях, евро или долларах по курсу.',
-      'Домен, хостинг, платные плагины и тариф Tilda оплачиваются отдельно и оформляются на вас.',
+      'Домен, хостинг и платные сервисы оплачиваются отдельно и оформляются на вас.',
       'После запуска — 2 недели бесплатных правок по найденным ошибкам.',
     ],
     ctaHeading: 'Нужна точная оценка?',
@@ -455,7 +391,7 @@ export const PRICES_TEXT: Record<
   en: {
     title: 'Prices for websites, bots & design — POINTBREAK VexForge Lab',
     description:
-      'What a landing page, a Tilda or WordPress site, an online store, an MVP, a Telegram bot, a scraper or a design costs. Below the Moldovan average.',
+      'What an MVP, a web service, an online store, a Telegram bot, a scraper or a design costs. Below the Moldovan average.',
     heading: 'Prices',
     subheading:
       'Starting prices for the main services, about 10% below the Moldovan market average. The final quote and timeline are fixed after a short brief.',
@@ -467,7 +403,7 @@ export const PRICES_TEXT: Record<
     notes: [
       'A "from" price covers the basic scope shown on the card. Extra pages, languages and integrations are quoted separately.',
       'Work is paid in stages: 30–50% upfront, the rest on delivery. You can pay in MDL, EUR or USD at the current rate.',
-      'Domain, hosting, paid plugins and the Tilda plan are paid separately and registered in your name.',
+      'Domain, hosting and paid services are paid separately and registered in your name.',
       'After launch, 2 weeks of free fixes for any bugs found.',
     ],
     ctaHeading: 'Need an exact quote?',
