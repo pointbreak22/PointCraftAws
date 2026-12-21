@@ -63,7 +63,7 @@ export const PRICE_ITEMS_RO: Record<string, { title: string; includes: string; t
   devops: { title: 'Lansare, Docker și CI/CD', includes: 'Server sau cloud, Docker, deploy automat, HTTPS, backup-uri și monitorizare.', term: 'de la 3 zile' },
   hourly: {
     title: 'Lucrări pe oră',
-    includes: 'Sarcini care nu se încadrează în pachete: corecturi, funcții noi, consultații, code review. Estimarea în ore — înainte de start.',
+    includes: 'Sarcini care nu se încadrează în pachete: corecturi, funcții noi, refactorizare, consultații, code review. Estimarea în ore — înainte de start.',
     term: 'de la 1 oră',
   },
   support: { title: 'Suport tehnic și dezvoltare', includes: 'Până la 10 ore pe lună: corecturi, actualizări, mici îmbunătățiri, monitorizarea site-ului.', term: 'lunar' },

@@ -379,12 +379,12 @@ const BASE_PRICE_GROUPS: BaseGroup[] = [
         text: {
           ru: {
             title: 'Почасовые доработки',
-            includes: 'Задачи, которые не подходят под пакеты: правки, новые функции, консультации, код-ревью. Оценка в часах до начала работы.',
+            includes: 'Задачи, которые не подходят под пакеты: правки, новые функции, рефакторинг, консультации, код-ревью. Оценка в часах до начала работы.',
             term: 'от 1 часа',
           },
           en: {
             title: 'Hourly work',
-            includes: 'Tasks that don’t fit a package: fixes, new features, consulting, code review. Estimated in hours before work starts.',
+            includes: 'Tasks that don’t fit a package: fixes, new features, refactoring, consulting, code review. Estimated in hours before work starts.',
             term: 'from 1 hour',
           },
         },
