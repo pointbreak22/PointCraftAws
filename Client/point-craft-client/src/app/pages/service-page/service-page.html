@@ -41,6 +41,20 @@
             </div>
             <h1 class="mt-5 text-3xl font-extrabold text-foreground sm:text-5xl">{{ d.service.title }}</h1>
             <p class="mt-4 max-w-2xl text-lg text-muted-foreground">{{ d.service.description }}</p>
+            @if (startingPrice(); as price) {
+              <p class="mt-6 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <span class="text-sm text-muted-foreground">{{ priceText().from }}</span>
+                <span class="text-2xl font-extrabold text-foreground">{{ price }}</span>
+                <a
+                  [routerLink]="prefix() + '/prices'"
+                  class="inline-flex items-center gap-1 rounded text-sm font-medium text-accent-500 hover:underline
+                         focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500"
+                >
+                  {{ priceText().allPrices }}
+                  <svg appIcon="arrow-right" class="h-4 w-4"></svg>
+                </a>
+              </p>
+            }
             <a
               [routerLink]="home()"
               fragment="contact"

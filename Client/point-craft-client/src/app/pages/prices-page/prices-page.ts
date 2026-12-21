@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, effect, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Icon } from '../../components/icon/icon';
+import { ProjectEstimator } from '../../components/project-estimator/project-estimator';
 import { SiteFooter } from '../../components/site-footer/site-footer';
 import { SiteHeader } from '../../components/site-header/site-header';
 import { SeoService } from '../../core/seo/seo.service';
@@ -8,13 +9,15 @@ import { ORGANIZATION_ID, SITE_URL } from '../../core/seo/site';
 import { breadcrumbJsonLd } from '../../core/seo/structured-data';
 import { PRICE_CURRENCY, PRICE_GROUPS, PRICES_TEXT, PRICES_UPDATED } from '../../i18n/prices';
 import { formatBlogDate } from '../../shared/blog-date';
+import { CURRENCIES, Currency, formatPrice } from '../../shared/price-format';
+import { CurrencyStore } from '../../stores/currency.store';
 import { localizePath } from '../../shared/locale-path';
 import { LocaleStore } from '../../stores/locale.store';
 
 // /prices (and /en/prices) — the price list. Static content from i18n/prices.ts.
 @Component({
   selector: 'app-prices-page',
-  imports: [SiteHeader, SiteFooter, Icon, RouterLink],
+  imports: [SiteHeader, SiteFooter, Icon, RouterLink, ProjectEstimator],
   templateUrl: './prices-page.html',
   styleUrl: './prices-page.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -22,6 +25,10 @@ import { LocaleStore } from '../../stores/locale.store';
 export class PricesPage {
   private readonly localeStore = inject(LocaleStore);
   private readonly seo = inject(SeoService);
+  private readonly currencyStore = inject(CurrencyStore);
+
+  protected readonly currencies = CURRENCIES;
+  protected readonly currency = this.currencyStore.currency;
 
   protected readonly t = this.localeStore.t;
   protected readonly home = this.localeStore.home;
@@ -31,11 +38,7 @@ export class PricesPage {
 
   protected readonly groups = computed(() => {
     const locale = this.localeStore.locale();
-    const money = new Intl.NumberFormat(locale === 'ru' ? 'ru-RU' : 'en-US', {
-      style: 'currency',
-      currency: PRICE_CURRENCY,
-      maximumFractionDigits: 0,
-    });
+    const currency = this.currency();
     return PRICE_GROUPS.map((group) => ({
       id: group.id,
       icon: group.icon,
@@ -43,7 +46,7 @@ export class PricesPage {
       items: group.items.map((item) => ({
         id: item.id,
         from: item.from,
-        price: item.from === undefined ? null : money.format(item.from),
+        price: item.from === undefined ? null : formatPrice(item.from, currency, locale),
         per: item.per ?? null,
         badges: item.badges?.[locale] ?? [],
         href: item.href ? this.localeStore.prefix() + item.href : null,
@@ -51,6 +54,10 @@ export class PricesPage {
       })),
     }));
   });
+
+  protected setCurrency(currency: Currency): void {
+    this.currencyStore.setCurrency(currency);
+  }
 
   constructor() {
     effect(() => {

@@ -40,5 +40,27 @@
         </li>
       }
     </ol>
+
+    <div
+      appRevealOnScroll
+      class="mt-8 flex flex-col gap-4 rounded-2xl border border-border bg-surface p-5 sm:mt-10 lg:flex-row lg:items-center lg:justify-between lg:p-6"
+    >
+      <ul class="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:gap-x-6">
+        @for (term of t().process.terms; track $index) {
+          <li class="flex items-start gap-2 text-sm text-muted-foreground">
+            <svg appIcon="check" class="mt-0.5 h-4 w-4 shrink-0 text-accent-500"></svg>
+            <span>{{ term }}</span>
+          </li>
+        }
+      </ul>
+      <a
+        [routerLink]="prefix() + '/prices'"
+        class="inline-flex shrink-0 items-center gap-1.5 self-start rounded-lg border border-accent-500/50 px-4 py-2 text-sm font-medium text-accent-500
+               transition hover:bg-accent-500/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 lg:self-auto"
+      >
+        {{ t().process.pricesLink }}
+        <svg appIcon="arrow-right" class="h-4 w-4"></svg>
+      </a>
+    </div>
   </div>
 </section>

@@ -32,6 +32,25 @@ export interface BlogPost {
 // time are "depends on the spec", estimated after a call.
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: 'competitor-price-parser-bitrix',
+    published: '2026-12-21',
+    icon: 'cpu',
+    services: ['automation-parsing', 'marketplaces-ecommerce'],
+    ideas: ['price-monitoring', 'marketplace-seller-analytics'],
+    text: {
+      ru: {
+        title: 'Парсер цен конкурентов для Битрикс: как устроен и как подключить к каталогу',
+        summary:
+          'Как собирать цены конкурентов и маркетплейсов, сопоставлять товары и автоматически обновлять цены и остатки в 1С-Битрикс — без ручного копирования и с защитой от ошибок.',
+      },
+      en: {
+        title: 'A competitor price scraper for Bitrix: how it works and how to connect it to your catalog',
+        summary:
+          'How to collect competitor and marketplace prices, match products and update prices and stock in 1C-Bitrix automatically — with no manual copying and safeguards against bad data.',
+      },
+    },
+  },
+  {
     slug: 'online-store-development-cost',
     published: '2026-12-10',
     icon: 'cart',

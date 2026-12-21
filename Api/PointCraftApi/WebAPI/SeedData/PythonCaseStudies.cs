@@ -45,6 +45,32 @@ public static class PythonCaseStudies
         ],
     };
 
+    // Revision 12: the same system, described by what it can read rather than only "documents".
+    // The pipeline is source-agnostic — any text source is one more loader in front of the same
+    // chunking, hybrid search and cited answers.
+    public static bool IsRevision11DocMind(SiteCaseStudy caseStudy)
+    {
+        var seed = DocMind();
+        return caseStudy.TitleEn == seed.TitleEn && caseStudy.TaskEn == seed.TaskEn && caseStudy.BodyEn == seed.BodyEn
+            && caseStudy.TitleRu == seed.TitleRu && caseStudy.TaskRu == seed.TaskRu && caseStudy.BodyRu == seed.BodyRu;
+    }
+
+    public static void ApplyDocMindSources(SiteCaseStudy caseStudy)
+    {
+        caseStudy.TitleEn = "DocMind: an AI assistant that answers from your data";
+        caseStudy.TitleRu = "DocMind: ИИ-ассистент, который отвечает по вашим данным";
+        caseStudy.TaskEn = "Let a team ask questions in plain language about its own data — documents, knowledge base, correspondence, call transcripts, catalogs — and get answers that point to the exact source, so every statement can be checked.";
+        caseStudy.TaskRu = "Дать команде задавать вопросы обычным языком по своим данным — документам, базе знаний, переписке, расшифровкам звонков, каталогам — и получать ответы со ссылкой на конкретный источник, чтобы каждое утверждение можно было проверить.";
+        caseStudy.BodyEn = DocMind().BodyEn.TrimEnd() + "\n\n" + SourcesParagraphEn;
+        caseStudy.BodyRu = DocMind().BodyRu.TrimEnd() + "\n\n" + SourcesParagraphRu;
+    }
+
+    private const string SourcesParagraphEn =
+        "Documents are just the first source. Everything after loading — chunking, hybrid search, reranking and cited answers — works on any text, so a new source is one more loader: website and knowledge-base pages (Notion, Confluence), exported email and Telegram or Slack chats, support tickets, call and meeting recordings transcribed with Whisper, scans and photos through OCR, product catalogs and price lists from CSV or Excel, code and API docs. Questions that need totals across a table — sums, averages — are a job for SQL or an agent, not for retrieval.";
+
+    private const string SourcesParagraphRu =
+        "Документы — только первый источник. Всё, что идёт после загрузки, — нарезка, гибридный поиск, реранкинг и ответы со ссылками — работает с любым текстом, поэтому новый источник — это ещё один загрузчик: страницы сайта и базы знаний (Notion, Confluence), экспорт почты и чатов Telegram или Slack, тикеты поддержки, записи звонков и встреч с расшифровкой через Whisper, сканы и фото через OCR, каталоги и прайсы из CSV или Excel, код и документация API. Вопросы, где нужно посчитать итог по таблице — суммы, средние, — задача для SQL или агента, а не для поиска.";
+
     private static SiteCaseStudy PriceRadar() => new()
     {
         Slug = PriceRadarSlug,

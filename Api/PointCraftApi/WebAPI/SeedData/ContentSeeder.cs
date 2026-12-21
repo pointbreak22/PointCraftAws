@@ -21,6 +21,7 @@ namespace WebAPI.SeedData;
 //   revision 10 — case studies no longer link to their GitHub repositories (the footer links the
 //                 GitHub profile); the messenger links to its live demo instead.
 //   revision 11 — two Python case studies (DocMind, PriceRadar), appended after the existing ones.
+//   revision 12 — DocMind is described as an assistant over any text source, not only documents.
 //
 // A table is only rewritten when it's empty or still holds exactly the original seed (matched
 // by English title); anything the admin added or renamed is kept and just gets a slug.
@@ -36,6 +37,7 @@ public static partial class ContentSeeder
     private const int ArtstilMigrationResultRevision = 9;
     private const int ProjectLinksRevision = 10;
     private const int PythonCaseStudiesRevision = 11;
+    private const int DocMindSourcesRevision = 12;
     private static readonly string[] BackendLanguages = ["Python (Django / Flask)", "Java (Spring Boot)"];
 
     // English titles of the content seeded before the relaunch (revision 1, never recorded as a
@@ -120,6 +122,13 @@ public static partial class ContentSeeder
             db.AppliedContentRevisions.Add(new AppliedContentRevision { Revision = PythonCaseStudiesRevision, AppliedAtUtc = DateTime.UtcNow });
             await db.SaveChangesAsync(cancellationToken);
         }
+
+        if (!applied.Contains(DocMindSourcesRevision))
+        {
+            await WidenDocMindSourcesAsync(db, logger, cancellationToken);
+            db.AppliedContentRevisions.Add(new AppliedContentRevision { Revision = DocMindSourcesRevision, AppliedAtUtc = DateTime.UtcNow });
+            await db.SaveChangesAsync(cancellationToken);
+        }
     }
 
     // Only a result that still holds the seeded value is rewritten; anything the admin changed is kept.
@@ -175,6 +184,19 @@ public static partial class ContentSeeder
         }
 
         logger.LogInformation("Content revision {Revision}: {Count} repository link(s) replaced.", ProjectLinksRevision, caseStudies.Count);
+    }
+
+    // Rewritten only while DocMind still holds revision 11's seeded wording; admin edits are kept.
+    private static async Task WidenDocMindSourcesAsync(ApplicationDbContext db, ILogger logger, CancellationToken cancellationToken)
+    {
+        var caseStudy = await db.SiteCaseStudies.FirstOrDefaultAsync(x => x.Slug == PythonCaseStudies.DocMindSlug, cancellationToken);
+        if (caseStudy is null || !PythonCaseStudies.IsRevision11DocMind(caseStudy))
+        {
+            logger.LogInformation("Content revision {Revision}: DocMind missing or edited by the admin, kept as is.", DocMindSourcesRevision);
+            return;
+        }
+
+        PythonCaseStudies.ApplyDocMindSources(caseStudy);
     }
 
     private const string RepositoryLinkPrefix = "https://github.com/pointbreak22/";

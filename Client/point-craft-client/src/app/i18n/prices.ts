@@ -511,6 +511,10 @@ export const PRICES_TEXT: Record<
     perMonth: string;
     perHour: string;
     onRequest: string;
+    currency: string;
+    allPrices: string;
+    estimateLink: string;
+    rateNote: string;
     faqHeading: string;
     faq: { q: string; a: string }[];
     more: string;
@@ -533,6 +537,10 @@ export const PRICES_TEXT: Record<
     perMonth: '/ мес',
     perHour: '/ час',
     onRequest: 'Цена по запросу после ТЗ',
+    currency: 'Валюта',
+    allPrices: 'Все цены',
+    estimateLink: 'Рассчитать проект',
+    rateNote: 'пересчёт по курсу НБМ, итоговая сумма — в договоре',
     faqHeading: 'Вопросы о цене',
     faq: [
       {
@@ -584,6 +592,10 @@ export const PRICES_TEXT: Record<
     perMonth: '/ mo',
     perHour: '/ hr',
     onRequest: 'Quoted after a spec',
+    currency: 'Currency',
+    allPrices: 'All prices',
+    estimateLink: 'Estimate your project',
+    rateNote: 'converted at the National Bank of Moldova rate; the contract amount is final',
     faqHeading: 'Pricing questions',
     faq: [
       {
@@ -625,3 +637,11 @@ export const PRICES_TEXT: Record<
     ctaButton: 'Discuss your project',
   },
 };
+
+/** Lowest "from" price among price-list items that link to this service page, if any. */
+export function startingPriceForService(slug: string): number | null {
+  const prices = PRICE_GROUPS.flatMap((group) => group.items)
+    .filter((item) => item.href === `/services/${slug}` && item.from !== undefined && item.per === undefined)
+    .map((item) => item.from as number);
+  return prices.length ? Math.min(...prices) : null;
+}

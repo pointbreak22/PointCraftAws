@@ -1,0 +1,114 @@
+<section id="estimate" class="scroll-mt-20 border-b border-border px-4 py-12 sm:px-6" aria-labelledby="estimate-heading">
+  <div class="mx-auto max-w-5xl">
+    <h2 id="estimate-heading" class="text-2xl font-bold text-foreground">{{ text().heading }}</h2>
+    <p class="mt-3 max-w-2xl text-muted-foreground">{{ text().subheading }}</p>
+
+    <div class="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-[1fr_20rem]">
+      <div class="min-w-0 space-y-6">
+        <fieldset>
+          <legend class="text-sm font-semibold text-foreground">{{ text().stepType }}</legend>
+          <div class="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
+            @for (project of projects(); track project.id) {
+              <label
+                class="flex cursor-pointer items-center gap-3 rounded-xl border bg-surface px-4 py-3 text-sm transition
+                       has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-accent-500"
+                [class.border-accent-500]="projectId() === project.id"
+                [class.border-border]="projectId() !== project.id"
+              >
+                <input
+                  type="radio"
+                  name="estimate-project"
+                  class="sr-only"
+                  [checked]="projectId() === project.id"
+                  (change)="selectProject(project.id)"
+                />
+                <span
+                  aria-hidden="true"
+                  class="flex h-4 w-4 shrink-0 items-center justify-center rounded-full border"
+                  [class.border-accent-500]="projectId() === project.id"
+                  [class.border-border-strong]="projectId() !== project.id"
+                >
+                  @if (projectId() === project.id) {
+                    <span class="h-2 w-2 rounded-full bg-accent-500"></span>
+                  }
+                </span>
+                <span class="text-foreground">{{ project.label }}</span>
+              </label>
+            }
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend class="text-sm font-semibold text-foreground">{{ text().stepAddons }}</legend>
+          <div class="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
+            @for (addon of addons(); track addon.id) {
+              <label
+                class="flex items-center gap-3 rounded-xl border border-border bg-surface px-4 py-3 text-sm transition
+                       has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-accent-500"
+                [class.cursor-pointer]="!addon.included"
+                [class.opacity-70]="addon.included"
+                [class.border-accent-500]="addon.checked && !addon.included"
+              >
+                <input
+                  type="checkbox"
+                  class="sr-only"
+                  [checked]="addon.checked"
+                  [disabled]="addon.included"
+                  (change)="toggleAddon(addon.id)"
+                />
+                <span
+                  aria-hidden="true"
+                  class="flex h-4 w-4 shrink-0 items-center justify-center rounded border"
+                  [class.border-accent-500]="addon.checked"
+                  [class.bg-accent-500]="addon.checked"
+                  [class.border-border-strong]="!addon.checked"
+                >
+                  @if (addon.checked) {
+                    <svg appIcon="check" class="h-3 w-3 text-white"></svg>
+                  }
+                </span>
+                <span class="min-w-0 flex-1 text-foreground">{{ addon.label }}</span>
+                <span class="shrink-0 text-xs text-muted-foreground">{{ addon.included ? text().included : addon.price }}</span>
+              </label>
+            }
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend class="text-sm font-semibold text-foreground">{{ text().stepSize }}</legend>
+          <div class="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-3">
+            @for (size of sizes(); track size.id) {
+              <label
+                class="flex cursor-pointer flex-col rounded-xl border bg-surface px-4 py-3 text-sm transition
+                       has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-accent-500"
+                [class.border-accent-500]="sizeId() === size.id"
+                [class.border-border]="sizeId() !== size.id"
+              >
+                <input type="radio" name="estimate-size" class="sr-only" [checked]="sizeId() === size.id" (change)="selectSize(size.id)" />
+                <span class="font-medium text-foreground">{{ size.title }}</span>
+                <span class="mt-0.5 text-xs text-muted-foreground">{{ size.hint }}</span>
+              </label>
+            }
+          </div>
+        </fieldset>
+      </div>
+
+      <aside class="h-fit rounded-2xl border border-accent-500/40 bg-surface p-6 lg:sticky lg:top-20" aria-live="polite">
+        <p class="text-sm text-muted-foreground">{{ text().result }}</p>
+        <p class="mt-1 text-2xl font-extrabold leading-tight text-foreground">{{ estimate().price }}</p>
+        <p class="mt-4 text-sm text-muted-foreground">{{ text().term }}</p>
+        <p class="mt-1 text-lg font-bold text-foreground">{{ estimate().term }}</p>
+        <p class="mt-4 text-xs leading-relaxed text-faint-foreground">{{ text().disclaimer }}</p>
+        <button
+          type="button"
+          class="mt-5 inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-accent-500 px-5 py-2.5 text-sm font-medium text-white transition
+                 hover:bg-accent-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+          (click)="send()"
+        >
+          {{ text().send }}
+          <svg appIcon="arrow-right" class="h-4 w-4"></svg>
+        </button>
+      </aside>
+    </div>
+  </div>
+</section>

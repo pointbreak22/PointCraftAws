@@ -51,6 +51,8 @@ export interface Translations {
   process: {
     heading: string;
     subheading: string;
+    terms: string[];
+    pricesLink: string;
   };
   cases: {
     heading: string;
@@ -282,6 +284,8 @@ const en: Translations = {
   process: {
     heading: 'A transparent way of working',
     subheading: 'Every stage ends with a concrete, checkable result.',
+    terms: ['Paid in stages: 30–50% upfront, the rest on delivery', 'A fixed price and timeline before work starts', '2 weeks of free fixes after launch'],
+    pricesLink: 'See prices',
   },
   cases: {
     heading: 'Projects',
@@ -568,6 +572,8 @@ const ru: Translations = {
   process: {
     heading: 'Прозрачный процесс работы',
     subheading: 'Каждый этап заканчивается понятным результатом, который можно проверить.',
+    terms: ['Оплата по этапам: 30–50% предоплата, остаток после сдачи', 'Цена и сроки фиксируются до начала работы', '2 недели бесплатных правок после запуска'],
+    pricesLink: 'Смотреть цены',
   },
   cases: {
     heading: 'Проекты',

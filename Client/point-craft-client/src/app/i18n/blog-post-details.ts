@@ -23,6 +23,189 @@ export interface BlogPostDetails {
 }
 
 export const BLOG_POST_DETAILS: Record<string, Record<Locale, BlogPostDetails>> = {
+  'competitor-price-parser-bitrix': {
+    ru: {
+      lead:
+        'Короткий ответ: парсер цен для Битрикс — это отдельный сервис, который по расписанию собирает цены и наличие у конкурентов и на маркетплейсах, сопоставляет их с вашими товарами и передаёт результат в каталог 1С-Битрикс через REST API или файл обмена. Сам сайт при этом не нагружается, а цены меняются по вашим правилам, а не вслепую. Ниже — как это устроено и что важно продумать заранее.',
+      sections: [
+        {
+          heading: 'Зачем магазину на Битрикс парсер цен',
+          paragraphs: ['Ручной мониторинг цен не масштабируется: десяток конкурентов и тысяча товаров — это уже работа на целый день. Парсер решает несколько задач сразу:'],
+          list: [
+            'Мониторинг цен конкурентов и маркетплейсов (Ozon, Wildberries, 999.md и других площадок) по расписанию.',
+            'Автоматическое обновление цен в каталоге по правилам: «на 2% ниже минимальной», «не ниже закупки + наценка».',
+            'Импорт прайсов поставщиков — цены и остатки из Excel, CSV, XML или с сайта поставщика.',
+            'Отчёты: где вы дороже рынка, какие товары пропали у конкурентов, как менялись цены за месяц.',
+          ],
+        },
+        {
+          heading: 'Как устроен парсер',
+          paragraphs: [
+            'Сбор данных работает отдельно от сайта — на сервере или в облаке. Для каждого источника пишется свой сборщик: где-то достаточно разобрать HTML, где-то данные берутся из API или JSON, который загружает страница, а для сайтов с защитой используется браузерная автоматизация с прокси и паузами между запросами.',
+            'Собранные данные сначала попадают в собственную базу парсера: так сохраняется история цен, видно, когда источник перестал отвечать, и ошибочное значение не попадёт на сайт.',
+          ],
+        },
+        {
+          heading: 'Сопоставление товаров — самая важная часть',
+          paragraphs: ['Цена бесполезна, если непонятно, к какому вашему товару она относится. Сопоставление строится по уровням:'],
+          list: [
+            'Точное совпадение по артикулу производителя, EAN/штрихкоду или коду модели.',
+            'Нормализация названий: единицы измерения, объём, цвет, лишние слова в карточке.',
+            'Похожие названия — с проверкой человеком: спорные пары попадают в очередь подтверждения в админке.',
+            'Ручные привязки сохраняются и больше не требуют проверки.',
+          ],
+        },
+        {
+          heading: 'Как подключить к каталогу Битрикс',
+          paragraphs: [
+            'Есть два основных пути. Через REST API Битрикс или собственный модуль парсер обновляет цены и остатки точечно — только у изменившихся товаров. Через файл обмена (CommerceML или CSV) обновление идёт пакетом по расписанию, тем же путём, что и обмен с 1С.',
+            'Если цены у вас ведутся в 1С, правильнее отдавать данные в 1С или в отдельный тип цены, а не перезаписывать то, что придёт при следующем обмене. Это решается на этапе ТЗ.',
+          ],
+        },
+        {
+          heading: 'Защита от ошибок',
+          paragraphs: ['Автоматическое изменение цен без проверок — риск продать товар в убыток. Поэтому в парсер закладываются ограничения:'],
+          list: [
+            'Минимальная цена: закупка плюс наценка, ниже которой цена не опускается.',
+            'Порог изменения: скачок больше чем на 20–30% не применяется автоматически, а уходит на проверку.',
+            'Режим «только отчёт» на старте — сначала смотрите рекомендации, потом включаете автообновление.',
+            'Уведомления в Telegram или на почту, если источник перестал отдавать данные или поменял вёрстку.',
+          ],
+        },
+        {
+          heading: 'Законность и нагрузка на чужие сайты',
+          paragraphs: [
+            'Собираются только публичные данные — цены и наличие, которые видит любой посетитель. Запросы идут с паузами и в разумном объёме, а если у площадки есть официальный API или выгрузка для продавцов, лучше использовать их. Персональные данные парсер не собирает.',
+          ],
+        },
+        {
+          heading: 'С чего начать',
+          paragraphs: [
+            'Составьте список конкурентов и площадок, выберите 50–100 ключевых товаров и решите, что делать с результатом: только отчёт или автоматическое обновление цен. Этого достаточно, чтобы оценить первую версию — с одного-двух источников и с отчётом, который можно расширять.',
+          ],
+        },
+      ],
+      faq: [
+        {
+          question: 'Можно ли парсить маркетплейсы?',
+          answer: 'Публичные цены и наличие — да, с аккуратной нагрузкой. Для своих товаров на маркетплейсе лучше использовать официальный API продавца: он стабильнее парсинга.',
+        },
+        {
+          question: 'Что будет, если конкурент поменяет сайт?',
+          answer: 'Сборщик этого источника перестанет находить данные, и придёт уведомление. Остальные источники продолжат работать, а сборщик обновляется под новую вёрстку.',
+        },
+        {
+          question: 'Подойдёт ли это для сайта не на Битрикс?',
+          answer: 'Да. Сбор и сопоставление не зависят от CMS, меняется только выгрузка: WooCommerce, OpenCart, свой сайт, Google Sheets или Excel.',
+        },
+        {
+          question: 'Как часто обновляются цены?',
+          answer: 'Обычно от нескольких раз в день до раза в сутки — зависит от рынка и того, насколько часто меняются цены у конкурентов.',
+        },
+      ],
+      seoTitle: 'Парсер цен конкурентов для Битрикс: мониторинг и автообновление цен',
+      seoDescription:
+        'Как сделать парсер цен для 1С-Битрикс: сбор цен конкурентов и маркетплейсов, сопоставление товаров, обновление каталога и защита от ошибок.',
+      keywords: [
+        'битрикс парсер цен',
+        'парсер цен битрикс',
+        'парсер цен конкурентов',
+        'битрикс парсер прайсов',
+        'мониторинг цен конкурентов',
+        'программа парсер цен',
+      ],
+    },
+    en: {
+      lead:
+        'Short answer: a price scraper for Bitrix is a separate service that collects competitor and marketplace prices and stock on a schedule, matches them to your products and passes the result to the 1C-Bitrix catalog through the REST API or an exchange file. The site itself carries no extra load, and prices change by your rules rather than blindly. Here is how it works and what to decide up front.',
+      sections: [
+        {
+          heading: 'Why a Bitrix store needs a price scraper',
+          paragraphs: ['Manual price checks do not scale: ten competitors and a thousand products is already a full day of work. A scraper covers several jobs at once:'],
+          list: [
+            'Scheduled monitoring of competitor and marketplace prices.',
+            'Automatic catalog price updates by rules: “2% below the lowest”, “never below cost plus margin”.',
+            'Supplier price-list import — prices and stock from Excel, CSV, XML or the supplier’s site.',
+            'Reports: where you are above the market, what competitors ran out of, how prices moved over a month.',
+          ],
+        },
+        {
+          heading: 'How the scraper is built',
+          paragraphs: [
+            'Collection runs separately from the site, on a server or in the cloud. Each source gets its own collector: some only need HTML parsing, some expose an API or the JSON the page loads, and protected sites use browser automation with proxies and pauses between requests.',
+            'Collected data first lands in the scraper’s own database, which keeps price history, shows when a source stopped responding, and stops a bad value from reaching the site.',
+          ],
+        },
+        {
+          heading: 'Product matching is the key part',
+          paragraphs: ['A price is useless if you cannot tell which of your products it belongs to. Matching works in levels:'],
+          list: [
+            'Exact match by manufacturer SKU, EAN/barcode or model code.',
+            'Name normalisation: units, volume, colour, extra words in listings.',
+            'Similar names — with human review: uncertain pairs go to a confirmation queue in the admin panel.',
+            'Manual links are remembered and never need checking again.',
+          ],
+        },
+        {
+          heading: 'Connecting to the Bitrix catalog',
+          paragraphs: [
+            'There are two main routes. Through the Bitrix REST API or a custom module, the scraper updates prices and stock precisely — only for products that changed. Through an exchange file (CommerceML or CSV), updates go in batches on a schedule, the same way as the 1C exchange.',
+            'If prices are managed in 1C, data should go to 1C or a separate price type, not overwrite what the next exchange will bring. This is settled in the spec.',
+          ],
+        },
+        {
+          heading: 'Safeguards against bad data',
+          paragraphs: ['Changing prices automatically with no checks risks selling at a loss, so the scraper has limits built in:'],
+          list: [
+            'A floor price: cost plus margin, below which a price never goes.',
+            'A change threshold: a jump of more than 20–30% is not applied automatically but sent for review.',
+            'A report-only mode at the start — review recommendations first, then switch on auto-updates.',
+            'Telegram or email alerts when a source stops returning data or changes its layout.',
+          ],
+        },
+        {
+          heading: 'Legality and load on other sites',
+          paragraphs: [
+            'Only public data is collected — prices and stock any visitor can see. Requests are paced and kept to a reasonable volume, and where a platform offers an official API or seller export, that is the better option. The scraper collects no personal data.',
+          ],
+        },
+        {
+          heading: 'Where to start',
+          paragraphs: [
+            'List the competitors and platforms, pick 50–100 key products and decide what to do with the result: a report only, or automatic price updates. That is enough to estimate a first version — one or two sources and a report that can grow.',
+          ],
+        },
+      ],
+      faq: [
+        {
+          question: 'Can marketplaces be scraped?',
+          answer: 'Public prices and stock — yes, with careful load. For your own products on a marketplace, the official seller API is more reliable than scraping.',
+        },
+        {
+          question: 'What happens if a competitor redesigns their site?',
+          answer: 'That source’s collector stops finding data and you get an alert. Other sources keep working, and the collector is updated for the new layout.',
+        },
+        {
+          question: 'Does this work for sites not on Bitrix?',
+          answer: 'Yes. Collection and matching do not depend on the CMS; only the export changes: WooCommerce, OpenCart, a custom site, Google Sheets or Excel.',
+        },
+        {
+          question: 'How often are prices updated?',
+          answer: 'Usually from several times a day to once a day, depending on the market and how often competitors change their prices.',
+        },
+      ],
+      seoTitle: 'Competitor price scraper for Bitrix: monitoring and automatic repricing',
+      seoDescription:
+        'Building a price scraper for 1C-Bitrix: collecting competitor and marketplace prices, matching products, updating the catalog and guarding against errors.',
+      keywords: [
+        'bitrix price scraper',
+        'competitor price scraper',
+        'price monitoring',
+        'web scraping tools for price monitoring',
+        'automatic repricing',
+      ],
+    },
+  },
   'online-store-development-cost': {
     ru: {
       lead:

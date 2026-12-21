@@ -7,6 +7,7 @@ import { ContactService } from '../../services/contact.service';
 import { CONTACT_LINKS, CONTACT_PHONE_DISPLAY } from '../../core/seo/site';
 import { DESIGN_SERVICES } from '../../i18n/design-services';
 import { ContentStore } from '../../stores/content.store';
+import { EstimateStore } from '../../stores/estimate.store';
 import { LocaleStore } from '../../stores/locale.store';
 import { RevealOnScroll } from '../../shared/reveal-on-scroll.directive';
 
@@ -73,6 +74,12 @@ export class ContactSection {
     // marks the submission as spam. See ContactRequestsController.Submit.
     website: this.fb.control(''),
   });
+
+  constructor() {
+    // A calculator estimate from /prices arrives here once, pre-filling the message.
+    const draft = inject(EstimateStore).takeDraft();
+    if (draft) this.form.controls.message.setValue(draft.message);
+  }
 
   /** Order of the "how to reach you" dropdown; WhatsApp first, as most leads ask for it. */
   protected readonly contactMethods: readonly ContactMethod[] = ['whatsapp', 'telegram', 'viber', 'phone', 'email'];

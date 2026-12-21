@@ -10,6 +10,9 @@ import { servicePageSeo, snippet } from '../../core/seo/page-seo';
 import { ORGANIZATION_ID } from '../../core/seo/site';
 import { breadcrumbJsonLd } from '../../core/seo/structured-data';
 import { splitParagraphs } from '../../shared/paragraphs';
+import { formatPrice } from '../../shared/price-format';
+import { PRICES_TEXT, startingPriceForService } from '../../i18n/prices';
+import { CurrencyStore } from '../../stores/currency.store';
 import { ContentStore } from '../../stores/content.store';
 import { LocaleStore } from '../../stores/locale.store';
 
@@ -35,6 +38,12 @@ export class ServicePage {
   protected readonly home = this.localeStore.home;
   protected readonly prefix = this.localeStore.prefix;
   protected readonly detail = this.contentStore.serviceDetail;
+  private readonly currencyStore = inject(CurrencyStore);
+  protected readonly priceText = computed(() => PRICES_TEXT[this.localeStore.locale()]);
+  protected readonly startingPrice = computed(() => {
+    const usd = startingPriceForService(this.slug());
+    return usd === null ? null : formatPrice(usd, this.currencyStore.currency(), this.localeStore.locale());
+  });
   protected readonly integrations = computed(() => SERVICE_INTEGRATIONS[this.slug()] ?? []);
   protected readonly paragraphs = computed(() => splitParagraphs(this.detail()?.body ?? ''));
   protected readonly otherServices = computed(() =>
