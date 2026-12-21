@@ -63,7 +63,7 @@ export const PRICE_GROUPS: PriceGroup[] = [
       },
       {
         id: 'marketplaces',
-        from: 1550,
+        from: 1500,
         href: '/services/marketplaces-ecommerce',
         text: {
           ru: {
