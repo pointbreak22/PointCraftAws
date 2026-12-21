@@ -66,13 +66,30 @@ export const PRICE_GROUPS: PriceGroup[] = [
         href: '/services/web-services',
         text: {
           ru: {
-            title: 'MVP, веб-сервис, SaaS или личный кабинет',
-            includes: 'Бэкенд и фронтенд (SPA), роли и авторизация, админка, подписки и тарифы, деплой.',
+            title: 'Веб-сервис или личный кабинет',
+            includes: 'SPA-фронтенд и бэкенд, роли и авторизация, админка, парсер или бот по задаче, деплой. Без платёжной системы и SEO.',
+            term: 'от 3 недель',
+          },
+          en: {
+            title: 'Web service or client portal',
+            includes: 'SPA frontend and backend, roles and auth, admin panel, a scraper or bot as needed, deployment. No payment system or SEO.',
+            term: 'from 3 weeks',
+          },
+        },
+      },
+      {
+        id: 'saas',
+        from: 1800,
+        href: '/services/web-services',
+        text: {
+          ru: {
+            title: 'SaaS с подписками',
+            includes: 'Всё из веб-сервиса плюс тарифы, оплата подписки, биллинг и лимиты по тарифу, SEO-страницы для привлечения клиентов.',
             term: 'от 4 недель',
           },
           en: {
-            title: 'MVP, web service, SaaS or client portal',
-            includes: 'Backend and SPA frontend, roles and auth, admin panel, subscriptions and plans, deployment.',
+            title: 'SaaS with subscriptions',
+            includes: 'Everything in a web service plus plans, subscription payments, billing and plan limits, SEO pages to attract customers.',
             term: 'from 4 weeks',
           },
         },
