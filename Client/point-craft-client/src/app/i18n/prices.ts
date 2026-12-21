@@ -232,6 +232,71 @@ export const PRICE_GROUPS: PriceGroup[] = [
     ],
   },
   {
+    id: 'ai',
+    icon: 'zap',
+    text: {
+      ru: {
+        title: 'Интеграция ИИ',
+        note: 'Языковые модели в вашем продукте: облачные (Claude, OpenAI, Gemini) или локальные на вашем сервере.',
+      },
+      en: {
+        title: 'AI integration',
+        note: 'Language models in your product: cloud (Claude, OpenAI, Gemini) or local on your own server.',
+      },
+    },
+    items: [
+      {
+        id: 'ai-api',
+        from: 350,
+        text: {
+          ru: {
+            title: 'Подключение ИИ по API',
+            includes: 'ИИ в готовый сервис или бот: генерация текстов, ответы на вопросы, разбор заявок, саммари; промпты, лимиты, логирование. Токены оплачиваются отдельно.',
+            term: 'от 3 дней',
+          },
+          en: {
+            title: 'AI via API',
+            includes: 'AI in your existing service or bot: text generation, Q&A, request triage, summaries; prompts, limits, logging. Tokens billed separately.',
+            term: 'from 3 days',
+          },
+        },
+      },
+      {
+        id: 'ai-local',
+        from: 450,
+        text: {
+          ru: {
+            title: 'Локальная модель на вашем сервере',
+            includes: 'Развёртывание через Ollama или vLLM, API к модели, подключение к вашему сервису, проверка скорости и качества. Данные не уходят наружу.',
+            term: 'от 4 дней',
+          },
+          en: {
+            title: 'Local model on your server',
+            includes: 'Deployment with Ollama or vLLM, a model API, hookup to your service, speed and quality checks. Data never leaves your server.',
+            term: 'from 4 days',
+          },
+        },
+      },
+      {
+        id: 'ai-rag',
+        from: 900,
+        href: '/projects/docmind-rag-assistant',
+        text: {
+          ru: {
+            title: 'ИИ-ассистент по вашим данным',
+            includes: 'Отвечает по любым вашим источникам — документы, сайт и база знаний, переписка, записи звонков, сканы, каталоги — со ссылками на источник. Чат в кабинете или Telegram.',
+            term: 'от 2 недель',
+          },
+          en: {
+            title: 'AI assistant over your data',
+            includes: 'Answers from any of your sources — documents, website and knowledge base, chats, call recordings, scans, catalogs — with source links. Chat in a dashboard or Telegram.',
+            term: 'from 2 weeks',
+          },
+        },
+      },
+    ],
+  },
+  {
     id: 'ops',
     icon: 'server',
     text: {
@@ -439,7 +504,7 @@ export const PRICES_TEXT: Record<
   ru: {
     title: 'Цены на разработку сайтов, ботов и дизайн — POINTBREAK VexForge Lab',
     description:
-      'Стоимость MVP, веб-сервиса, интернет-магазина, Telegram-бота, парсера и дизайна. Цены ниже средних по Молдове.',
+      'Стоимость MVP, веб-сервиса, SaaS, интернет-магазина, Telegram-бота, парсера, интеграции ИИ и дизайна. Цены ниже средних по Молдове.',
     heading: 'Цены',
     subheading:
       'Стартовые цены на основные услуги. Они примерно на 10% ниже средних по рынку Молдовы — итоговую сумму и сроки фиксирую после короткого брифа.',
@@ -489,7 +554,7 @@ export const PRICES_TEXT: Record<
   en: {
     title: 'Prices for websites, bots & design — POINTBREAK VexForge Lab',
     description:
-      'What an MVP, a web service, an online store, a Telegram bot, a scraper or a design costs. Below the Moldovan average.',
+      'What an MVP, a web service, SaaS, an online store, a Telegram bot, a scraper, AI integration or a design costs. Below the Moldovan average.',
     heading: 'Prices',
     subheading:
       'Starting prices for the main services, about 10% below the Moldovan market average. The final quote and timeline are fixed after a short brief.',
