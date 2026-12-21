@@ -43,7 +43,7 @@ export class PricesPage {
       items: group.items.map((item) => ({
         id: item.id,
         from: item.from,
-        price: money.format(item.from),
+        price: item.from === undefined ? null : money.format(item.from),
         per: item.per ?? null,
         badges: item.badges?.[locale] ?? [],
         href: item.href ? this.localeStore.prefix() + item.href : null,
@@ -74,7 +74,9 @@ export class PricesPage {
               itemListElement: group.items.map((item) => ({
                 '@type': 'Offer',
                 itemOffered: { '@type': 'Service', name: item.title, description: item.includes, provider: { '@id': ORGANIZATION_ID } },
-                priceSpecification: { '@type': 'PriceSpecification', minPrice: item.from, priceCurrency: PRICE_CURRENCY },
+                ...(item.from === undefined
+                  ? {}
+                  : { priceSpecification: { '@type': 'PriceSpecification', minPrice: item.from, priceCurrency: PRICE_CURRENCY } }),
               })),
             })),
           },

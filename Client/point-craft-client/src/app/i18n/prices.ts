@@ -13,8 +13,8 @@ export const PRICE_CURRENCY = 'USD';
 
 export interface PriceItem {
   id: string;
-  /** Starting price in USD. */
-  from: number;
+  /** Starting price in USD. Omit for "on request" items. */
+  from?: number;
   /** Shown after the price, e.g. "/ month". Optional. */
   per?: 'month' | 'hour';
   /** Link to the detailed page, without locale prefix. Omit when there is none. */
@@ -299,6 +299,21 @@ export const PRICE_GROUPS: PriceGroup[] = [
           },
         },
       },
+      {
+        id: 'ai-agents',
+        text: {
+          ru: {
+            title: 'Мультиагентная ИИ-система',
+            includes: 'Несколько ИИ-агентов, которые сами собирают данные (почта, CRM, GPS, банк, документы), работают по расписанию и событиям, находят отклонения, готовят отчёты и уведомления. Единая база, кабинет, журнал действий.',
+            term: 'по этапам',
+          },
+          en: {
+            title: 'Multi-agent AI system',
+            includes: 'Several AI agents that collect data on their own (email, CRM, GPS, bank, documents), run on schedules and events, flag anomalies, prepare reports and alerts. One database, a dashboard, an action log.',
+            term: 'in stages',
+          },
+        },
+      },
     ],
   },
   {
@@ -495,6 +510,7 @@ export const PRICES_TEXT: Record<
     from: string;
     perMonth: string;
     perHour: string;
+    onRequest: string;
     faqHeading: string;
     faq: { q: string; a: string }[];
     more: string;
@@ -516,6 +532,7 @@ export const PRICES_TEXT: Record<
     from: 'от',
     perMonth: '/ мес',
     perHour: '/ час',
+    onRequest: 'Цена по запросу после ТЗ',
     faqHeading: 'Вопросы о цене',
     faq: [
       {
@@ -566,6 +583,7 @@ export const PRICES_TEXT: Record<
     from: 'from',
     perMonth: '/ mo',
     perHour: '/ hr',
+    onRequest: 'Quoted after a spec',
     faqHeading: 'Pricing questions',
     faq: [
       {

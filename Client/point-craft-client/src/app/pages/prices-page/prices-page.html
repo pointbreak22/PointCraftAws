@@ -58,6 +58,7 @@
                     }
                   </ul>
                 }
+                @if (item.price) {
                 <p class="mt-3 flex items-baseline gap-1.5">
                   <span class="text-sm text-muted-foreground">{{ text().from }}</span>
                   <span class="text-2xl font-extrabold text-foreground">{{ item.price }}</span>
@@ -67,6 +68,9 @@
                     <span class="text-sm text-muted-foreground">{{ text().perHour }}</span>
                   }
                 </p>
+                } @else {
+                  <p class="mt-3 text-lg font-bold text-foreground">{{ text().onRequest }}</p>
+                }
                 <p class="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{{ item.includes }}</p>
                 <div class="mt-5 flex items-center justify-between gap-3 text-sm">
                   <span class="text-faint-foreground">{{ item.term }}</span>
