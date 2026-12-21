@@ -530,10 +530,10 @@ export const PRICES_TEXT: Record<
   ru: {
     title: 'Цены на разработку сайтов, ботов и дизайн — POINTBREAK VexForge Lab',
     description:
-      'Стоимость MVP, веб-сервиса, SaaS, интернет-магазина, Telegram-бота, парсера, интеграции ИИ и дизайна. Цены ниже средних по Молдове.',
+      'Стоимость MVP, веб-сервиса, SaaS, интернет-магазина, Telegram-бота, парсера, интеграции ИИ и дизайна.',
     heading: 'Цены',
     subheading:
-      'Стартовые цены на основные услуги. Они примерно на 10% ниже средних по рынку Молдовы — итоговую сумму и сроки фиксирую после короткого брифа.',
+      'Стартовые цены на основные услуги. Итоговую сумму и сроки фиксирую после короткого брифа.',
     from: 'от',
     perMonth: '/ мес',
     perHour: '/ час',
@@ -562,7 +562,7 @@ export const PRICES_TEXT: Record<
       },
       {
         q: 'Почему у вас дешевле, чем в студиях?',
-        a: 'Нет офиса, менеджеров и наценок агентства: вы общаетесь напрямую с разработчиком, который пишет код. Цены примерно на 10% ниже средних по Молдове.',
+        a: 'Нет офиса, менеджеров и наценок агентства: вы общаетесь напрямую с разработчиком, который пишет код.',
       },
       {
         q: 'Что входит в поддержку после запуска?',
@@ -585,10 +585,10 @@ export const PRICES_TEXT: Record<
   en: {
     title: 'Prices for websites, bots & design — POINTBREAK VexForge Lab',
     description:
-      'What an MVP, a web service, SaaS, an online store, a Telegram bot, a scraper, AI integration or a design costs. Below the Moldovan average.',
+      'What an MVP, a web service, SaaS, an online store, a Telegram bot, a scraper, AI integration or a design costs.',
     heading: 'Prices',
     subheading:
-      'Starting prices for the main services, about 10% below the Moldovan market average. The final quote and timeline are fixed after a short brief.',
+      'Starting prices for the main services. The final quote and timeline are fixed after a short brief.',
     from: 'from',
     perMonth: '/ mo',
     perHour: '/ hr',
@@ -617,7 +617,7 @@ export const PRICES_TEXT: Record<
       },
       {
         q: 'Why is it cheaper than a studio?',
-        a: 'No office, account managers or agency markup: you talk directly to the developer who writes the code. Prices are about 10% below the Moldovan average.',
+        a: 'No office, account managers or agency markup: you talk directly to the developer who writes the code.',
       },
       {
         q: 'What support do I get after launch?',
