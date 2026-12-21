@@ -210,7 +210,7 @@ const BASE_PRICE_GROUPS: BaseGroup[] = [
       },
       {
         id: 'tg-mini-app',
-        from: 1050,
+        from: 950,
         href: '/ideas/telegram-mini-app',
         text: {
           ru: {
