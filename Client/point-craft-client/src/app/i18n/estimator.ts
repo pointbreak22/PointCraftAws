@@ -34,6 +34,7 @@ export const ESTIMATOR_PROJECTS: EstimatorProject[] = [
   { id: 'store', from: 1500, weeks: 4, includes: ['admin', 'payments', 'seo'], text: { ru: 'Интернет-магазин или маркетплейс', en: 'Online store or marketplace', ro: 'Magazin online sau marketplace' } },
   { id: 'tg-bot', from: 450, weeks: 1, includes: [], text: { ru: 'Telegram-бот', en: 'Telegram bot', ro: 'Bot Telegram' } },
   { id: 'mini-app', from: 950, weeks: 2, includes: ['telegram'], text: { ru: 'Telegram Mini App', en: 'Telegram Mini App', ro: 'Telegram Mini App' } },
+  { id: 'mobile-app', from: 1200, weeks: 4, includes: [], text: { ru: 'Мобильное приложение (iOS и Android)', en: 'Mobile app (iOS & Android)', ro: 'Aplicație mobilă (iOS și Android)' } },
   { id: 'parser', from: 300, weeks: 1, includes: ['parser'], text: { ru: 'Парсер цен и данных', en: 'Price & data scraper', ro: 'Parser de prețuri și date' } },
   { id: 'ai', from: 900, weeks: 2, includes: ['ai'], text: { ru: 'ИИ-ассистент по вашим данным', en: 'AI assistant over your data', ro: 'Asistent AI pe datele dumneavoastră' } },
   { id: 'desktop', from: 1100, weeks: 3, includes: [], text: { ru: 'Десктоп-приложение', en: 'Desktop app', ro: 'Aplicație desktop' } },

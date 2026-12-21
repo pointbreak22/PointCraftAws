@@ -226,6 +226,23 @@ const BASE_PRICE_GROUPS: BaseGroup[] = [
         },
       },
       {
+        id: 'mobile-app',
+        from: 1200,
+        badges: { ru: ['iOS и Android', 'Публикация в сторах'], en: ['iOS & Android', 'Store release'] },
+        text: {
+          ru: {
+            title: 'Мобильное приложение (iOS и Android)',
+            includes: 'Одно приложение на React Native для iOS и Android: вход и профиль, push-уведомления, связь с вашим API или бэкендом, публикация в Google Play и App Store. Нативная разработка на Kotlin — по запросу.',
+            term: 'от 4 недель',
+          },
+          en: {
+            title: 'Mobile app (iOS & Android)',
+            includes: 'One React Native app for iOS and Android: sign-in and profile, push notifications, connection to your API or backend, release to Google Play and the App Store. Native Kotlin development on request.',
+            term: 'from 4 weeks',
+          },
+        },
+      },
+      {
         id: 'parsing',
         from: 300,
         href: '/services/automation-parsing',

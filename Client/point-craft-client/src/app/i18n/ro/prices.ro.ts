@@ -38,6 +38,11 @@ export const PRICE_ITEMS_RO: Record<string, { title: string; includes: string; t
     includes: 'Aplicație web în Telegram: catalog, coș, programări sau cabinet, autentificare fără înregistrare, plăți, bot inclus.',
     term: 'de la 2 săptămâni',
   },
+  'mobile-app': {
+    title: 'Aplicație mobilă (iOS și Android)',
+    includes: 'O singură aplicație React Native pentru iOS și Android: autentificare și profil, notificări push, conectare la API-ul sau backend-ul dumneavoastră, publicare în Google Play și App Store. Dezvoltare nativă în Kotlin — la cerere.',
+    term: 'de la 4 săptămâni',
+  },
   parsing: { title: 'Parser de prețuri și date', includes: 'Colectare de pe site-uri și marketplace-uri, export în Excel / Google Sheets / 1C / Bitrix, după program.', term: 'de la 3 zile' },
   'ai-api': {
     title: 'Conectare AI prin API',
@@ -80,6 +85,7 @@ export const PRICE_ITEMS_RO: Record<string, { title: string; includes: string; t
 
 export const PRICE_BADGES_RO: Record<string, string[]> = {
   'corporate-site': ['La cheie', 'Cu panou de administrare', 'SEO'],
+  'mobile-app': ['iOS și Android', 'Publicare în magazine'],
   'web-services': ['La cheie', 'Cu panou de administrare', 'Lansare pe server'],
   saas: ['La cheie', 'Cu panou de administrare', 'Abonamente și plăți', 'SEO'],
   marketplaces: ['La cheie', 'Cu panou de administrare', 'Sistem de plată', 'SEO'],
