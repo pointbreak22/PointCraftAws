@@ -45,6 +45,7 @@ export class PricesPage {
         from: item.from,
         price: money.format(item.from),
         per: item.per ?? null,
+        badges: item.badges?.[locale] ?? [],
         href: item.href ? this.localeStore.prefix() + item.href : null,
         ...item.text[locale],
       })),

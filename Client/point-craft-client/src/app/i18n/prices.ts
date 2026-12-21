@@ -19,6 +19,8 @@ export interface PriceItem {
   per?: 'month' | 'hour';
   /** Link to the detailed page, without locale prefix. Omit when there is none. */
   href?: string;
+  /** Short labels shown as chips under the title, e.g. "turnkey". */
+  badges?: Record<Locale, string[]>;
   text: Record<Locale, { title: string; includes: string; term: string }>;
 }
 
@@ -64,15 +66,16 @@ export const PRICE_GROUPS: PriceGroup[] = [
         id: 'web-services',
         from: 1200,
         href: '/services/web-services',
+        badges: { ru: ['Под ключ', 'С админкой', 'Деплой на сервер'], en: ['Turnkey', 'Admin panel', 'Deployed'] },
         text: {
           ru: {
             title: 'Веб-сервис или личный кабинет',
-            includes: 'SPA-фронтенд и бэкенд, роли и авторизация, админка, парсер или бот по задаче, деплой. Без платёжной системы и SEO.',
+            includes: 'Готовый сервис под ключ: SPA-фронтенд и бэкенд, роли и авторизация, админ-панель для управления данными и пользователями, парсер или бот по задаче, деплой на ваш сервер и передача доступов. Без платёжной системы и SEO.',
             term: 'от 3 недель',
           },
           en: {
             title: 'Web service or client portal',
-            includes: 'SPA frontend and backend, roles and auth, admin panel, a scraper or bot as needed, deployment. No payment system or SEO.',
+            includes: 'A turnkey service: SPA frontend and backend, roles and auth, an admin panel to manage data and users, a scraper or bot as needed, deployment to your server and handover of access. No payment system or SEO.',
             term: 'from 3 weeks',
           },
         },
@@ -81,15 +84,16 @@ export const PRICE_GROUPS: PriceGroup[] = [
         id: 'saas',
         from: 1800,
         href: '/services/web-services',
+        badges: { ru: ['Под ключ', 'С админкой', 'Подписки и оплата', 'SEO'], en: ['Turnkey', 'Admin panel', 'Subscriptions & payments', 'SEO'] },
         text: {
           ru: {
             title: 'SaaS с подписками',
-            includes: 'Всё из веб-сервиса плюс тарифы, оплата подписки, биллинг и лимиты по тарифу, SEO-страницы для привлечения клиентов.',
+            includes: 'Под ключ: всё из веб-сервиса плюс тарифы, оплата подписки, биллинг и лимиты по тарифу, SEO-страницы для привлечения клиентов. В админке — пользователи, тарифы, платежи и статистика.',
             term: 'от 4 недель',
           },
           en: {
             title: 'SaaS with subscriptions',
-            includes: 'Everything in a web service plus plans, subscription payments, billing and plan limits, SEO pages to attract customers.',
+            includes: 'Turnkey: everything in a web service plus plans, subscription payments, billing and plan limits, SEO pages to attract customers. The admin panel covers users, plans, payments and stats.',
             term: 'from 4 weeks',
           },
         },
@@ -98,15 +102,16 @@ export const PRICE_GROUPS: PriceGroup[] = [
         id: 'marketplaces',
         from: 1500,
         href: '/services/marketplaces-ecommerce',
+        badges: { ru: ['Под ключ', 'С админкой', 'Платёжная система', 'SEO'], en: ['Turnkey', 'Admin panel', 'Payment system', 'SEO'] },
         text: {
           ru: {
             title: 'Маркетплейс или интернет-магазин на заказ',
-            includes: 'Каталог с фильтрами, платёжная система, SEO (SSR, мета, sitemap), кабинеты покупателей и продавцов, интеграции.',
+            includes: 'Под ключ: каталог с фильтрами, платёжная система, SEO (SSR, мета, sitemap), кабинеты покупателей и продавцов, интеграции. В админке — товары, заказы, клиенты и статусы.',
             term: 'от 4 недель',
           },
           en: {
             title: 'Custom marketplace or online store',
-            includes: 'Filtered catalog, payment system, SEO (SSR, meta, sitemap), buyer and seller accounts, integrations.',
+            includes: 'Turnkey: filtered catalog, payment system, SEO (SSR, meta, sitemap), buyer and seller accounts, integrations. The admin panel covers products, orders, customers and statuses.',
             term: 'from 4 weeks',
           },
         },
