@@ -82,10 +82,10 @@ export const PRICE_BADGES_RO: Record<string, string[]> = {
 export const PRICES_TEXT_RO = {
   title: 'Prețuri pentru dezvoltare web, boți și design — POINTBREAK VexForge Lab',
   description:
-    'Cât costă un MVP, un serviciu web, SaaS, un magazin online, un bot Telegram, un parser, integrarea AI și designul. Prețuri sub media din Moldova.',
+    'Cât costă un MVP, un serviciu web, SaaS, un magazin online, un bot Telegram, un parser, integrarea AI și designul.',
   heading: 'Prețuri',
   subheading:
-    'Prețuri de pornire pentru serviciile principale, cu circa 10% sub media pieței din Moldova. Suma finală și termenele le fixez după un scurt brief.',
+    'Prețuri de pornire pentru serviciile principale. Suma finală și termenele le fixez după un scurt brief.',
   from: 'de la',
   perMonth: '/ lună',
   perHour: '/ oră',
@@ -114,7 +114,7 @@ export const PRICES_TEXT_RO = {
     },
     {
       q: 'De ce e mai ieftin decât la studiouri?',
-      a: 'Fără birou, manageri și adaosul agenției: comunicați direct cu dezvoltatorul care scrie codul. Prețurile sunt cu circa 10% sub media din Moldova.',
+      a: 'Fără birou, manageri și adaosul agenției: comunicați direct cu dezvoltatorul care scrie codul.',
     },
     {
       q: 'Ce include suportul după lansare?',
