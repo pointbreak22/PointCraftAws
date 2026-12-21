@@ -54,6 +54,23 @@ const BASE_PRICE_GROUPS: BaseGroup[] = [
     },
     items: [
       {
+        id: 'corporate-site',
+        from: 600,
+        badges: { ru: ['Под ключ', 'С админкой', 'SEO'], en: ['Turnkey', 'Admin panel', 'SEO'] },
+        text: {
+          ru: {
+            title: 'Корпоративный сайт',
+            includes: 'Многостраничный сайт компании: услуги, кейсы, блог или новости, формы заявок, несколько языков, админка для текстов и новостей, базовое SEO и деплой на ваш сервер. Без регистрации пользователей и личных кабинетов.',
+            term: 'от 2 недель',
+          },
+          en: {
+            title: 'Corporate website',
+            includes: 'A multi-page company website: services, case studies, a blog or news, lead forms, several languages, an admin panel for texts and news, basic SEO and deployment to your server. No user sign-up or client accounts.',
+            term: 'from 2 weeks',
+          },
+        },
+      },
+      {
         id: 'web-services',
         from: 1200,
         href: '/services/web-services',
@@ -533,7 +550,7 @@ export const PRICES_TEXT: Record<
       'Стоимость MVP, веб-сервиса, SaaS, интернет-магазина, Telegram-бота, парсера, интеграции ИИ и дизайна.',
     heading: 'Цены',
     subheading:
-      'Стартовые цены на основные услуги. Итоговую сумму и сроки фиксирую после короткого брифа.',
+      'Стартовые цены на основные услуги. Итоговую сумму и сроки фиксируем после короткого брифа.',
     from: 'от',
     perMonth: '/ мес',
     perHour: '/ час',
@@ -546,7 +563,7 @@ export const PRICES_TEXT: Record<
     faq: [
       {
         q: 'Почему цена указана «от»?',
-        a: 'Это стоимость базового объёма из карточки. Точная сумма зависит от числа экранов, ролей, интеграций и сроков — её я называю после брифа и фиксирую до начала работы.',
+        a: 'Это стоимость базового объёма из карточки. Точная сумма зависит от числа экранов, ролей, интеграций и сроков — её мы называем после брифа и фиксируем до начала работы.',
       },
       {
         q: 'Можно сделать дешевле?',

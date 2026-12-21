@@ -9,6 +9,11 @@ export const PRICE_GROUPS_RO: Record<string, { title: string; note: string }> = 
 };
 
 export const PRICE_ITEMS_RO: Record<string, { title: string; includes: string; term: string }> = {
+  'corporate-site': {
+    title: 'Site de prezentare pentru companie',
+    includes: 'Site cu mai multe pagini pentru companie: servicii, studii de caz, blog sau noutăți, formulare de contact, mai multe limbi, panou de administrare pentru texte și noutăți, SEO de bază și lansare pe serverul dumneavoastră. Fără înregistrarea utilizatorilor și cabinete personale.',
+    term: 'de la 2 săptămâni',
+  },
   'web-services': {
     title: 'Serviciu web sau cabinet personal',
     includes: 'Serviciu la cheie: frontend SPA și backend, roluri și autentificare, panou de administrare pentru date și utilizatori, parser sau bot după caz, lansare pe serverul dumneavoastră și predarea acceselor. Fără sistem de plată și SEO.',
@@ -74,6 +79,7 @@ export const PRICE_ITEMS_RO: Record<string, { title: string; includes: string; t
 };
 
 export const PRICE_BADGES_RO: Record<string, string[]> = {
+  'corporate-site': ['La cheie', 'Cu panou de administrare', 'SEO'],
   'web-services': ['La cheie', 'Cu panou de administrare', 'Lansare pe server'],
   saas: ['La cheie', 'Cu panou de administrare', 'Abonamente și plăți', 'SEO'],
   marketplaces: ['La cheie', 'Cu panou de administrare', 'Sistem de plată', 'SEO'],
@@ -85,7 +91,7 @@ export const PRICES_TEXT_RO = {
     'Cât costă un MVP, un serviciu web, SaaS, un magazin online, un bot Telegram, un parser, integrarea AI și designul.',
   heading: 'Prețuri',
   subheading:
-    'Prețuri de pornire pentru serviciile principale. Suma finală și termenele le fixez după un scurt brief.',
+    'Prețuri de pornire pentru serviciile principale. Suma finală și termenele le fixăm după un scurt brief.',
   from: 'de la',
   perMonth: '/ lună',
   perHour: '/ oră',
@@ -98,7 +104,7 @@ export const PRICES_TEXT_RO = {
   faq: [
     {
       q: 'De ce prețul este indicat „de la”?',
-      a: 'Acesta este costul volumului de bază din card. Suma exactă depinde de numărul de ecrane, roluri, integrări și termene — o numesc după brief și o fixez înainte de start.',
+      a: 'Acesta este costul volumului de bază din card. Suma exactă depinde de numărul de ecrane, roluri, integrări și termene — o numim după brief și o fixăm înainte de start.',
     },
     {
       q: 'Se poate mai ieftin?',
