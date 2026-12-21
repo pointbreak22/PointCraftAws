@@ -110,6 +110,30 @@ const BASE_SERVICES: Record<string, Record<ContentLocale, PageSeo>> = {
       keywords: ['website support', 'website maintenance', 'web application support', 'website bug fixes', 'ongoing website development', 'website support Moldova'],
     },
   },
+  'telegram-bots': {
+    ru: {
+      title: 'Разработка Telegram-ботов и Mini Apps на заказ',
+      description: 'Создаём Telegram-ботов и Mini Apps для бизнеса: запись, приём заказов, оплата, уведомления менеджеру, рассылки. Интеграция с CRM, 1С и Google Sheets.',
+      keywords: ['заказать телеграм бота', 'разработка Telegram-ботов', 'создание телеграм бота', 'Telegram Mini App', 'бот для записи', 'бот для приёма заказов', 'бот с оплатой'],
+    },
+    en: {
+      title: 'Custom Telegram bot & Mini App development',
+      description: 'We build Telegram bots and Mini Apps for business: bookings, orders, payments, manager alerts and broadcasts, connected to your CRM, 1C or Google Sheets.',
+      keywords: ['Telegram bot development', 'custom Telegram bot', 'Telegram Mini App development', 'booking bot', 'order bot', 'Telegram payments'],
+    },
+  },
+  'b2b-portal': {
+    ru: {
+      title: 'Разработка B2B-портала для оптовых клиентов и дилеров',
+      description: 'B2B-портал и личный кабинет оптового покупателя: индивидуальные цены и скидки, заказы онлайн, остатки, счета и акты сверки, интеграция с 1С и CRM.',
+      keywords: ['B2B-портал', 'разработка B2B-портала', 'личный кабинет оптового покупателя', 'кабинет дилера', 'оптовый портал с 1С', 'B2B-платформа для опта'],
+    },
+    en: {
+      title: 'B2B portal development for wholesale clients & dealers',
+      description: 'A B2B portal for wholesale buyers and dealers: individual prices and discounts, online ordering, stock levels, invoices and statements, integration with 1C and CRM.',
+      keywords: ['B2B portal development', 'wholesale ordering portal', 'dealer portal', 'B2B customer portal', 'B2B e-commerce', '1C integration'],
+    },
+  },
   'devops-cloud': {
     ru: {
       title: 'DevOps, CI/CD и деплой в AWS и Azure на Docker',

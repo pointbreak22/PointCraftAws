@@ -156,6 +156,38 @@ Configurăm monitorizarea disponibilității și erorilor, backup-uri regulate �
 
 Dacă proiectul a fost făcut de altă echipă, începem cu un audit: cod, hosting, accese și puncte slabe. Primiți lista a ceea ce trebuie corectat mai întâi. Accesele la cod, hosting și domeniu rămân la dumneavoastră, iar fiecare modificare se vede în repository.`,
   },
+  'telegram-bots': {
+    title: 'Boți Telegram și Mini Apps',
+    description: 'Facem boți Telegram și Mini Apps pentru afaceri: programări și comenzi, plăți, notificări pentru manager, mesaje în masă și cabinet personal direct în Telegram.',
+    features: [
+      'Boți pentru programări, comenzi, cereri și suportul clienților',
+      'Mini Apps: catalog, coș, programări și cabinet personal în Telegram',
+      'Plăți în Telegram, notificări pentru manager și mesaje în masă',
+      'Conectare la CRM-ul, 1C, Google Sheets sau site-ul dumneavoastră',
+    ],
+    audience: 'Magazine, servicii cu programare, școli și companii ai căror clienți le scriu deja în Telegram',
+    body: `Clienții dumneavoastră au deja Telegram deschis, așa că un bot sau un Mini App le permite să se programeze, să comande sau să plătească fără a instala o aplicație și fără înregistrare pe site. Pentru afacere înseamnă mai puține apeluri și mesaje de procesat manual: cererile vin în același format și nu se pierd.
+
+Botul funcționează prin butoane și mesaje: primește cereri și programări, răspunde la întrebări frecvente, trimite statusul comenzilor, mementouri și mesaje în masă, anunță managerul în chatul de lucru. Un Mini App este o aplicație web completă în Telegram: catalog cu fotografii și filtre, coș, calendar de programări sau cabinet personal, cu autentificare prin contul Telegram. Deseori le facem împreună: botul aduce clientul și trimite notificări, iar Mini App oferă interfața comodă.
+
+Conectăm botul la ce folosiți deja: comenzile și cererile ajung în CRM, 1C sau Google Sheets, plata trece prin furnizori care lucrează cu Telegram, iar produsele și prețurile se preiau din catalogul dumneavoastră. Primiți un panou de administrare pentru texte, produse și mesaje în masă, codul sursă și toate accesele.`,
+  },
+  'b2b-portal': {
+    title: 'Portal B2B pentru clienți angro și dealeri',
+    description: 'Cabinet personal pentru clienții angro și dealeri: prețuri și reduceri proprii, comenzi online, stocuri, documente și integrare cu 1C și CRM.',
+    features: [
+      'Prețuri, reduceri și condiții individuale pentru fiecare client',
+      'Comenzi online: catalog, stocuri în depozit, repetarea comenzii, statusuri',
+      'Documente: facturi, avize de expediție, acte de verificare, datorii',
+      'Integrare cu 1C, CRM și depozitul, roluri pentru manageri și dealeri',
+    ],
+    audience: 'Producători, distribuitori și companii angro care primesc comenzi la telefon, pe e-mail și în mesagerie',
+    body: `În comerțul angro comenzile vin încă des la telefon, pe e-mail și în mesagerie: managerul verifică stocurile, caută prețul pentru acest client, reintroduce comanda în sistemul contabil și trimite manual documentele. E lent, duce la greșeli și depinde de faptul dacă managerul e la locul de muncă.
+
+Portalul B2B îi oferă fiecărui client cabinetul său. Vede catalogul cu prețurile și reducerile sale, stocurile actuale și termenele de livrare, plasează o comandă sau o repetă pe cea anterioară și îi urmărește statusul. Facturile, avizele, actele de verificare și datoriile sunt mereu la îndemână — managerul nu mai trebuie să le trimită la cerere.
+
+Portalul se construiește în jurul integrării cu sistemele dumneavoastră: produsele, prețurile, stocurile și contrapărțile vin din 1C, iar comenzile se întorc imediat în el; CRM-ul, depozitul și alte servicii le conectăm prin API. Configurăm roluri pentru clienți, angajații lor, dealeri și managerii dumneavoastră, lansăm prima versiune cu ce e mai important și o dezvoltăm după feedback-ul clienților.`,
+  },
 };
 
 /** Keyed by step number (SortOrder). */

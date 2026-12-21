@@ -42,6 +42,16 @@ export const SERVICE_SEO_RO: Record<string, PageSeo> = {
     description: 'Suport tehnic pentru site-uri și servicii web: monitorizare, backup-uri, actualizări și securitate, corectarea erorilor și îmbunătățiri. Preluăm și proiecte străine.',
     keywords: ['suport tehnic site', 'mentenanță site', 'administrare site', 'corectare erori site', 'dezvoltare continuă', 'mentenanță site Chișinău'],
   },
+  'telegram-bots': {
+    title: 'Dezvoltare de boți Telegram și Mini Apps la comandă',
+    description: 'Creăm boți Telegram și Mini Apps pentru afaceri: programări, comenzi, plăți, notificări pentru manager, mesaje în masă. Integrare cu CRM, 1C și Google Sheets.',
+    keywords: ['bot Telegram la comandă', 'dezvoltare boți Telegram', 'Telegram Mini App', 'bot pentru programări', 'bot pentru comenzi'],
+  },
+  'b2b-portal': {
+    title: 'Dezvoltare portal B2B pentru clienți angro și dealeri',
+    description: 'Portal B2B și cabinet pentru cumpărătorii angro: prețuri și reduceri individuale, comenzi online, stocuri, facturi și acte de verificare, integrare cu 1C și CRM.',
+    keywords: ['portal B2B', 'dezvoltare portal B2B', 'cabinet client angro', 'portal dealeri', 'comenzi angro online'],
+  },
   'devops-cloud': {
     title: 'DevOps, CI/CD și lansare în AWS și Azure cu Docker',
     description: 'Configurare DevOps: Docker, Kubernetes, CI/CD pe GitHub Actions și GitLab CI, lansare în AWS și Azure, backup-uri și monitorizare.',

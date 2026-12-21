@@ -22,6 +22,7 @@ namespace WebAPI.SeedData;
 //                 GitHub profile); the messenger links to its live demo instead.
 //   revision 11 — two Python case studies (DocMind, PriceRadar), appended after the existing ones.
 //   revision 12 — DocMind is described as an assistant over any text source, not only documents.
+//   revision 13 — the "Telegram bots & Mini Apps" and "B2B portal" services, appended after the others.
 //
 // A table is only rewritten when it's empty or still holds exactly the original seed (matched
 // by English title); anything the admin added or renamed is kept and just gets a slug.
@@ -38,6 +39,7 @@ public static partial class ContentSeeder
     private const int ProjectLinksRevision = 10;
     private const int PythonCaseStudiesRevision = 11;
     private const int DocMindSourcesRevision = 12;
+    private const int TelegramAndB2bServicesRevision = 13;
     private static readonly string[] BackendLanguages = ["Python (Django / Flask)", "Java (Spring Boot)"];
 
     // English titles of the content seeded before the relaunch (revision 1, never recorded as a
@@ -127,6 +129,13 @@ public static partial class ContentSeeder
         {
             await WidenDocMindSourcesAsync(db, logger, cancellationToken);
             db.AppliedContentRevisions.Add(new AppliedContentRevision { Revision = DocMindSourcesRevision, AppliedAtUtc = DateTime.UtcNow });
+            await db.SaveChangesAsync(cancellationToken);
+        }
+
+        if (!applied.Contains(TelegramAndB2bServicesRevision))
+        {
+            await AddTelegramAndB2bServicesAsync(db, logger, cancellationToken);
+            db.AppliedContentRevisions.Add(new AppliedContentRevision { Revision = TelegramAndB2bServicesRevision, AppliedAtUtc = DateTime.UtcNow });
             await db.SaveChangesAsync(cancellationToken);
         }
     }
@@ -248,6 +257,24 @@ public static partial class ContentSeeder
         service.Id = Guid.NewGuid();
         service.SortOrder = (await db.SiteServices.MaxAsync(x => (int?)x.SortOrder, cancellationToken) ?? 0) + 1;
         db.SiteServices.Add(service);
+    }
+
+    // Go after the admin's current services; each is skipped if the admin already made one with its slug.
+    private static async Task AddTelegramAndB2bServicesAsync(ApplicationDbContext db, ILogger logger, CancellationToken cancellationToken)
+    {
+        var sortOrder = await db.SiteServices.MaxAsync(x => (int?)x.SortOrder, cancellationToken) ?? 0;
+        foreach (var service in TelegramAndB2bServices.Create())
+        {
+            if (await db.SiteServices.AnyAsync(x => x.Slug == service.Slug, cancellationToken))
+            {
+                logger.LogInformation("Content revision {Revision}: service {Slug} already exists, kept as is.", TelegramAndB2bServicesRevision, service.Slug);
+                continue;
+            }
+
+            service.Id = Guid.NewGuid();
+            service.SortOrder = ++sortOrder;
+            db.SiteServices.Add(service);
+        }
     }
 
     // Goes after the admin's current case studies; skipped if the admin already made one with this slug.
