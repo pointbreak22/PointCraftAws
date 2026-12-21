@@ -32,6 +32,14 @@
           {{ link.label }}
         </a>
       }
+      <a
+        [routerLink]="prefix() + '/prices'"
+        class="rounded text-sm font-medium text-foreground/80 transition hover:text-foreground
+               focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500
+               focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+      >
+        {{ t().nav.prices }}
+      </a>
       @if (!isDesign()) {
       <a
         [routerLink]="prefix() + '/blog'"
@@ -116,6 +124,11 @@
             </a>
           </li>
         }
+        <li>
+          <a [routerLink]="prefix() + '/prices'" class="block rounded-lg px-3 py-2.5 text-sm font-medium text-foreground hover:bg-surface-hover" (click)="closeMobileMenu()">
+            {{ t().nav.prices }}
+          </a>
+        </li>
         @if (!isDesign()) {
         <li>
           <a [routerLink]="prefix() + '/blog'" class="block rounded-lg px-3 py-2.5 text-sm font-medium text-foreground hover:bg-surface-hover" (click)="closeMobileMenu()">

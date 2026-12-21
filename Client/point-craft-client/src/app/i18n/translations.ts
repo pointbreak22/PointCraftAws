@@ -26,6 +26,7 @@ export interface Translations {
     language: string;
     home: string;
     blog: string;
+    prices: string;
   };
   theme: {
     switchToLight: string;
@@ -254,6 +255,7 @@ const en: Translations = {
     language: 'Language',
     home: 'Home',
     blog: 'Blog',
+    prices: 'Prices',
   },
   theme: {
     switchToLight: 'Switch to light theme',
@@ -539,6 +541,7 @@ const ru: Translations = {
     language: 'Язык',
     home: 'Главная',
     blog: 'Блог',
+    prices: 'Цены',
   },
   theme: {
     switchToLight: 'Включить светлую тему',

@@ -1,0 +1,85 @@
+import { ChangeDetectionStrategy, Component, computed, effect, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { Icon } from '../../components/icon/icon';
+import { SiteFooter } from '../../components/site-footer/site-footer';
+import { SiteHeader } from '../../components/site-header/site-header';
+import { SeoService } from '../../core/seo/seo.service';
+import { ORGANIZATION_ID, SITE_URL } from '../../core/seo/site';
+import { breadcrumbJsonLd } from '../../core/seo/structured-data';
+import { PRICE_CURRENCY, PRICE_GROUPS, PRICES_TEXT, PRICES_UPDATED } from '../../i18n/prices';
+import { formatBlogDate } from '../../shared/blog-date';
+import { localizePath } from '../../shared/locale-path';
+import { LocaleStore } from '../../stores/locale.store';
+
+// /prices (and /en/prices) — the price list. Static content from i18n/prices.ts.
+@Component({
+  selector: 'app-prices-page',
+  imports: [SiteHeader, SiteFooter, Icon, RouterLink],
+  templateUrl: './prices-page.html',
+  styleUrl: './prices-page.css',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class PricesPage {
+  private readonly localeStore = inject(LocaleStore);
+  private readonly seo = inject(SeoService);
+
+  protected readonly t = this.localeStore.t;
+  protected readonly home = this.localeStore.home;
+  protected readonly prefix = this.localeStore.prefix;
+  protected readonly text = computed(() => PRICES_TEXT[this.localeStore.locale()]);
+  protected readonly updated = computed(() => formatBlogDate(PRICES_UPDATED, this.localeStore.locale()));
+
+  protected readonly groups = computed(() => {
+    const locale = this.localeStore.locale();
+    const money = new Intl.NumberFormat(locale === 'ru' ? 'ru-RU' : 'en-US', {
+      style: 'currency',
+      currency: PRICE_CURRENCY,
+      maximumFractionDigits: 0,
+    });
+    return PRICE_GROUPS.map((group) => ({
+      id: group.id,
+      icon: group.icon,
+      ...group.text[locale],
+      items: group.items.map((item) => ({
+        id: item.id,
+        from: item.from,
+        price: money.format(item.from),
+        perMonth: item.per === 'month',
+        href: item.href ? this.localeStore.prefix() + item.href : null,
+        ...item.text[locale],
+      })),
+    }));
+  });
+
+  constructor() {
+    effect(() => {
+      const t = this.t();
+      const text = this.text();
+      const locale = this.localeStore.locale();
+      const url = SITE_URL + localizePath('/prices', locale);
+      this.seo.update({
+        title: text.title,
+        description: text.description,
+        path: '/prices',
+        jsonLd: [
+          {
+            '@type': 'OfferCatalog',
+            '@id': `${url}#prices`,
+            name: text.heading,
+            url,
+            itemListElement: this.groups().map((group) => ({
+              '@type': 'OfferCatalog',
+              name: group.title,
+              itemListElement: group.items.map((item) => ({
+                '@type': 'Offer',
+                itemOffered: { '@type': 'Service', name: item.title, description: item.includes, provider: { '@id': ORGANIZATION_ID } },
+                priceSpecification: { '@type': 'PriceSpecification', minPrice: item.from, priceCurrency: PRICE_CURRENCY },
+              })),
+            })),
+          },
+          breadcrumbJsonLd([{ name: t.nav.home, path: '/' }, { name: text.heading }], locale),
+        ],
+      });
+    });
+  }
+}

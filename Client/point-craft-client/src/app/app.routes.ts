@@ -13,6 +13,7 @@ const publicPages: Routes = [
   // Design section: separate from the development pages above, linked to them only by the footer's SectionSwitch.
   { path: 'design', loadComponent: () => import('./pages/design-landing/design-landing').then((m) => m.DesignLanding) },
   { path: 'design/:slug', loadComponent: () => import('./pages/design-service-page/design-service-page').then((m) => m.DesignServicePage) },
+  { path: 'prices', loadComponent: () => import('./pages/prices-page/prices-page').then((m) => m.PricesPage) },
   { path: 'blog', loadComponent: () => import('./pages/blog-page/blog-page').then((m) => m.BlogPage) },
   { path: 'blog/:slug', loadComponent: () => import('./pages/blog-post-page/blog-post-page').then((m) => m.BlogPostPage) },
   { path: '**', loadComponent: () => import('./pages/not-found/not-found').then((m) => m.NotFound) },

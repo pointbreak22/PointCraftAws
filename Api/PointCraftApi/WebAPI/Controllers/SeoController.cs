@@ -106,6 +106,7 @@ public class SeoController(
         paths.AddRange(IdeaSlugs.Select(slug => ($"/ideas/{slug}", "0.7")));
         paths.Add(("/design", "0.9"));
         paths.AddRange(DesignSlugs.Select(slug => ($"/design/{slug}", "0.8")));
+        paths.Add(("/prices", "0.8"));
         paths.Add(("/blog", "0.6"));
         paths.AddRange(BlogSlugs.Select(slug => ($"/blog/{slug}", "0.7")));
 
