@@ -69,5 +69,7 @@ export const SERVICE_INTEGRATIONS: Record<string, string[]> = {
   'legacy-migration': ['laravel', 'php', 'wordpress', 'postgresql', 'dotnet', 'angular'],
   'seo-performance': ['googlesearchconsole', 'yandexwebmaster', 'googleanalytics', 'yandexmetrica', 'googletagmanager', 'cloudflare'],
   'support-maintenance': ['githubactions', 'docker', 'sentry', 'grafana', 'cloudflare', 'wordpress', 'laravel', 'dotnet'],
+  'telegram-bots': ['telegram', 'yookassa', 'stripe', 'amocrm', 'bitrix24', '1c', 'googlesheets', 'openai'],
+  'b2b-portal': ['1c', 'bitrix24', 'amocrm', 'googlesheets', 'telegram', 'postgresql', 'dotnet', 'angular'],
   'devops-cloud': ['docker', 'githubactions', 'azure', 'aws', 'kubernetes', 'nginx', 'caddy', 'cloudflare', 'grafana', 'sentry'],
 };

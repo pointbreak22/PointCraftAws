@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 import { Icon } from '../../components/icon/icon';
 import { IntegrationLogos } from '../../components/integration-logos/integration-logos';
 import { SERVICE_INTEGRATIONS } from '../../i18n/integrations';
+import { SERVICE_FAQ, SERVICE_FAQ_HEADING } from '../../i18n/service-faq';
 import { SiteFooter } from '../../components/site-footer/site-footer';
 import { SiteHeader } from '../../components/site-header/site-header';
 import { SeoService } from '../../core/seo/seo.service';
@@ -46,6 +47,8 @@ export class ServicePage {
     return usd === null ? null : formatPrice(usd, this.currencyStore.currency(), this.localeStore.locale());
   });
   protected readonly integrations = computed(() => SERVICE_INTEGRATIONS[this.slug()] ?? []);
+  protected readonly faq = computed(() => SERVICE_FAQ[this.slug()]?.[this.localeStore.locale()] ?? []);
+  protected readonly faqHeading = computed(() => SERVICE_FAQ_HEADING[this.localeStore.locale()]);
   protected readonly paragraphs = computed(() => splitParagraphs(this.detail()?.body ?? ''));
   protected readonly otherServices = computed(() =>
     this.contentStore.services().filter((service) => service.slug !== this.slug()),
@@ -66,6 +69,7 @@ export class ServicePage {
       }
 
       const { service } = detail;
+      const faq = this.faq();
       const path = `/services/${service.slug}`;
       const pageSeo = servicePageSeo(service.slug, this.localeStore.locale());
       this.seo.update({
@@ -92,6 +96,18 @@ export class ServicePage {
             ],
             this.localeStore.locale(),
           ),
+          ...(faq.length
+            ? [
+                {
+                  '@type': 'FAQPage',
+                  mainEntity: faq.map((item) => ({
+                    '@type': 'Question',
+                    name: item.q,
+                    acceptedAnswer: { '@type': 'Answer', text: item.a },
+                  })),
+                },
+              ]
+            : []),
         ],
       });
     });

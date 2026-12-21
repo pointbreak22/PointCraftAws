@@ -34,6 +34,11 @@ export const PRICE_ITEMS_RO: Record<string, { title: string; includes: string; t
     includes: 'Serviciu la cheie: frontend SPA și backend, roluri și autentificare, panou de administrare pentru date și utilizatori, parser sau bot după caz, lansare pe serverul dumneavoastră și predarea acceselor. Fără sistem de plată și SEO.',
     term: 'de la 3 săptămâni',
   },
+  'b2b-portal': {
+    title: 'Portal B2B pentru angro și dealeri',
+    includes: 'Cabinet pentru clientul angro: prețuri și reduceri individuale, catalog cu stocuri, comenzi și statusurile lor, facturi și acte de verificare. Schimb de date cu 1C (produse, prețuri, stocuri, comenzi), roluri pentru manageri și dealeri, panou de administrare.',
+    term: 'de la 4 săptămâni',
+  },
   saas: {
     title: 'SaaS cu abonamente',
     includes: 'La cheie: tot ce are serviciul web, plus planuri tarifare, plata abonamentului, facturare și limite pe plan, pagini SEO pentru atragerea clienților. În panoul de administrare — utilizatori, planuri, plăți și statistici.',
@@ -104,6 +109,7 @@ export const PRICE_BADGES_RO: Record<string, string[]> = {
   'corporate-site': ['La cheie', 'Cu panou de administrare', 'SEO'],
   'mobile-app': ['iOS și Android', 'Publicare în magazine'],
   'web-services': ['La cheie', 'Cu panou de administrare', 'Lansare pe server'],
+  'b2b-portal': ['Integrare cu 1C', 'Prețuri pe client'],
   saas: ['La cheie', 'Cu panou de administrare', 'Abonamente și plăți', 'SEO'],
   marketplaces: ['La cheie', 'Cu panou de administrare', 'Sistem de plată', 'SEO'],
 };

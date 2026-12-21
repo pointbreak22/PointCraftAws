@@ -139,6 +139,24 @@ const BASE_PRICE_GROUPS: BaseGroup[] = [
         },
       },
       {
+        id: 'b2b-portal',
+        from: 2000,
+        href: '/services/b2b-portal',
+        badges: { ru: ['Интеграция с 1С', 'Свои цены клиентам'], en: ['1C integration', 'Per-client prices'] },
+        text: {
+          ru: {
+            title: 'B2B-портал для оптовиков и дилеров',
+            includes: 'Кабинет оптового клиента: индивидуальные цены и скидки, каталог с остатками, заказы и их статусы, счета и акты сверки. Обмен с 1С (товары, цены, остатки, заказы), роли для менеджеров и дилеров, админка.',
+            term: 'от 4 недель',
+          },
+          en: {
+            title: 'B2B portal for wholesale & dealers',
+            includes: 'A wholesale client account: per-client prices and discounts, a catalog with stock levels, orders and their statuses, invoices and statements. Sync with 1C (products, prices, stock, orders), roles for managers and dealers, admin panel.',
+            term: 'from 4 weeks',
+          },
+        },
+      },
+      {
         id: 'saas',
         from: 1800,
         href: '/services/web-services',
@@ -244,7 +262,7 @@ const BASE_PRICE_GROUPS: BaseGroup[] = [
       {
         id: 'tg-bot',
         from: 450,
-        href: '/ideas/telegram-mini-app',
+        href: '/services/telegram-bots',
         text: {
           ru: {
             title: 'Telegram-бот',
@@ -261,7 +279,7 @@ const BASE_PRICE_GROUPS: BaseGroup[] = [
       {
         id: 'tg-mini-app',
         from: 950,
-        href: '/ideas/telegram-mini-app',
+        href: '/services/telegram-bots',
         text: {
           ru: {
             title: 'Telegram Mini App',
