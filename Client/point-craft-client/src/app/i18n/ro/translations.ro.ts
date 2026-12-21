@@ -1,0 +1,291 @@
+import type { Translations } from '../translations';
+
+// Romanian (/ro). The blog and case studies have no Romanian version; their links lead to English.
+export const ro: Translations = {
+  seo: {
+    homeTitle: 'Dezvoltare de servicii web, aplicații mobile și desktop la comandă — POINTBREAK VexForge Lab',
+    homeDescription:
+      'Dezvoltare la comandă în Moldova: servicii web, SaaS, marketplace-uri, mesagerie, aplicații mobile și desktop, integrări cu 1C și CRM, boți cu AI.',
+    homeKeywords: [
+      'dezvoltare software la comandă', 'creare site web Moldova', 'dezvoltare aplicații web', 'creare site Chișinău',
+      'dezvoltare marketplace', 'dezvoltare aplicații mobile', 'dezvoltare aplicații desktop', 'integrare 1C',
+      'integrare CRM', 'dezvoltare chatbot', 'bot Telegram la comandă', '.NET', 'Angular', 'React', 'NestJS',
+    ],
+    organizationDescription:
+      'Studio de dezvoltare: servicii web, SaaS, marketplace-uri, aplicații în timp real, mobile și desktop, integrări și automatizare cu AI.',
+    serviceTitleSuffix: 'PointBreak VexForge',
+    projectTitleSuffix: 'proiect PointBreak VexForge',
+  },
+  nav: {
+    services: 'Servicii',
+    stack: 'Tehnologii',
+    process: 'Proces',
+    cases: 'Proiecte',
+    faq: 'Întrebări',
+    discussProject: 'Discutăm proiectul',
+    openMenu: 'Deschide meniul',
+    language: 'Limba',
+    home: 'Acasă',
+    blog: 'Blog',
+    prices: 'Prețuri',
+  },
+  theme: {
+    switchToLight: 'Activează tema deschisă',
+    switchToDark: 'Activează tema întunecată',
+  },
+  hero: {
+    badge: 'POINTBREAK VexForge Lab · studio de dezvoltare',
+    title: 'Servicii web, marketplace-uri și aplicații desktop pentru sarcini care nu se rezolvă cu un șablon',
+    subtitle:
+      'De la cataloage SSR și cabinete SaaS până la mesagerie cu apeluri video și programe desktop cu plugin-uri. ' +
+      'Arhitectura curată, testele și SEO fac parte din fiecare proiect, nu sunt opționale.',
+    ctaPrimary: 'Calculează costul proiectului',
+    ctaSecondary: 'Vezi proiectele',
+  },
+  services: {
+    heading: 'Servicii după problema rezolvată, nu după tehnologie',
+    subheading: 'Alegeți direcția după obiectivul afacerii — tehnologiile le alegem noi pentru ea.',
+    more: 'Detalii',
+  },
+  stack: {
+    heading: 'Tehnologii alese pentru fiabilitate, viteză și SEO',
+    subheading: 'Fiecare parte a stack-ului rezolvă o sarcină concretă de business, nu doar una tehnică.',
+  },
+  process: {
+    heading: 'Un proces de lucru transparent',
+    subheading: 'Fiecare etapă se încheie cu un rezultat clar, pe care îl puteți verifica.',
+    terms: ['Plata pe etape: 30–50% avans, restul la predare', 'Prețul și termenul se fixează înainte de start', '2 săptămâni de corecturi gratuite după lansare'],
+    pricesLink: 'Vezi prețurile',
+  },
+  cases: {
+    heading: 'Proiecte',
+    subheading: 'Sisteme pe care le-am proiectat și construit — și arhitectura din spatele lor.',
+    empty: 'Adunăm primele studii de caz — în curând aici vor apărea rezultate reale.',
+    taskLabel: 'Sarcina:',
+    solutionLabel: 'Soluția:',
+    more: 'Arhitectura în detaliu',
+  },
+  ideas: {
+    heading: 'Proiecte pe care le putem începe oricând',
+    subheading:
+      'Zece produse pe care afacerile le comandă cel mai des pe platformele de freelancing și le discută pe forumuri. ' +
+      'Fiecare poate porni imediat — alegeți o idee sau propuneți-o pe a dumneavoastră.',
+    badge: 'Gata de start',
+    more: 'Ce include',
+    rankingNote: 'Ordonate după cererea de pe platformele de freelancing și forumuri și după cât de puține alternative gata făcute există.',
+    demand: 'Cerere',
+    gap: 'Puține alternative',
+    outOf: 'din',
+    edge: 'De ce la comandă',
+    otherTask: 'Sarcina dumneavoastră nu e în listă?',
+    otherTaskButton: 'Descrieți-o',
+    crumb: 'Proiecte gata de start',
+    features: 'Ce poate produsul',
+    audience: 'Cui i se potrivește',
+    stack: 'Stack tipic',
+    relatedServices: 'Servicii conexe',
+    otherIdeas: 'Alte proiecte pe care le putem începe imediat',
+    ctaHeading: 'Aveți nevoie de așa ceva pentru afacerea dumneavoastră?',
+    ctaText: 'Povestiți-ne despre sarcină — propunem volumul primei versiuni funcționale și o estimare a costului.',
+    ctaButton: 'Discutăm proiectul',
+    titleSuffix: 'POINTBREAK VexForge',
+  },
+  blog: {
+    indexTitle: 'Blog despre dezvoltare la comandă | POINTBREAK VexForge',
+    indexDescription: 'Articole practice pentru afaceri care planifică un site, un bot, un CRM sau un MVP.',
+    heading: 'Blog',
+    subheading: 'Răspunsuri directe la întrebările de dinaintea unei comenzi: cost, abordare, soluție gata făcută sau la comandă.',
+    readMore: 'Citește articolul',
+    published: 'Publicat',
+    updated: 'Actualizat',
+    contents: 'Cuprins',
+    faq: 'Întrebări și răspunsuri',
+    relatedServices: 'Servicii conexe',
+    relatedIdeas: 'Proiecte gata de start',
+    otherPosts: 'Alte articole',
+    ctaHeading: 'Aveți nevoie de un astfel de proiect?',
+    ctaText: 'Povestiți-ne despre sarcină — propunem volumul primei versiuni și o estimare a costului.',
+    ctaButton: 'Contactați-ne',
+    titleSuffix: 'blog POINTBREAK VexForge',
+    homeHeading: 'De citit înainte de comandă',
+    homeSubheading: 'Articolele sunt în engleză: din ce se compune prețul, cum se scrie un caiet de sarcini și cum se alege dezvoltatorul.',
+    allPosts: 'Toate articolele',
+  },
+  faq: {
+    heading: 'Întrebări frecvente',
+    subheading: 'Pe scurt despre ce se întreabă de obicei înainte de start.',
+    items: [
+      {
+        question: 'Cât costă dezvoltarea unui serviciu web?',
+        answer:
+          'Depinde de volum: numărul de roluri, integrări și ecrane. Prețurile de pornire sunt pe pagina „Prețuri”, ' +
+          'iar estimarea exactă o facem gratuit după o scurtă discuție — cu lista funcțiilor, termene și preț fix pe etape.',
+      },
+      {
+        question: 'Cât durează dezvoltarea?',
+        answer:
+          'Depinde de caietul de sarcini. Un MVP mic cu sarcini clare poate fi lansat foarte repede. ' +
+          'Sistemele mari — marketplace-uri, mesagerie, programe desktop — le facem iterativ, cu demo-uri funcționale pe parcurs. ' +
+          'Termenele exacte le numim după analiza sarcinii, împreună cu estimarea costului.',
+      },
+      {
+        question: 'Cui îi aparține codul sursă?',
+        answer:
+          'Dumneavoastră. Predăm repository-ul, accesele la server și documentația — proiectul poate fi continuat de echipa ' +
+          'dumneavoastră sau de alt furnizor, fără rescriere.',
+      },
+      {
+        question: 'Puteți îmbunătăți sau migra un proiect existent?',
+        answer:
+          'Da. Începem cu un audit al codului, apoi refactorizăm sau migrăm proiectul — de exemplu, de pe PHP/Laravel pe ' +
+          '.NET și Angular — păstrând toți utilizatorii și datele.',
+      },
+      {
+        question: 'Site-ul va fi vizibil în Google?',
+        answer:
+          'Paginile publice sunt randate pe server, fiecare are propria adresă în fiecare limbă, sitemap și ' +
+          'date structurate. Configurăm și Google Search Console.',
+      },
+      {
+        question: 'Faceți aplicații desktop pentru macOS și Linux?',
+        answer:
+          'Da. Cu Avalonia, Electron sau Tauri, același cod rulează pe Windows, macOS și Linux. Dacă e nevoie de integrare ' +
+          'profundă cu Windows, facem o aplicație nativă pe WPF sau WinForms.',
+      },
+      {
+        question: 'Ce se întâmplă după lansare?',
+        answer:
+          'Rămânem în legătură: corectăm erorile, urmărim căderile (alertele vin în Telegram), actualizăm ' +
+          'dependențele și dezvoltăm funcții noi la cerere.',
+      },
+    ],
+  },
+  detail: {
+    servicesCrumb: 'Servicii',
+    projectsCrumb: 'Proiecte',
+    whatsIncluded: 'Ce include',
+    forWhom: 'Pentru cine',
+    integrationsHeading: 'Integrări și servicii',
+    integrationsText: 'Sistemele cu care conectăm proiectele din această direcție — datele circulă singure între ele.',
+    relatedProjects: 'Proiecte din această direcție',
+    otherServices: 'Alte servicii',
+    task: 'Sarcina',
+    solution: 'Soluția',
+    architecture: 'Arhitectura',
+    stack: 'Stack',
+    results: 'În cifre',
+    relatedServices: 'Servicii conexe',
+    otherProjects: 'Alte proiecte',
+    viewProject: 'Deschide site-ul',
+    screenshots: 'Capturi de ecran',
+    ctaHeading: 'Aveți nevoie de un proiect similar?',
+    ctaText: 'Povestiți-ne despre sarcină — răspundem cu o estimare a volumului și costului.',
+    ctaButton: 'Discutăm proiectul',
+    loading: 'Se încarcă…',
+    notFoundTitle: 'Pagina nu a fost găsită',
+    notFoundText: 'Această pagină nu există sau a fost mutată.',
+    backHome: 'Înapoi acasă',
+  },
+  design: {
+    homeTitle: 'Servicii de design: design grafic, web design, UI/UX, logo și identitate vizuală',
+    homeDescription:
+      'Design grafic și poligrafie, web și UI/UX design, logo și identitate vizuală, carduri pentru marketplace-uri, rețele sociale, prezentări și ambalaje. Machete în Figma, gata de dezvoltare.',
+    homeKeywords: ['servicii de design', 'design grafic', 'web design', 'design UI/UX', 'creare logo', 'identitate vizuală', 'design carduri marketplace', 'design prezentări', 'design ambalaje', 'designer la comandă'],
+    titleSuffix: 'Design — POINTBREAK VexForge Lab',
+    crumb: 'Design',
+    navServices: 'Servicii',
+    navProcess: 'Proces',
+    navPortfolio: 'Lucrări',
+    navFaq: 'Întrebări',
+    heroBadge: 'Studio de design · acceptăm proiecte noi',
+    heroTitle: 'Design care face ușoară alegerea afacerii dumneavoastră',
+    heroSubtitle:
+      'Design grafic și poligrafie, site-uri și aplicații, logo și identitate vizuală, carduri pentru marketplace-uri, rețele sociale, prezentări și ambalaje — de la prima schiță până la fișiere gata de dezvoltare sau tipar.',
+    heroCtaPrimary: 'Comandă design',
+    heroCtaSecondary: 'Vezi serviciile',
+    heroPoints: ['Surse în Figma', 'Machete adaptive', 'Corecturi incluse', 'Fișiere pentru dezvoltare și tipar'],
+    servicesHeading: 'Servicii de design',
+    servicesSubheading: 'Alegeți ce vă trebuie — sau descrieți sarcina și vă sugerăm formatul potrivit.',
+    more: 'Detalii',
+    portfolioHeading: 'Lucrările noastre',
+    portfolioSubheading: 'Identitate vizuală, ambalaje, bannere, embleme, modele și lettering — proiecte alese ale designerului nostru.',
+    portfolioOpen: 'Vezi lucrarea',
+    portfolioImages: 'imag.',
+    portfolioBehance: 'Pe Behance',
+    portfolioAllWorks: 'Tot portofoliul pe Behance',
+    portfolioService: 'Serviciu similar',
+    portfolioClose: 'Închide',
+    processHeading: 'Cum lucrăm',
+    processSubheading: 'Etape clare — știți mereu ce urmează.',
+    processSteps: [
+      { title: 'Brief', description: 'Discutăm sarcina, publicul, concurenții și referințele care vă plac.' },
+      { title: 'Concepte', description: 'Un prototip sau câteva direcții de design la alegere.' },
+      { title: 'Design', description: 'Detaliem direcția aleasă, corecturile — pe parcurs.' },
+      { title: 'Predare', description: 'Surse, export, ghiduri — tot ce trebuie pentru dezvoltare sau tipar.' },
+    ],
+    faqHeading: 'Întrebări frecvente despre design',
+    faqSubheading: 'Răspunsuri la ce se întreabă de obicei înainte de a comanda design.',
+    faq: [
+      { question: 'Cât durează designul?', answer: 'Depinde de volum și de numărul de corecturi. Un banner sau un card de produs se face repede, o identitate vizuală completă sau designul unei aplicații — mai mult. Estimarea reală o dau după brief.' },
+      { question: 'Câte corecturi sunt incluse?', answer: 'Corecturile fac parte din lucru: numărul de runde îl stabilim din timp, iar ajustările mici în cadrul direcției alese sunt mereu incluse.' },
+      { question: 'Ce fișiere voi primi?', answer: 'Surse în Figma (sau alt program) și export în formatele necesare: SVG, PNG, PDF, fișiere de tipar cu margini de tăiere, șabloane editabile unde e cazul.' },
+      { question: 'Se poate face apoi site-ul sau aplicația după design?', answer: 'Da. Dezvoltarea este o secțiune separată a acestui site: designul poate fi predat direct în dezvoltare, fără pierderi la îmbinare.' },
+      { question: 'Cât costă designul?', answer: 'Prețurile de pornire sunt pe pagina „Prețuri”; costul exact depinde de numărul de pagini, ecrane sau poziții și de nivelul de detaliu. Descrieți sarcina în formularul de mai jos și vă trimit o estimare.' },
+    ],
+    contactHeading: 'Discutăm designul dumneavoastră',
+    contactSubheading: 'Spuneți-ne ce vă trebuie — răspundem cu o estimare și propuneri.',
+    contactServiceLabel: 'Serviciu de design',
+    contactMessageLabel: 'Ce trebuie desenat',
+    requestPrefix: 'Design',
+    whatsIncluded: 'Ce include',
+    deliverables: 'Ce veți primi',
+    forWhom: 'Pentru cine',
+    otherServices: 'Alte servicii de design',
+    ctaHeading: 'Aveți nevoie de un astfel de design?',
+    ctaText: 'Descrieți sarcina — răspundem cu o estimare și propuneri.',
+    ctaButton: 'Comandă design',
+    footerTagline: 'POINTBREAK VexForge Lab. Web, UI/UX, brand și design grafic.',
+  },
+  sectionSwitch: {
+    toDesignTitle: 'Aveți nevoie de design?',
+    toDesignText: 'Site-uri, UI/UX, logo-uri, carduri pentru marketplace-uri, rețele sociale și altele — în secțiunea separată de design.',
+    toDesignButton: 'Mergi la serviciile de design',
+    toDevTitle: 'Aveți nevoie de dezvoltare IT?',
+    toDevText: 'Servicii web, SaaS, marketplace-uri, aplicații în timp real, desktop și mobile — în secțiunea de dezvoltare IT.',
+    toDevButton: 'Mergi la serviciile de dezvoltare IT',
+  },
+  contact: {
+    heading: 'Discutăm proiectul dumneavoastră',
+    subheading: 'Spuneți-ne ce vă trebuie — răspundem și vă sugerăm cu ce e mai bine să începeți.',
+    successMessage: 'Cererea a fost trimisă. Vă contactăm în cel mai scurt timp.',
+    sendError: 'Cererea nu a putut fi trimisă. Încercați din nou peste câteva minute sau scrieți-ne direct prin butoanele de mai sus.',
+    nameLabel: 'Nume',
+    nameError: 'Introduceți numele',
+    contactLabel: 'Contactul dumneavoastră',
+    contactMethodLabel: 'Cum vă contactăm',
+    contactMethods: { whatsapp: 'WhatsApp', telegram: 'Telegram', viber: 'Viber', phone: 'Apel', email: 'Email' },
+    contactPlaceholders: {
+      whatsapp: 'Număr de telefon sau @username',
+      telegram: '@username sau număr de telefon',
+      viber: 'Număr de telefon sau nume de utilizator',
+      phone: '',
+      email: 'nume@mail.md',
+    },
+    contactError: 'Indicați unde vă putem scrie',
+    projectTypeLabel: 'Tipul proiectului',
+    projectTypePlaceholder: 'Am nevoie de o consultație',
+    messageLabel: 'Ce trebuie făcut',
+    messageError: 'Descrieți sarcina — măcar în două cuvinte',
+    submit: 'Trimite cererea',
+    submitting: 'Se trimite…',
+  },
+  footer: {
+    tagline: 'POINTBREAK VexForge Lab. Servicii web, aplicații mobile și desktop, integrări.',
+  },
+  quickContact: {
+    open: 'Contact direct',
+    close: 'Închide contactele',
+    call: 'Sună',
+    direct: 'Sau scrieți direct:',
+  },
+};

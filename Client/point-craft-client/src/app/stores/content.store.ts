@@ -10,6 +10,14 @@ import {
   TrustPoint,
 } from '../interfaces/content';
 import { LocaleStore } from './locale.store';
+import { PROCESS_STEPS_RO, SERVICES_RO, TECH_STACK_RO, TRUST_POINTS_RO } from '../i18n/ro/cms-content.ro';
+
+// /ro pages: the API answers ?locale=ro in English (it stores ru/en only), so the Romanian
+// versions from i18n/ro/cms-content.ro.ts are swapped in here. Items without one stay English.
+function serviceRo(service: ServiceCategory): ServiceCategory {
+  const ro = SERVICES_RO[service.slug];
+  return ro ? { ...service, title: ro.title, description: ro.description, features: ro.features, audience: ro.audience } : service;
+}
 
 /** undefined = still loading, null = no such slug (the page renders a 404). */
 export type DetailState<T> = T | null | undefined;
@@ -39,10 +47,17 @@ export class ContentStore {
     // Re-fetches whenever the locale signal changes, including the first run.
     effect(() => {
       const locale = this.localeStore.locale();
-      this.contentService.getTrustPoints(locale).subscribe((value) => this._trustPoints.set(value));
-      this.contentService.getServiceCategories(locale).subscribe((value) => this._services.set(value));
-      this.contentService.getTechStack(locale).subscribe((value) => this._techStack.set(value));
-      this.contentService.getProcessSteps(locale).subscribe((value) => this._processSteps.set(value));
+      const ro = locale === 'ro';
+      this.contentService.getTrustPoints(locale).subscribe((value) =>
+        this._trustPoints.set(ro ? value.map((x) => ({ ...x, label: TRUST_POINTS_RO[x.label] ?? x.label })) : value),
+      );
+      this.contentService.getServiceCategories(locale).subscribe((value) => this._services.set(ro ? value.map(serviceRo) : value));
+      this.contentService.getTechStack(locale).subscribe((value) =>
+        this._techStack.set(ro ? value.map((x) => ({ ...x, ...(TECH_STACK_RO[x.area] ?? {}) })) : value),
+      );
+      this.contentService.getProcessSteps(locale).subscribe((value) =>
+        this._processSteps.set(ro ? value.map((x) => ({ ...x, ...(PROCESS_STEPS_RO[x.step] ?? {}) })) : value),
+      );
       this.contentService.getCaseStudies(locale).subscribe((value) => this._caseStudies.set(value));
     });
   }
@@ -50,7 +65,10 @@ export class ContentStore {
   loadServiceDetail(slug: string): void {
     this._serviceDetail.set(undefined);
     this.contentService.getServiceDetail(slug, this.localeStore.locale()).subscribe({
-      next: (value) => this._serviceDetail.set(value),
+      next: (value) => {
+        const ro = this.localeStore.locale() === 'ro' ? SERVICES_RO[value.service.slug] : undefined;
+        this._serviceDetail.set(ro ? { ...value, service: serviceRo(value.service), body: ro.body } : value);
+      },
       error: () => this._serviceDetail.set(null),
     });
   }

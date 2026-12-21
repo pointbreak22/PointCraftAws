@@ -11,7 +11,7 @@ import { PRICE_CURRENCY, PRICE_GROUPS, PRICES_TEXT, PRICES_UPDATED } from '../..
 import { formatBlogDate } from '../../shared/blog-date';
 import { CURRENCIES, Currency, formatPrice } from '../../shared/price-format';
 import { CurrencyStore } from '../../stores/currency.store';
-import { localizePath } from '../../shared/locale-path';
+import { hasRomanian, localizePath } from '../../shared/locale-path';
 import { LocaleStore } from '../../stores/locale.store';
 
 // /prices (and /en/prices) — the price list. Static content from i18n/prices.ts.
@@ -49,7 +49,7 @@ export class PricesPage {
         price: item.from === undefined ? null : formatPrice(item.from, currency, locale),
         per: item.per ?? null,
         badges: item.badges?.[locale] ?? [],
-        href: item.href ? this.localeStore.prefix() + item.href : null,
+        href: item.href ? (hasRomanian(item.href) ? this.localeStore.prefix() : this.localeStore.contentPrefix()) + item.href : null,
         ...item.text[locale],
       })),
     }));

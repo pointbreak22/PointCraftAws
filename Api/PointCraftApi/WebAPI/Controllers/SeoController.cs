@@ -114,12 +114,11 @@ public class SeoController(
         var urlset = new XElement(Sitemap + "urlset",
             new XAttribute(XNamespace.Xmlns + "xhtml", Xhtml),
             new XAttribute(XNamespace.Xmlns + "image", Image),
-            paths.SelectMany(page => new[] { "ru", "en" }.Select(locale => new XElement(Sitemap + "url",
+            paths.SelectMany(page => LocalesOf(page.Path).Select(locale => new XElement(Sitemap + "url",
                 new XElement(Sitemap + "loc", baseUrl + Localize(page.Path, locale)),
                 new XElement(Sitemap + "changefreq", "weekly"),
                 new XElement(Sitemap + "priority", page.Priority),
-                Alternate("ru", baseUrl + Localize(page.Path, "ru")),
-                Alternate("en", baseUrl + Localize(page.Path, "en")),
+                LocalesOf(page.Path).Select(alternate => Alternate(alternate, baseUrl + Localize(page.Path, alternate))),
                 Alternate("x-default", baseUrl + Localize(page.Path, "ru")),
                 ProjectImages(baseUrl, page.Path),
                 DesignPortfolioImages(baseUrl, page.Path)))));
@@ -151,7 +150,12 @@ public class SeoController(
     }
 
     private static string Localize(string path, string locale) =>
-        locale == "en" ? (path == "/" ? "/en" : "/en" + path) : path;
+        locale == "ru" ? path : path == "/" ? "/" + locale : "/" + locale + path;
+
+    // Romanian (/ro) covers the main pages only; the blog and case studies are ru/en
+    // (keep in sync with hasRomanian in the client's shared/locale-path.ts).
+    private static string[] LocalesOf(string path) =>
+        path == "/blog" || path.StartsWith("/blog/") || path.StartsWith("/projects/") ? new[] { "ru", "en" } : new[] { "ru", "en", "ro" };
 
     private static XElement Alternate(string hreflang, string href) =>
         new(Xhtml + "link", new XAttribute("rel", "alternate"), new XAttribute("hreflang", hreflang), new XAttribute("href", href));

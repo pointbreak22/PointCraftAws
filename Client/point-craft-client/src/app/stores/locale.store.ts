@@ -1,7 +1,7 @@
 import { DOCUMENT } from '@angular/common';
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { TRANSLATIONS } from '../i18n/translations';
-import { Locale } from '../interfaces/locale';
+import { Locale, contentLocale } from '../interfaces/locale';
 import { DEFAULT_LOCALE, localePrefix } from '../shared/locale-path';
 
 // The locale comes from the URL ('/' = ru, '/en' = en), set by localeGuard on route activation —
@@ -18,6 +18,10 @@ export class LocaleStore {
   readonly prefix = computed(() => localePrefix(this._locale()));
   /** routerLink target of the current locale's home page. */
   readonly home = computed(() => this.prefix() || '/');
+  /** Language of the blog and case studies for this locale (Romanian falls back to English). */
+  readonly contentLocale = computed(() => contentLocale(this._locale()));
+  /** Prefix for links to the blog and case studies, which have no Romanian version. */
+  readonly contentPrefix = computed(() => localePrefix(this.contentLocale()));
 
   setLocale(locale: Locale): void {
     this._locale.set(locale);

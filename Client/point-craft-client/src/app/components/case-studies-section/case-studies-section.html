@@ -25,7 +25,7 @@
               <div class="-mx-5 -mt-5 mb-5 overflow-hidden rounded-t-2xl border-b border-border bg-surface-alt sm:-mx-7 sm:-mt-7 sm:mb-6">
                 <img
                   [src]="coverUrl(item.slug)"
-                  [alt]="media.coverAlt[locale()]"
+                  [alt]="media.coverAlt[contentLocale()]"
                   [width]="coverSize.width"
                   [height]="coverSize.height"
                   loading="lazy"
@@ -36,7 +36,7 @@
             }
             <h3 class="text-lg font-bold text-foreground sm:text-xl">
               <a
-                [routerLink]="prefix() + '/projects/' + item.slug"
+                [routerLink]="contentPrefix() + '/projects/' + item.slug"
                 class="rounded after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none
                        focus-visible:after:ring-2 focus-visible:after:ring-accent-500"
               >

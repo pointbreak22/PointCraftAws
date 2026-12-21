@@ -9,6 +9,7 @@ import { ContentStore } from '../../stores/content.store';
 import { LocaleStore } from '../../stores/locale.store';
 import { Icon } from '../icon/icon';
 import { QuickContact } from '../quick-contact/quick-contact';
+import { contentLocale } from '../../interfaces/locale';
 import { SectionSwitch } from '../section-switch/section-switch';
 
 // Lists every service, project, idea and blog page, so each one is linked from every page of the site —
@@ -35,6 +36,7 @@ export class SiteFooter {
   protected readonly t = this.localeStore.t;
   protected readonly home = this.localeStore.home;
   protected readonly prefix = this.localeStore.prefix;
+  protected readonly contentPrefix = this.localeStore.contentPrefix;
   protected readonly githubUrl = GITHUB_URL;
   protected readonly links = CONTACT_LINKS;
   protected readonly phoneDisplay = CONTACT_PHONE_DISPLAY;
@@ -44,6 +46,6 @@ export class SiteFooter {
   });
   protected readonly posts = computed(() => {
     const locale = this.localeStore.locale();
-    return BLOG_POSTS.map((post) => ({ slug: post.slug, title: post.text[locale].title }));
+    return BLOG_POSTS.map((post) => ({ slug: post.slug, title: post.text[contentLocale(locale)].title }));
   });
 }

@@ -14,13 +14,13 @@
           <span>POINTBREAK</span>
           <span class="bg-gradient-to-r from-accent-500 to-accent2-500 bg-clip-text text-transparent">VexForge</span>
           <span
-            class="inline-flex h-[clamp(13px,3.6vw,16px)] items-center rounded border border-accent-500/45 bg-accent-500/10 px-[clamp(3px,1vw,6px)] font-sans
+            class="inline-flex max-[374px]:hidden h-[clamp(13px,3.6vw,16px)] items-center rounded border border-accent-500/45 bg-accent-500/10 px-[clamp(3px,1vw,6px)] font-sans
                    text-[clamp(7px,2vw,9px)] font-semibold leading-none tracking-[0.12em] text-accent-500 sm:ml-0.5 sm:tracking-[0.18em]"
           >Lab</span>
         </span>
     </a>
 
-    <nav aria-label="Primary" class="hidden items-center gap-5 lg:flex xl:gap-6">
+    <nav aria-label="Primary" class="hidden items-center gap-3.5 lg:flex xl:gap-6">
       @for (link of navLinks(); track link.fragment) {
         <a
           [routerLink]="sectionHome()"
@@ -42,7 +42,7 @@
       </a>
       @if (!isDesign()) {
       <a
-        [routerLink]="prefix() + '/blog'"
+        [routerLink]="contentPrefix() + '/blog'"
         class="rounded text-sm font-medium text-foreground/80 transition hover:text-foreground
                focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500
                focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
@@ -90,7 +90,7 @@
       <a
         [routerLink]="sectionHome()"
         fragment="contact"
-        class="hidden rounded-lg bg-gradient-to-r from-accent-500 to-accent2-500 px-4 py-2 text-sm font-semibold text-white
+        class="hidden rounded-lg bg-gradient-to-r from-accent-500 to-accent2-500 px-3 py-2 text-sm xl:px-4 font-semibold text-white
                shadow-md shadow-accent-500/20 transition hover:shadow-lg hover:shadow-accent-500/40 hover:brightness-110
                motion-safe:hover:scale-[1.03] motion-safe:active:scale-[0.98]
                focus-visible:outline-none focus-visible:ring-2
@@ -131,7 +131,7 @@
         </li>
         @if (!isDesign()) {
         <li>
-          <a [routerLink]="prefix() + '/blog'" class="block rounded-lg px-3 py-2.5 text-sm font-medium text-foreground hover:bg-surface-hover" (click)="closeMobileMenu()">
+          <a [routerLink]="contentPrefix() + '/blog'" class="block rounded-lg px-3 py-2.5 text-sm font-medium text-foreground hover:bg-surface-hover" (click)="closeMobileMenu()">
             {{ t().nav.blog }}
           </a>
         </li>

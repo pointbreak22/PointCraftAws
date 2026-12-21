@@ -1,4 +1,5 @@
 import { Locale } from '../interfaces/locale';
+import { ro } from './ro/translations.ro';
 
 export interface FaqItem {
   question: string;
@@ -807,4 +808,4 @@ const ru: Translations = {
   },
 };
 
-export const TRANSLATIONS: Record<Locale, Translations> = { en, ru };
+export const TRANSLATIONS: Record<Locale, Translations> = { en, ru, ro };

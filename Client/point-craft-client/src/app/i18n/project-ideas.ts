@@ -1,4 +1,5 @@
-import { Locale } from '../interfaces/locale';
+import { ContentLocale, Locale, withRomanian } from '../interfaces/locale';
+import { PROJECT_IDEAS_RO } from './ro/project-ideas.ro';
 
 /** What the home page card, the footer and the ranking need — kept small, it ships in the initial bundle. */
 export interface ProjectIdeaText {
@@ -33,7 +34,7 @@ export interface ProjectIdea {
 // idea page imports. When adding or renaming a slug, also update both that file and IdeaSlugs in
 // Api/.../Controllers/SeoController.cs (sitemap). Never promise fixed timelines here: the owner
 // wants none on the site.
-export const PROJECT_IDEAS: ProjectIdea[] = [
+const BASE_PROJECT_IDEAS: (Omit<ProjectIdea, 'text'> & { text: Record<ContentLocale, ProjectIdeaText> })[] = [
   {
     slug: 'telegram-mini-app',
     demand: 5,
@@ -255,6 +256,11 @@ export const PROJECT_IDEAS: ProjectIdea[] = [
     },
   },
 ];
+
+export const PROJECT_IDEAS: ProjectIdea[] = BASE_PROJECT_IDEAS.map((idea) => ({
+  ...idea,
+  text: withRomanian(idea.text, PROJECT_IDEAS_RO[idea.slug]),
+}));
 
 /** Ranking score: demand counts double, the lack of ready-made alternatives adds on top. */
 export function ideaScore(idea: ProjectIdea): number {

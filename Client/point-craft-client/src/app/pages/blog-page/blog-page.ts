@@ -9,6 +9,7 @@ import { breadcrumbJsonLd } from '../../core/seo/structured-data';
 import { BLOG_POSTS } from '../../i18n/blog-posts';
 import { localizePath } from '../../shared/locale-path';
 import { formatBlogDate } from '../../shared/blog-date';
+import { contentLocale } from '../../interfaces/locale';
 import { LocaleStore } from '../../stores/locale.store';
 
 // /blog (and /en/blog) — the list of articles. Static content from i18n/blog-posts.ts.
@@ -34,7 +35,7 @@ export class BlogPage {
       icon: post.icon,
       published: post.published,
       date: formatBlogDate(post.published, locale),
-      ...post.text[locale],
+      ...post.text[contentLocale(locale)],
     }));
   });
 

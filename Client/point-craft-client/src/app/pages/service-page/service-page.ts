@@ -37,6 +37,7 @@ export class ServicePage {
   protected readonly t = this.localeStore.t;
   protected readonly home = this.localeStore.home;
   protected readonly prefix = this.localeStore.prefix;
+  protected readonly contentPrefix = this.localeStore.contentPrefix;
   protected readonly detail = this.contentStore.serviceDetail;
   private readonly currencyStore = inject(CurrencyStore);
   protected readonly priceText = computed(() => PRICES_TEXT[this.localeStore.locale()]);

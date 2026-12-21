@@ -1,3 +1,4 @@
+import { contentLocale } from '../../interfaces/locale';
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { Icon } from '../icon/icon';
 import { INTEGRATIONS } from '../../i18n/integrations';
@@ -23,7 +24,7 @@ export class IntegrationLogos {
       .map((id) => INTEGRATIONS[id])
       .filter((item) => item !== undefined)
       .map((item) => {
-        const name = typeof item.name === 'string' ? item.name : item.name[locale];
+        const name = typeof item.name === 'string' ? item.name : item.name[contentLocale(locale)];
         return { name, fontSize: fitFontSize(name), color: item.color, icon: item.icon, mono: item.mono };
       });
   });

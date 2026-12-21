@@ -1,4 +1,4 @@
-import { Locale } from '../interfaces/locale';
+import { ContentLocale } from '../interfaces/locale';
 
 /**
  * A service the site's projects connect to, shown as a logo tile on service pages.
@@ -7,7 +7,8 @@ import { Locale } from '../interfaces/locale';
  * Colours are tuned to stay readable on both the dark and the light theme.
  */
 export interface Integration {
-  name: string | Record<Locale, string>;
+  /** Romanian pages use the English name. */
+  name: string | Record<ContentLocale, string>;
   color: string;
   icon?: string;
   mono?: string;

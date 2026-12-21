@@ -79,7 +79,7 @@
         <ul class="mt-3 space-y-2">
           @for (item of contentStore.caseStudies(); track item.id) {
             <li>
-              <a [routerLink]="prefix() + '/projects/' + item.slug" class="rounded text-sm text-muted-foreground transition hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500">
+              <a [routerLink]="contentPrefix() + '/projects/' + item.slug" class="rounded text-sm text-muted-foreground transition hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500">
                 {{ item.title }}
               </a>
             </li>
@@ -103,7 +103,7 @@
 
     <nav [attr.aria-label]="t().nav.blog">
       <h2 class="text-xs font-semibold uppercase tracking-wide text-faint-foreground">
-        <a [routerLink]="prefix() + '/blog'" class="rounded transition hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500">{{ t().nav.blog }}</a>
+        <a [routerLink]="contentPrefix() + '/blog'" class="rounded transition hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500">{{ t().nav.blog }}</a>
       </h2>
       <p class="mt-3">
         <a [routerLink]="prefix() + '/prices'" class="rounded text-sm font-medium text-accent-500 transition hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500">{{ t().nav.prices }}</a>
@@ -111,7 +111,7 @@
       <ul class="mt-3 space-y-2">
         @for (post of posts(); track post.slug) {
           <li>
-            <a [routerLink]="prefix() + '/blog/' + post.slug" class="rounded text-sm text-muted-foreground transition hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500">
+            <a [routerLink]="contentPrefix() + '/blog/' + post.slug" class="rounded text-sm text-muted-foreground transition hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500">
               {{ post.title }}
             </a>
           </li>

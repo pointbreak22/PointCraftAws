@@ -5,7 +5,7 @@ import { NavigationEnd, Router, RouterLink } from '@angular/router';
 import { filter, map } from 'rxjs';
 import { Icon } from '../icon/icon';
 import { LOCALE_OPTIONS } from '../../shared/locale-options';
-import { localizePath, stripLocale } from '../../shared/locale-path';
+import { hasRomanian, localizePath, stripLocale } from '../../shared/locale-path';
 import { LocaleStore } from '../../stores/locale.store';
 import { ThemeStore } from '../../stores/theme.store';
 
@@ -26,6 +26,7 @@ export class SiteHeader {
   protected readonly t = this.localeStore.t;
   protected readonly home = this.localeStore.home;
   protected readonly prefix = this.localeStore.prefix;
+  protected readonly contentPrefix = this.localeStore.contentPrefix;
   protected readonly mobileMenuOpen = signal(false);
 
   /** Which part of the site this page belongs to: development (default) or design. They share no links. */
@@ -42,10 +43,14 @@ export class SiteHeader {
     { initialValue: this.router.url },
   );
 
-  // Each language option links to the same page in the other locale.
+  // Each language option links to the same page in the other locale. The blog and case studies
+  // have no Romanian version, so there RO leads to the Romanian home page.
   protected readonly localeLinks = computed(() => {
     const path = stripLocale(this.url());
-    return LOCALE_OPTIONS.map((option) => ({ ...option, href: localizePath(path, option.id) }));
+    return LOCALE_OPTIONS.map((option) => ({
+      ...option,
+      href: localizePath(option.id === 'ro' && !hasRomanian(path) ? '/' : path, option.id),
+    }));
   });
 
   private readonly devLinks = [

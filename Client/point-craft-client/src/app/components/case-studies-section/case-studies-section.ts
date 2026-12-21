@@ -19,7 +19,9 @@ export class CaseStudiesSection {
   private readonly localeStore = inject(LocaleStore);
   protected readonly t = this.localeStore.t;
   protected readonly prefix = this.localeStore.prefix;
+  protected readonly contentPrefix = this.localeStore.contentPrefix;
   protected readonly locale = this.localeStore.locale;
+  protected readonly contentLocale = this.localeStore.contentLocale;
   protected readonly caseMedia = CASE_MEDIA;
   protected readonly coverSize = CASE_COVER_SIZE;
   protected readonly coverUrl = caseCoverUrl;

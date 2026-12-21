@@ -1,4 +1,5 @@
-import { Locale } from '../../interfaces/locale';
+import { ContentLocale, Locale, withRomanian } from '../../interfaces/locale';
+import { SERVICE_SEO_RO } from '../../i18n/ro/page-seo.ro';
 
 export interface PageSeo {
   /** Full <title>, written around the queries people actually type ("разработка маркетплейса…"). */
@@ -12,7 +13,7 @@ export interface PageSeo {
 // slug. The CMS title stays the on-page H1; this only shapes how the page shows up in Google and
 // Yandex. A service or case study the admin adds later has no entry here and falls back to its
 // CMS title and description (see servicePageSeo / projectPageSeo).
-const SERVICES: Record<string, Record<Locale, PageSeo>> = {
+const BASE_SERVICES: Record<string, Record<ContentLocale, PageSeo>> = {
   'web-services': {
     ru: {
       title: 'Разработка веб-сервисов, SaaS и личных кабинетов на .NET и Angular',
@@ -123,7 +124,7 @@ const SERVICES: Record<string, Record<Locale, PageSeo>> = {
   },
 };
 
-const PROJECTS: Record<string, Record<Locale, PageSeo>> = {
+const PROJECTS: Record<string, Record<ContentLocale, PageSeo>> = {
   'realtime-messenger': {
     ru: {
       title: 'Кейс: мессенджер с видеозвонками на .NET, SignalR и WebRTC',
@@ -223,10 +224,11 @@ const PROJECTS: Record<string, Record<Locale, PageSeo>> = {
 };
 
 export function servicePageSeo(slug: string, locale: Locale): PageSeo | undefined {
-  return SERVICES[slug]?.[locale];
+  const base = BASE_SERVICES[slug];
+  return base ? withRomanian(base, SERVICE_SEO_RO[slug])[locale] : undefined;
 }
 
-export function projectPageSeo(slug: string, locale: Locale): PageSeo | undefined {
+export function projectPageSeo(slug: string, locale: ContentLocale): PageSeo | undefined {
   return PROJECTS[slug]?.[locale];
 }
 

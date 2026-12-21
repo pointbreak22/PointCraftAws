@@ -12,6 +12,7 @@ import { findProjectIdea } from '../../i18n/project-ideas';
 import { formatBlogDate } from '../../shared/blog-date';
 import { localizePath } from '../../shared/locale-path';
 import { ContentStore } from '../../stores/content.store';
+import { contentLocale } from '../../interfaces/locale';
 import { LocaleStore } from '../../stores/locale.store';
 
 // /blog/:slug (and /en/blog/:slug) — one article. Static content from i18n/blog-posts.ts and
@@ -45,8 +46,8 @@ export class BlogPostPage {
     const updated = post.updated && post.updated !== post.published ? post.updated : null;
     return {
       ...post,
-      ...post.text[locale],
-      ...details[locale],
+      ...post.text[contentLocale(locale)],
+      ...details[contentLocale(locale)],
       date: formatBlogDate(post.published, locale),
       updatedDate: updated ? formatBlogDate(updated, locale) : null,
     };
@@ -68,7 +69,7 @@ export class BlogPostPage {
 
   protected readonly otherPosts = computed(() => {
     const locale = this.localeStore.locale();
-    return BLOG_POSTS.filter((post) => post.slug !== this.slug()).map((post) => ({ slug: post.slug, title: post.text[locale].title }));
+    return BLOG_POSTS.filter((post) => post.slug !== this.slug()).map((post) => ({ slug: post.slug, title: post.text[contentLocale(locale)].title }));
   });
 
   constructor() {
@@ -97,7 +98,7 @@ export class BlogPostPage {
             '@id': `${url}#article`,
             headline: post.title,
             description: post.seoDescription,
-            image: OG_IMAGE[locale],
+            image: OG_IMAGE[contentLocale(locale)],
             datePublished: post.published,
             dateModified: post.updated ?? post.published,
             inLanguage: locale,

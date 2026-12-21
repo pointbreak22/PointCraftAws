@@ -1,4 +1,5 @@
-import { Locale } from '../interfaces/locale';
+import { ContentLocale, Locale, withRomanian } from '../interfaces/locale';
+import { DESIGN_PORTFOLIO_RO } from './ro/design-portfolio.ro';
 
 /**
  * Design portfolio on /design («Работы»). The works are our designer's Behance projects
@@ -33,9 +34,16 @@ export interface PortfolioWork {
 export const PORTFOLIO_COVER_SIZE = { width: 960, height: 720 } as const;
 export const DESIGNER_BEHANCE_URL = 'https://www.behance.net/frostellart';
 
-const slide = (ru: string, en: string): PortfolioShot => ({ width: 1400, height: 788, caption: { ru, en } });
+type BaseShot = Omit<PortfolioShot, 'caption'> & { caption: Record<ContentLocale, string> };
+type BaseWork = Omit<PortfolioWork, 'text' | 'coverAlt' | 'shots'> & {
+  text: Record<ContentLocale, PortfolioWorkText>;
+  coverAlt: Record<ContentLocale, string>;
+  shots: BaseShot[];
+};
 
-export const DESIGN_PORTFOLIO: PortfolioWork[] = [
+const slide = (ru: string, en: string): BaseShot => ({ width: 1400, height: 788, caption: { ru, en } });
+
+const BASE_DESIGN_PORTFOLIO: BaseWork[] = [
   {
     slug: 'grido-coffee-to-go',
     behanceUrl: 'https://www.behance.net/gallery/255629885/GRIDO-COFFEE-TO-GO',
@@ -193,6 +201,16 @@ export const DESIGN_PORTFOLIO: PortfolioWork[] = [
     ],
   },
 ];
+
+export const DESIGN_PORTFOLIO: PortfolioWork[] = BASE_DESIGN_PORTFOLIO.map((work) => {
+  const ro = DESIGN_PORTFOLIO_RO[work.slug];
+  return {
+    ...work,
+    text: withRomanian(work.text, ro?.text),
+    coverAlt: withRomanian(work.coverAlt, ro?.coverAlt),
+    shots: work.shots.map((shot, index) => ({ ...shot, caption: withRomanian(shot.caption, ro?.captions[index]) })),
+  };
+});
 
 export const portfolioCoverUrl = (slug: string): string => `/img/design-portfolio/${slug}/cover.webp`;
 export const portfolioShotUrl = (slug: string, index: number): string => `/img/design-portfolio/${slug}/${index + 1}.webp`;

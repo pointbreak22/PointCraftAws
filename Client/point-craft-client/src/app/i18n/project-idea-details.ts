@@ -1,4 +1,5 @@
-import { Locale } from '../interfaces/locale';
+import { ContentLocale, Locale, withRomanian } from '../interfaces/locale';
+import { PROJECT_IDEA_DETAILS_RO } from './ro/project-idea-details.ro';
 
 /** The long texts of an idea page (see project-ideas.ts), imported only by the lazy IdeaPage. */
 export interface ProjectIdeaDetails {
@@ -15,7 +16,7 @@ export interface ProjectIdeaDetails {
   keywords: string[];
 }
 
-export const PROJECT_IDEA_DETAILS: Record<string, Record<Locale, ProjectIdeaDetails>> = {
+const BASE_PROJECT_IDEA_DETAILS: Record<string, Record<ContentLocale, ProjectIdeaDetails>> = {
   'telegram-mini-app': {
     ru: {
       intro: [
@@ -459,3 +460,7 @@ export const PROJECT_IDEA_DETAILS: Record<string, Record<Locale, ProjectIdeaDeta
     },
   },
 };
+
+export const PROJECT_IDEA_DETAILS: Record<string, Record<Locale, ProjectIdeaDetails>> = Object.fromEntries(
+  Object.entries(BASE_PROJECT_IDEA_DETAILS).map(([slug, details]) => [slug, withRomanian(details, PROJECT_IDEA_DETAILS_RO[slug])]),
+);

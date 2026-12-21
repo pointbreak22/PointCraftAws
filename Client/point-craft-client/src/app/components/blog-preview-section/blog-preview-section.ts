@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 import { Icon } from '../icon/icon';
 import { BLOG_POSTS } from '../../i18n/blog-posts';
 import { RevealOnScroll } from '../../shared/reveal-on-scroll.directive';
+import { contentLocale } from '../../interfaces/locale';
 import { LocaleStore } from '../../stores/locale.store';
 
 // Home-page teaser of the blog: the most searched-for articles, linking to /blog/:slug and /blog.
@@ -20,11 +21,12 @@ export class BlogPreviewSection {
   private readonly localeStore = inject(LocaleStore);
   protected readonly t = this.localeStore.t;
   protected readonly prefix = this.localeStore.prefix;
+  protected readonly contentPrefix = this.localeStore.contentPrefix;
 
   protected readonly posts = computed(() => {
     const locale = this.localeStore.locale();
     return FEATURED.map((slug) => BLOG_POSTS.find((post) => post.slug === slug))
       .filter((post) => post !== undefined)
-      .map((post) => ({ slug: post.slug, icon: post.icon, ...post.text[locale] }));
+      .map((post) => ({ slug: post.slug, icon: post.icon, ...post.text[contentLocale(locale)] }));
   });
 }

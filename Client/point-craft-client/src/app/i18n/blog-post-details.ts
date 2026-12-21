@@ -1,4 +1,4 @@
-import { Locale } from '../interfaces/locale';
+import { ContentLocale } from '../interfaces/locale';
 import { FaqItem } from './translations';
 
 export interface BlogSection {
@@ -22,7 +22,7 @@ export interface BlogPostDetails {
   keywords: string[];
 }
 
-export const BLOG_POST_DETAILS: Record<string, Record<Locale, BlogPostDetails>> = {
+export const BLOG_POST_DETAILS: Record<string, Record<ContentLocale, BlogPostDetails>> = {
   'competitor-price-parser-bitrix': {
     ru: {
       lead:

@@ -137,7 +137,7 @@
                     >
                       <img
                         [src]="shotUrl(d.caseStudy.slug, $index)"
-                        [alt]="d.caseStudy.title + ' — ' + shot.caption[locale()]"
+                        [alt]="d.caseStudy.title + ' — ' + shot.caption[contentLocale()]"
                         [width]="shot.width"
                         [height]="shot.height"
                         loading="lazy"
@@ -145,7 +145,7 @@
                         class="h-auto w-full"
                       />
                     </a>
-                    <figcaption class="mt-2 text-center text-xs text-muted-foreground">{{ shot.caption[locale()] }}</figcaption>
+                    <figcaption class="mt-2 text-center text-xs text-muted-foreground">{{ shot.caption[contentLocale()] }}</figcaption>
                   </figure>
                 </li>
               }

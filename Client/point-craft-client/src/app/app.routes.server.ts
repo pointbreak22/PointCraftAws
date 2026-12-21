@@ -28,5 +28,11 @@ export const serverRoutes: ServerRoute[] = [
   { path: 'en/prices', renderMode: RenderMode.Server },
   { path: 'en/blog', renderMode: RenderMode.Server },
   { path: 'en/blog/:slug', renderMode: RenderMode.Server },
+  { path: 'ro', renderMode: RenderMode.Server },
+  { path: 'ro/services/:slug', renderMode: RenderMode.Server },
+  { path: 'ro/ideas/:slug', renderMode: RenderMode.Server },
+  { path: 'ro/design', renderMode: RenderMode.Server },
+  { path: 'ro/design/:slug', renderMode: RenderMode.Server },
+  { path: 'ro/prices', renderMode: RenderMode.Server },
   { path: '**', renderMode: RenderMode.Server },
 ];

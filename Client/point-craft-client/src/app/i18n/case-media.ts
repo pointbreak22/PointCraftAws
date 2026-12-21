@@ -1,4 +1,4 @@
-import { Locale } from '../interfaces/locale';
+import { ContentLocale } from '../interfaces/locale';
 
 /**
  * Covers and screenshots of the case studies, keyed by case study slug. The pictures are the same
@@ -9,12 +9,12 @@ import { Locale } from '../interfaces/locale';
 export interface CaseShot {
   width: number;
   height: number;
-  caption: Record<Locale, string>;
+  caption: Record<ContentLocale, string>;
 }
 
 export interface CaseMedia {
   /** What the cover shows, for alt text. */
-  coverAlt: Record<Locale, string>;
+  coverAlt: Record<ContentLocale, string>;
   shots: CaseShot[];
 }
 

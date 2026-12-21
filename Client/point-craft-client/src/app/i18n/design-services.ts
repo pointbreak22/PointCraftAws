@@ -1,4 +1,5 @@
-import { Locale } from '../interfaces/locale';
+import { ContentLocale, Locale, withRomanian } from '../interfaces/locale';
+import { DESIGN_SERVICES_RO } from './ro/design-services.ro';
 
 /** Card-level text of a design service (the /design grid, footer, contact form). */
 export interface DesignServiceText {
@@ -19,7 +20,7 @@ export interface DesignService {
 // with the development services in the database, so the two sections never mix. Long page texts live
 // in design-service-details.ts (lazy). Sitemap slugs: SeoController.DesignSlugs — keep both in sync.
 // Order: graphic design first (the owner's priority), the rest by demand on freelance marketplaces and in search.
-export const DESIGN_SERVICES: DesignService[] = [
+const BASE_DESIGN_SERVICES: (Omit<DesignService, 'text'> & { text: Record<ContentLocale, DesignServiceText> })[] = [
   {
     slug: 'graphic-design',
     icon: 'palette',
@@ -165,6 +166,11 @@ export const DESIGN_SERVICES: DesignService[] = [
     },
   },
 ];
+
+export const DESIGN_SERVICES: DesignService[] = BASE_DESIGN_SERVICES.map((service) => ({
+  ...service,
+  text: withRomanian(service.text, DESIGN_SERVICES_RO[service.slug]),
+}));
 
 export function findDesignService(slug: string): DesignService | undefined {
   return DESIGN_SERVICES.find((service) => service.slug === slug);

@@ -1,0 +1,186 @@
+import type { ProjectIdeaDetails } from '../project-idea-details';
+
+// Romanian page texts for the project ideas (i18n/project-idea-details.ts), keyed by slug.
+export const PROJECT_IDEA_DETAILS_RO: Record<string, ProjectIdeaDetails> = {
+  'telegram-mini-app': {
+    intro: [
+      'Telegram Mini App este o aplicație web completă care se deschide în mesagerie. Clientul nu trebuie să descarce o aplicație din magazin sau să vă caute site-ul: intră în bot, răsfoiește catalogul, plasează comanda și o plătește din câteva atingeri.',
+      'Este una dintre cele mai frecvente cereri pe platformele de freelancing: afacerea are deja un canal sau un chat în Telegram și vrea să vândă acolo unde se află publicul. Facem Mini App împreună cu un bot pentru notificări și un panou de administrare pentru proprietar.',
+    ],
+    features: [
+      'Catalog de produse sau servicii cu filtre și coș',
+      'Plată prin Telegram Stars sau achiziționarea băncii',
+      'Bot: statusul comenzii, mementouri, mesaje către bază',
+      'Autentificare prin contul Telegram — fără parole și SMS',
+      'Panou de administrare: comenzi, produse, clienți, statistici',
+      'Export de comenzi în CRM, 1C sau Google Sheets',
+    ],
+    audience: ['Magazine online și branduri locale', 'Cafenele, livrare de mâncare, brutării', 'Saloane, studiouri, școli online', 'Autori de canale și info-business'],
+    seoTitle: 'Dezvoltare Telegram Mini App și bot pentru afaceri la cheie',
+    seoDescription:
+      'Creare Telegram Mini App: magazin, catalog, programări și plăți în Telegram, bot pentru notificări și mesaje, panou de administrare, integrare cu CRM și 1C.',
+    keywords: ['dezvoltare Telegram Mini App', 'mini aplicație Telegram', 'magazin în Telegram', 'bot Telegram pentru afaceri', 'creare bot Telegram', 'Telegram Web App'],
+  },
+  'ai-assistant': {
+    intro: [
+      'Un chatbot obișnuit cu butoane se lovește repede de limitele scenariilor. Un asistent AI înțelege întrebarea formulată liber și răspunde din materialele dumneavoastră: prețuri, contracte, instrucțiuni, istoricul corespondenței. Răspunsurile se bazează pe documente, nu pe fantezia modelului.',
+      'Cererile pentru un „bot AI de suport” și un „bot care răspunde din baza de cunoștințe” sunt printre cele mai în creștere pe platformele de freelancing. Esențial într-un astfel de proiect nu este rețeaua neuronală, ci integrarea atentă: de unde se iau datele, când se cheamă un om și cum nu se dezvăluie ce nu trebuie.',
+    ],
+    features: [
+      'Răspunsuri din documentele, site-ul și baza de cunoștințe (RAG)',
+      'Funcționează pe site, în Telegram, WhatsApp sau în portalul intern',
+      'Transmiterea dialogului către manager când botul nu e sigur',
+      'Calificarea cererilor și înregistrarea datelor în CRM',
+      'Jurnal de dialoguri și statistici: ce se întreabă cel mai des',
+      'Alegerea modelului: OpenAI, Claude, Gemini sau local',
+    ],
+    audience: ['Servicii de suport și call-centre', 'Magazine online și servicii', 'Companii cu multă documentație internă', 'Școli online și consultanță'],
+    seoTitle: 'Dezvoltare asistent AI și chatbot cu rețea neuronală pentru afaceri',
+    seoDescription: 'Un asistent AI care răspunde clienților din documentele și baza de cunoștințe proprie: site, Telegram, WhatsApp, transfer la operator, integrare cu CRM.',
+    keywords: ['asistent AI pentru afaceri', 'chatbot cu inteligență artificială', 'bot ChatGPT', 'bază de cunoștințe RAG', 'bot AI pentru suport', 'implementare AI în afaceri'],
+  },
+  'online-booking': {
+    intro: [
+      'Cât timp clienții se programează prin telefon, o parte din cereri se pierd în afara orelor de lucru, iar administratorul își petrece ziua în corespondență. Programarea online primește clienți non-stop și amintește singură de vizită, așa că neprezentările scad.',
+      'Serviciile de programare gata făcute cer o taxă lunară și se adaptează greu la logica nestandard: mai multe filiale, echipamente, durate diferite ale serviciilor, avans. Un sistem propriu face exact ce are nevoie afacerea dumneavoastră.',
+    ],
+    features: [
+      'Alegerea online a serviciului, specialistului și orei libere',
+      'Widget pe site, pagină de programare și programare prin bot Telegram',
+      'Mementouri despre vizită în Telegram, prin SMS sau email',
+      'Avans și depozite pentru a reduce neprezentările',
+      'Programul angajaților, filiale, resurse și cabinete',
+      'Fișe de client, istoricul vizitelor și reprogramare',
+    ],
+    audience: ['Saloane de frumusețe și frizerii', 'Clinici medicale și stomatologice', 'Service-uri auto și vulcanizări', 'Meditatori, studiouri, fitness'],
+    seoTitle: 'Dezvoltare sistem de programări online pentru salon, clinică și service auto',
+    seoDescription: 'Sistem propriu de programări online: alegerea specialistului și orei, mementouri în Telegram și SMS, avans, programul angajaților și filialelor.',
+    keywords: ['sistem de programări online', 'programare online clienți', 'programare servicii pe site', 'programare salon de frumusețe', 'CRM pentru salon', 'programare service auto'],
+  },
+  'custom-crm': {
+    intro: [
+      'CRM-urile gata făcute sunt adesea implementate, iar apoi clienții continuă să fie ținuți în Excel: prea multe câmpuri inutile, pâlnii incomode, plată pentru fiecare angajat. Un CRM propriu repetă procesul dumneavoastră real și crește împreună cu afacerea.',
+      'Pe platformele de freelancing este una dintre comenzile constant populare — „CRM doar cu câmpurile necesare”, „evidența cererilor și sarcinilor pentru 3–5 roluri”. Începem cu un nucleu minim funcțional și adăugăm funcții pe măsură ce echipa lucrează în el.',
+    ],
+    features: [
+      'Pâlnii, statusuri de tranzacții și sarcini cu mementouri',
+      'Roluri și drepturi: manager, conducător, contabilitate',
+      'Primirea cererilor de pe site, din Telegram, email și telefonie',
+      'Șabloane de documente: facturi, contracte, oferte',
+      'Rapoarte pe manageri, surse și conversie',
+      'Import din Excel și schimb de date cu 1C, amoCRM sau Bitrix24',
+    ],
+    audience: ['Departamente de vânzări în afaceri mici și mijlocii', 'Agenții și studiouri', 'Producție și comerț angro', 'Companii de servicii cu meșteri pe teren'],
+    seoTitle: 'Dezvoltare CRM la comandă pentru procesele afacerii dumneavoastră',
+    seoDescription: 'Un CRM propriu în locul unuia gata făcut: pâlnii, sarcini, roluri, cereri de pe site și Telegram, documente, rapoarte de vânzări, integrare cu 1C și Bitrix24.',
+    keywords: ['dezvoltare CRM la comandă', 'sistem CRM propriu', 'CRM pentru afaceri mici', 'evidența cererilor', 'dezvoltare sistem CRM', 'înlocuire Excel cu CRM'],
+  },
+  '1c-crm-integration': {
+    intro: [
+      'Situația tipică: comanda vine pe site, managerul o mută în CRM, contabilul — în 1C, iar stocurile de pe marketplace-uri se actualizează manual o dată pe zi. Fiecare acțiune manuală înseamnă timp și erori, iar stocurile nesincronizate duc la anulări și penalități.',
+      'Integrările sunt cea mai frecventă sarcină în automatizare și se comandă constant pe platformele de freelancing. Facem un schimb de date fiabil, cu cozi și reîncercări: dacă unul dintre sisteme nu este disponibil, datele nu se pierd, ci îl așteaptă.',
+    ],
+    features: [
+      'Schimb de comenzi, stocuri și prețuri între site și 1C',
+      'Sincronizare cu amoCRM, Bitrix24, RetailCRM',
+      'Export de produse și stocuri pe marketplace-uri',
+      'Sisteme de plată, livrare și case de marcat online',
+      'Cozi, reîncercări și jurnal de erori — datele nu se pierd',
+      'Notificări în Telegram dacă schimbul s-a oprit',
+    ],
+    audience: ['Magazine online pe 1C', 'Vânzători pe marketplace-uri', 'Companii angro și distribuitori', 'Afaceri unde datele trăiesc în mai multe sisteme'],
+    seoTitle: 'Integrarea site-ului cu 1C, CRM și marketplace-uri',
+    seoDescription: 'Integrare 1C cu site-ul, amoCRM, Bitrix24 și marketplace-uri: schimb de comenzi, stocuri și prețuri, livrare și plăți, cozi și jurnal de erori.',
+    keywords: ['integrare site cu 1C', 'integrare 1C și CRM', 'integrare marketplace', 'integrare API', 'schimb de date cu 1C', 'integrare magazin online'],
+  },
+  'marketplace-seller-analytics': {
+    intro: [
+      'Vânzătorii adună manual rapoartele din cabinetele platformelor și le combină în tabele pentru a înțelege ce produs aduce cu adevărat profit după comisioane, logistică, depozitare și reclamă. Cu cât sunt mai multe articole și magazine, cu atât această combinare manuală costă mai mult.',
+      'Cererile „analitică pentru marketplace”, „automatizarea rapoartelor”, „urmărirea stocurilor din depozite” formează un flux constant de comenzi de la vânzători. Facem un serviciu intern care preia datele prin API-urile oficiale și arată exact ce contează pentru dumneavoastră.',
+    ],
+    features: [
+      'Colectarea vânzărilor, comenzilor, returnărilor și cheltuielilor prin API-urile platformelor',
+      'Unit economics și profit net pe fiecare articol',
+      'Stocuri pe depozite și prognoza epuizării',
+      'Evidența campaniilor publicitare și a costului reclamei',
+      'Reguli de modificare automată a prețurilor',
+      'Rezumat zilnic și alerte în Telegram',
+    ],
+    audience: ['Vânzători pe marketplace-uri', 'Branduri cu mai multe magazine', 'Manageri de marketplace și agenții', 'Producători care intră pe marketplace-uri'],
+    seoTitle: 'Dezvoltare serviciu de analitică pentru vânzătorii de pe marketplace-uri',
+    seoDescription: 'Analitică proprie pentru vânzătorii de pe marketplace-uri: unit economics, profit pe articol, stocuri, reclamă, prețuri automate și rezumate în Telegram.',
+    keywords: ['analitică pentru vânzători', 'analitică marketplace', 'unit economics marketplace', 'automatizare pentru vânzători', 'API marketplace', 'rapoarte vânzări'],
+  },
+  'client-portal': {
+    intro: [
+      'Când clienții devin mulți, managerii se îneacă în întrebări identice: ce status are, unde e factura, trimiteți actul. Cabinetul personal preia această povară: tot ce trebuie să știe clientul vede singur, oricând.',
+      'Este una dintre cele mai frecvente sarcini pentru companiile B2B și de servicii. Cabinetul poate fi conectat la CRM-ul sau 1C-ul existent, ca datele să nu se dubleze.',
+    ],
+    features: [
+      'Autentificare prin email, telefon sau Telegram',
+      'Statusul comenzilor și cererilor în timp real',
+      'Facturi, acte, contracte și documente de închidere',
+      'Plată online și istoricul plăților',
+      'Chat cu managerul și notificări',
+      'Conectare la CRM-ul, 1C-ul sau sistemul dumneavoastră de evidență',
+    ],
+    audience: ['Companii B2B și furnizori', 'Companii de servicii și logistică', 'Agenții și contractori', 'Școli online și servicii pe abonament'],
+    seoTitle: 'Dezvoltare cabinet personal pentru clienți și portal B2B',
+    seoDescription: 'Cabinet personal pentru clienți: statusul comenzilor, documente și facturi, plată online, chat cu managerul, integrare cu CRM și 1C. Pentru B2B și servicii.',
+    keywords: ['dezvoltare cabinet personal', 'cabinet personal client', 'portal B2B', 'portal pentru clienți', 'cabinet personal pe site'],
+  },
+  'price-monitoring': {
+    intro: [
+      'Urmărirea manuală a prețurilor concurenților durează mult și e imprecisă, mai ales când produsele sunt sute. Parserul parcurge site-urile și marketplace-urile necesare după program, potrivește produsele cu ale dumneavoastră și arată unde sunteți mai scump sau mai ieftin decât piața.',
+      '„Am nevoie de un parser” este una dintre cele mai frecvente comenzi pe platformele de freelancing. Nu facem un script de unică folosință, ci un serviciu stabil: program, proxy, ocolirea protecției în limitele regulilor site-urilor, reîncercări la erori și un rezultat clar pentru manager.',
+    ],
+    features: [
+      'Colectarea prețurilor, disponibilității, caracteristicilor și recenziilor',
+      'Site-uri ale concurenților, marketplace-uri și agregatoare',
+      'Potrivirea produselor cu catalogul dumneavoastră',
+      'Program, proxy și reîncercări la erori',
+      'Export în Excel, Google Sheets sau prin API',
+      'Notificări în Telegram despre schimbările bruște de preț',
+    ],
+    audience: ['Magazine online și distribuitori', 'Vânzători pe marketplace-uri', 'Producători care controlează prețul recomandat', 'Analiști și marketeri'],
+    seoTitle: 'Dezvoltare parser și serviciu de monitorizare a prețurilor concurenților',
+    seoDescription: 'Parser de prețuri și monitorizarea concurenților: site-uri și marketplace-uri după program, potrivire cu catalogul, export în tabele și notificări în Telegram.',
+    keywords: ['parser prețuri', 'monitorizare prețuri concurenți', 'dezvoltare parser', 'parsare site-uri la comandă', 'parsare marketplace', 'control preț recomandat'],
+  },
+  'inventory-management': {
+    intro: [
+      'Cât timp depozitul e ținut în tabele, stocurile nu corespund realității, marfa se pierde, iar pregătirea comenzilor depinde de memoria unui anumit gestionar. Un sistem mic de evidență, cu ecrane clare, face ordine fără o implementare de luni de zile a unui ERP greu.',
+      'Cererile „evidența depozitului”, „sistem de comenzi pentru producție”, „aplicație pentru gestionar cu scaner” apar regulat pe platformele de freelancing. Sistemul se face pentru operațiunile dumneavoastră și, la nevoie, schimbă date cu 1C și cu site-ul.',
+    ],
+    features: [
+      'Intrări, ieșiri, transferuri și inventariere',
+      'Scanarea codurilor de bare și QR de pe telefon sau terminal',
+      'Stocuri pe depozite, celule și loturi',
+      'Pregătirea și expedierea comenzilor cu statusuri',
+      'Stocuri minime și cereri automate către furnizori',
+      'Rapoarte de mișcare și schimb de date cu 1C, site-ul și marketplace-urile',
+    ],
+    audience: ['Depozite mici și fulfillment', 'Magazine online și vânzători', 'Producție și ateliere', 'Comerț angro'],
+    seoTitle: 'Dezvoltare sistem de evidență a stocurilor și gestionare a comenzilor',
+    seoDescription: 'Sistem de evidență a stocurilor la comandă: intrări și ieșiri, coduri de bare de pe telefon, stocuri pe depozite, pregătirea comenzilor, integrare cu 1C.',
+    keywords: ['sistem de evidență a stocurilor', 'program gestiune depozit', 'WMS la comandă', 'evidența mărfurilor', 'gestionarea comenzilor', 'evidență stocuri cu coduri de bare'],
+  },
+  'business-dashboard': {
+    intro: [
+      'Conducătorul așteaptă în fiecare săptămână rapoarte pe care angajații le adună manual din CRM, 1C, cabinetele de reclamă și tabele. Până e gata raportul, datele sunt deja vechi, iar combinarea durează ore.',
+      'Automatizarea rapoartelor și dashboard-urile sunt una dintre cele mai frecvente sarcini în afacerile mici din toată lumea. Conectăm sursele dumneavoastră, calculăm metricile după regulile dumneavoastră și le arătăm unde e comod: într-un dashboard web, într-un tabel sau în Telegram.',
+    ],
+    features: [
+      'Colectarea datelor din CRM, 1C, reclamă, marketplace-uri și tabele',
+      'Vânzări, încasări, marjă, flux de numerar și plan-realizat',
+      'Metrici pe manageri, canale și filiale',
+      'Dashboard în browser și pe telefon',
+      'Rezumat zilnic și săptămânal în Telegram sau pe email',
+      'Alerte când un indicator iese din limite',
+    ],
+    audience: ['Proprietari și conducători de afaceri mici', 'Directori comerciali', 'Rețele și companii cu filiale', 'Agenții cu rapoarte pentru clienți'],
+    seoTitle: 'Dezvoltare dashboard pentru manager și automatizarea rapoartelor',
+    seoDescription: 'Dashboard cu indicatorii cheie ai afacerii: date din CRM, 1C, reclamă și marketplace-uri, plan-realizat, rezumate în Telegram și alerte. Fără rapoarte manuale.',
+    keywords: ['dashboard manager', 'automatizarea rapoartelor', 'BI pentru afaceri mici', 'raportare managerială', 'dezvoltare dashboard', 'analiza vânzărilor'],
+  },
+};

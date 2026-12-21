@@ -1,12 +1,17 @@
 import { Locale } from '../interfaces/locale';
 
-// Russian lives at the site root, English under /en — every public page exists at both
-// addresses (see app.routes.ts), so search engines index each language separately.
+// Russian lives at the site root, English under /en, Romanian under /ro (see app.routes.ts), so
+// search engines index each language separately. The blog and case studies exist in ru/en only.
 export const DEFAULT_LOCALE: Locale = 'ru';
 
-/** URL prefix for a locale: '' for Russian, '/en' for English. */
+/** URL prefix for a locale: '' for Russian, '/en' for English, '/ro' for Romanian. */
 export function localePrefix(locale: Locale): string {
-  return locale === 'en' ? '/en' : '';
+  return locale === 'ru' ? '' : '/' + locale;
+}
+
+/** Paths with no Romanian version (blog, case studies). */
+export function hasRomanian(path: string): boolean {
+  return !(path === '/blog' || path.startsWith('/blog/') || path.startsWith('/projects/'));
 }
 
 /** Locale-independent path ('/services/x') → that page's address in `locale` ('/en/services/x'). */
@@ -19,6 +24,9 @@ export function localizePath(path: string, locale: Locale): string {
 /** A router URL in either locale → its locale-independent path, without query or fragment. */
 export function stripLocale(url: string): string {
   const path = url.split(/[?#]/)[0] || '/';
-  if (path === '/en' || path === '/en/') return '/';
-  return path.startsWith('/en/') ? path.slice(3) : path;
+  for (const prefix of ['/en', '/ro']) {
+    if (path === prefix || path === prefix + '/') return '/';
+    if (path.startsWith(prefix + '/')) return path.slice(prefix.length);
+  }
+  return path;
 }

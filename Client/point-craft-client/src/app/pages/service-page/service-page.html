@@ -104,7 +104,7 @@
               <div class="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
                 @for (project of d.relatedProjects; track project.id) {
                   <a
-                    [routerLink]="prefix() + '/projects/' + project.slug"
+                    [routerLink]="contentPrefix() + '/projects/' + project.slug"
                     class="group rounded-2xl border border-border bg-surface p-5 transition hover:-translate-y-0.5
                            hover:border-accent-500/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500"
                   >

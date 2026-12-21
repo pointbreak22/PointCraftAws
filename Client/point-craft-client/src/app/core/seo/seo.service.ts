@@ -1,8 +1,8 @@
 import { DOCUMENT } from '@angular/common';
 import { Injectable, inject } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
-import { Locale } from '../../interfaces/locale';
-import { localizePath } from '../../shared/locale-path';
+import { Locale, contentLocale } from '../../interfaces/locale';
+import { localizePath, hasRomanian } from '../../shared/locale-path';
 import { LocaleStore } from '../../stores/locale.store';
 import {
   CONTACT_LINKS,
@@ -35,8 +35,8 @@ export interface SeoData {
   image?: { url: string; width: number; height: number; alt: string };
 }
 
-const OG_LOCALE: Record<Locale, string> = { ru: 'ru_RU', en: 'en_US' };
-const LOCALES: Locale[] = ['ru', 'en'];
+const OG_LOCALE: Record<Locale, string> = { ru: 'ru_RU', en: 'en_US', ro: 'ro_MD' };
+const LOCALES: Locale[] = ['ru', 'en', 'ro'];
 
 // Per-page <head>: title, description, canonical, hreflang alternates, Open Graph/Twitter and a
 // single JSON-LD @graph. Works the same under SSR and in the browser — it only touches the
@@ -52,7 +52,7 @@ export class SeoService {
     const locale = this.localeStore.locale();
     const url = SITE_URL + localizePath(data.path, locale);
     const isDesign = data.section === 'design';
-    const ogImage = data.image?.url ?? (isDesign ? OG_IMAGE_DESIGN : OG_IMAGE)[locale];
+    const ogImage = data.image?.url ?? (isDesign ? OG_IMAGE_DESIGN : OG_IMAGE)[contentLocale(locale)];
     const ogImageSize = data.image ?? OG_IMAGE_SIZE;
 
     this.title.setTitle(data.title);
@@ -71,7 +71,11 @@ export class SeoService {
     this.meta.updateTag({ property: 'og:image:height', content: String(ogImageSize.height) });
     this.meta.updateTag({ property: 'og:image:alt', content: data.image?.alt ?? `${SITE_NAME} — ${isDesign ? this.localeStore.t().design.footerTagline : this.localeStore.t().seo.organizationDescription}` });
     this.meta.updateTag({ property: 'og:locale', content: OG_LOCALE[locale] });
-    this.meta.updateTag({ property: 'og:locale:alternate', content: OG_LOCALE[locale === 'ru' ? 'en' : 'ru'] });
+    const locales = hasRomanian(data.path) ? LOCALES : LOCALES.filter((l) => l !== 'ro');
+    for (const tag of this.meta.getTags("property='og:locale:alternate'")) this.meta.removeTagElement(tag);
+    for (const alternate of locales.filter((l) => l !== locale)) {
+      this.meta.addTag({ property: 'og:locale:alternate', content: OG_LOCALE[alternate] });
+    }
     this.meta.updateTag({ name: 'twitter:card', content: 'summary_large_image' });
     this.meta.updateTag({ name: 'twitter:title', content: data.title });
     this.meta.updateTag({ name: 'twitter:description', content: data.description });
@@ -79,7 +83,8 @@ export class SeoService {
 
     this.setLink('canonical', null, data.noindex ? null : url);
     for (const alternate of LOCALES) {
-      this.setLink('alternate', alternate, data.noindex ? null : SITE_URL + localizePath(data.path, alternate));
+      const exists = locales.includes(alternate);
+      this.setLink('alternate', alternate, data.noindex || !exists ? null : SITE_URL + localizePath(data.path, alternate));
     }
     this.setLink('alternate', 'x-default', data.noindex ? null : SITE_URL + localizePath(data.path, 'ru'));
 
@@ -105,10 +110,10 @@ export class SeoService {
         '@type': 'ContactPoint',
         telephone: CONTACT_PHONE,
         contactType: 'customer service',
-        availableLanguage: ['ru', 'en'],
+        availableLanguage: ['ru', 'en', 'ro'],
       },
       areaServed: 'Worldwide',
-      availableLanguage: ['ru', 'en'],
+      availableLanguage: ['ru', 'en', 'ro'],
       knowsAbout: [
         'Web design', 'UI/UX design', 'Logo design', 'Brand identity', 'Graphic design', 'Presentation design', 'Packaging design',
         'Web development', 'SaaS', 'Marketplaces', 'E-commerce', 'Real-time applications', 'SignalR', 'WebRTC',

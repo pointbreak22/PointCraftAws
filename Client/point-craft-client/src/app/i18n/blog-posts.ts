@@ -1,4 +1,4 @@
-import { Locale } from '../interfaces/locale';
+import { ContentLocale } from '../interfaces/locale';
 
 /** What the blog index, the footer and the "other articles" list need — kept small. */
 export interface BlogPostText {
@@ -20,7 +20,7 @@ export interface BlogPost {
   services: string[];
   /** Slugs of /ideas/:slug pages the article leads to. */
   ideas: string[];
-  text: Record<Locale, BlogPostText>;
+  text: Record<ContentLocale, BlogPostText>;
 }
 
 // Blog (/blog, /blog/:slug): articles that answer what clients type into Google and Yandex before

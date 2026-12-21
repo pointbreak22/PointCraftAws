@@ -1,4 +1,5 @@
-import { Locale } from '../interfaces/locale';
+import { ContentLocale, Locale, withRomanian } from '../interfaces/locale';
+import { DESIGN_SERVICE_DETAILS_RO } from './ro/design-service-details.ro';
 
 /** Long texts of a design service page (see design-services.ts), imported only by the lazy DesignServicePage. */
 export interface DesignServiceDetails {
@@ -14,7 +15,7 @@ export interface DesignServiceDetails {
 }
 
 // Rule for these texts: no fixed timelines or prices — everything depends on the brief.
-export const DESIGN_SERVICE_DETAILS: Record<string, Record<Locale, DesignServiceDetails>> = {
+const BASE_DESIGN_SERVICE_DETAILS: Record<string, Record<ContentLocale, DesignServiceDetails>> = {
   'web-design': {
     ru: {
       body: [
@@ -208,3 +209,7 @@ export const DESIGN_SERVICE_DETAILS: Record<string, Record<Locale, DesignService
     },
   },
 };
+
+export const DESIGN_SERVICE_DETAILS: Record<string, Record<Locale, DesignServiceDetails>> = Object.fromEntries(
+  Object.entries(BASE_DESIGN_SERVICE_DETAILS).map(([slug, details]) => [slug, withRomanian(details, DESIGN_SERVICE_DETAILS_RO[slug])]),
+);

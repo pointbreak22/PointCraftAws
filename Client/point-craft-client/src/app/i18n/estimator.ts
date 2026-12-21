@@ -29,32 +29,32 @@ export interface EstimatorSize {
 }
 
 export const ESTIMATOR_PROJECTS: EstimatorProject[] = [
-  { id: 'web-service', from: 1200, weeks: 3, includes: ['admin'], text: { ru: 'Веб-сервис или личный кабинет', en: 'Web service or client portal' } },
-  { id: 'saas', from: 1800, weeks: 4, includes: ['admin', 'payments', 'seo'], text: { ru: 'SaaS с подписками', en: 'SaaS with subscriptions' } },
-  { id: 'store', from: 1500, weeks: 4, includes: ['admin', 'payments', 'seo'], text: { ru: 'Интернет-магазин или маркетплейс', en: 'Online store or marketplace' } },
-  { id: 'tg-bot', from: 450, weeks: 1, includes: [], text: { ru: 'Telegram-бот', en: 'Telegram bot' } },
-  { id: 'mini-app', from: 1050, weeks: 2, includes: ['telegram'], text: { ru: 'Telegram Mini App', en: 'Telegram Mini App' } },
-  { id: 'parser', from: 300, weeks: 1, includes: ['parser'], text: { ru: 'Парсер цен и данных', en: 'Price & data scraper' } },
-  { id: 'ai', from: 900, weeks: 2, includes: ['ai'], text: { ru: 'ИИ-ассистент по вашим данным', en: 'AI assistant over your data' } },
-  { id: 'desktop', from: 1100, weeks: 3, includes: [], text: { ru: 'Десктоп-приложение', en: 'Desktop app' } },
+  { id: 'web-service', from: 1200, weeks: 3, includes: ['admin'], text: { ru: 'Веб-сервис или личный кабинет', en: 'Web service or client portal', ro: 'Serviciu web sau cabinet personal' } },
+  { id: 'saas', from: 1800, weeks: 4, includes: ['admin', 'payments', 'seo'], text: { ru: 'SaaS с подписками', en: 'SaaS with subscriptions', ro: 'SaaS cu abonamente' } },
+  { id: 'store', from: 1500, weeks: 4, includes: ['admin', 'payments', 'seo'], text: { ru: 'Интернет-магазин или маркетплейс', en: 'Online store or marketplace', ro: 'Magazin online sau marketplace' } },
+  { id: 'tg-bot', from: 450, weeks: 1, includes: [], text: { ru: 'Telegram-бот', en: 'Telegram bot', ro: 'Bot Telegram' } },
+  { id: 'mini-app', from: 1050, weeks: 2, includes: ['telegram'], text: { ru: 'Telegram Mini App', en: 'Telegram Mini App', ro: 'Telegram Mini App' } },
+  { id: 'parser', from: 300, weeks: 1, includes: ['parser'], text: { ru: 'Парсер цен и данных', en: 'Price & data scraper', ro: 'Parser de prețuri și date' } },
+  { id: 'ai', from: 900, weeks: 2, includes: ['ai'], text: { ru: 'ИИ-ассистент по вашим данным', en: 'AI assistant over your data', ro: 'Asistent AI pe datele dumneavoastră' } },
+  { id: 'desktop', from: 1100, weeks: 3, includes: [], text: { ru: 'Десктоп-приложение', en: 'Desktop app', ro: 'Aplicație desktop' } },
 ];
 
 export const ESTIMATOR_ADDONS: EstimatorAddon[] = [
-  { id: 'admin', price: 250, weeks: 0.5, text: { ru: 'Админ-панель', en: 'Admin panel' } },
-  { id: 'payments', price: 250, weeks: 0.5, text: { ru: 'Онлайн-оплата', en: 'Online payments' } },
-  { id: 'seo', price: 200, weeks: 0.5, text: { ru: 'SEO-оптимизация', en: 'SEO optimisation' } },
-  { id: 'telegram', price: 200, weeks: 0.5, text: { ru: 'Telegram-бот или уведомления', en: 'Telegram bot or alerts' } },
-  { id: 'parser', price: 250, weeks: 0.5, text: { ru: 'Парсер данных', en: 'Data scraper' } },
-  { id: 'integration', price: 350, weeks: 1, text: { ru: 'Интеграция с 1С, CRM или API', en: '1C, CRM or API integration' } },
-  { id: 'ai', price: 300, weeks: 0.5, text: { ru: 'ИИ по API', en: 'AI via API' } },
-  { id: 'language', price: 150, weeks: 0.5, text: { ru: 'Второй язык', en: 'Second language' } },
-  { id: 'design', price: 300, weeks: 1, text: { ru: 'Дизайн в Figma', en: 'Figma design' } },
+  { id: 'admin', price: 250, weeks: 0.5, text: { ru: 'Админ-панель', en: 'Admin panel', ro: 'Panou de administrare' } },
+  { id: 'payments', price: 250, weeks: 0.5, text: { ru: 'Онлайн-оплата', en: 'Online payments', ro: 'Plăți online' } },
+  { id: 'seo', price: 200, weeks: 0.5, text: { ru: 'SEO-оптимизация', en: 'SEO optimisation', ro: 'Optimizare SEO' } },
+  { id: 'telegram', price: 200, weeks: 0.5, text: { ru: 'Telegram-бот или уведомления', en: 'Telegram bot or alerts', ro: 'Bot Telegram sau notificări' } },
+  { id: 'parser', price: 250, weeks: 0.5, text: { ru: 'Парсер данных', en: 'Data scraper', ro: 'Parser de date' } },
+  { id: 'integration', price: 350, weeks: 1, text: { ru: 'Интеграция с 1С, CRM или API', en: '1C, CRM or API integration', ro: 'Integrare cu 1C, CRM sau API' } },
+  { id: 'ai', price: 300, weeks: 0.5, text: { ru: 'ИИ по API', en: 'AI via API', ro: 'AI prin API' } },
+  { id: 'language', price: 150, weeks: 0.5, text: { ru: 'Второй язык', en: 'Second language', ro: 'A doua limbă' } },
+  { id: 'design', price: 300, weeks: 1, text: { ru: 'Дизайн в Figma', en: 'Figma design', ro: 'Design în Figma' } },
 ];
 
 export const ESTIMATOR_SIZES: EstimatorSize[] = [
-  { id: 'small', factor: 1, text: { ru: { title: 'Базовый', hint: 'Главный сценарий, до ~10 экранов' }, en: { title: 'Basic', hint: 'Core flow, up to ~10 screens' } } },
-  { id: 'medium', factor: 1.5, text: { ru: { title: 'Средний', hint: 'Несколько ролей, 10–25 экранов' }, en: { title: 'Medium', hint: 'Several roles, 10–25 screens' } } },
-  { id: 'large', factor: 2.2, text: { ru: { title: 'Крупный', hint: 'Много ролей и сценариев, 25+ экранов' }, en: { title: 'Large', hint: 'Many roles and flows, 25+ screens' } } },
+  { id: 'small', factor: 1, text: { ru: { title: 'Базовый', hint: 'Главный сценарий, до ~10 экранов' }, en: { title: 'Basic', hint: 'Core flow, up to ~10 screens' }, ro: { title: 'De bază', hint: 'Scenariul principal, până la ~10 ecrane' } } },
+  { id: 'medium', factor: 1.5, text: { ru: { title: 'Средний', hint: 'Несколько ролей, 10–25 экранов' }, en: { title: 'Medium', hint: 'Several roles, 10–25 screens' }, ro: { title: 'Mediu', hint: 'Mai multe roluri, 10–25 de ecrane' } } },
+  { id: 'large', factor: 2.2, text: { ru: { title: 'Крупный', hint: 'Много ролей и сценариев, 25+ экранов' }, en: { title: 'Large', hint: 'Many roles and flows, 25+ screens' }, ro: { title: 'Mare', hint: 'Multe roluri și scenarii, 25+ ecrane' } } },
 ];
 
 export const ESTIMATOR_TEXT: Record<
@@ -110,5 +110,22 @@ export const ESTIMATOR_TEXT: Record<
     messageAddons: 'Extras',
     messageSize: 'Scope',
     messageEstimate: 'Estimate',
+  },
+  ro: {
+    heading: 'Calculează proiectul',
+    subheading: 'Alegeți tipul proiectului și funcțiile necesare — calculatorul arată bugetul și termenul aproximativ.',
+    stepType: '1. Ce trebuie făcut',
+    stepAddons: '2. Suplimentar',
+    stepSize: '3. Volum',
+    included: 'inclus',
+    result: 'Buget aproximativ',
+    term: 'Termen',
+    weeks: (from, to) => (from === to ? `~${from} săpt.` : `${from}–${to} săpt.`),
+    disclaimer: 'Este un reper, nu o ofertă: prețul exact și termenele le fixez după brief.',
+    send: 'Trimite pentru estimare',
+    messageIntro: 'Calcul din calculator',
+    messageAddons: 'Suplimentar',
+    messageSize: 'Volum',
+    messageEstimate: 'Reper',
   },
 };

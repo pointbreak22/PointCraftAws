@@ -1,4 +1,4 @@
-import { localizePath, stripLocale } from './locale-path';
+import { hasRomanian, localizePath, stripLocale } from './locale-path';
 import { splitParagraphs } from './paragraphs';
 
 describe('localizePath', () => {
@@ -10,6 +10,23 @@ describe('localizePath', () => {
   it('prefixes English paths with /en', () => {
     expect(localizePath('/', 'en')).toBe('/en');
     expect(localizePath('/projects/msys-music-workstation', 'en')).toBe('/en/projects/msys-music-workstation');
+  });
+});
+
+describe('Romanian', () => {
+  it('prefixes Romanian paths with /ro and strips them back', () => {
+    expect(localizePath('/', 'ro')).toBe('/ro');
+    expect(localizePath('/prices', 'ro')).toBe('/ro/prices');
+    expect(stripLocale('/ro')).toBe('/');
+    expect(stripLocale('/ro/services/web-services#faq')).toBe('/services/web-services');
+    expect(stripLocale('/robots')).toBe('/robots');
+  });
+
+  it('knows which paths have no Romanian version', () => {
+    expect(hasRomanian('/prices')).toBe(true);
+    expect(hasRomanian('/blog')).toBe(false);
+    expect(hasRomanian('/blog/how-to-build-mvp')).toBe(false);
+    expect(hasRomanian('/projects/docmind-rag-assistant')).toBe(false);
   });
 });
 

@@ -11,6 +11,7 @@ import { CASE_COVER_SIZE, CASE_MEDIA, caseOgImageUrl, caseShotUrl } from '../../
 import { localizePath } from '../../shared/locale-path';
 import { splitParagraphs } from '../../shared/paragraphs';
 import { ContentStore } from '../../stores/content.store';
+import { contentLocale } from '../../interfaces/locale';
 import { LocaleStore } from '../../stores/locale.store';
 
 // /projects/:slug (and /en/projects/:slug) — the full architecture write-up of one case study.
@@ -36,6 +37,7 @@ export class ProjectPage {
   protected readonly detail = this.contentStore.caseStudyDetail;
   protected readonly paragraphs = computed(() => splitParagraphs(this.detail()?.body ?? ''));
   protected readonly locale = this.localeStore.locale;
+  protected readonly contentLocale = this.localeStore.contentLocale;
   protected readonly media = computed(() => CASE_MEDIA[this.slug()] ?? null);
   protected readonly shotUrl = caseShotUrl;
   protected readonly otherProjects = computed(() =>
@@ -59,7 +61,7 @@ export class ProjectPage {
       const { caseStudy } = detail;
       const locale = this.localeStore.locale();
       const path = `/projects/${caseStudy.slug}`;
-      const pageSeo = projectPageSeo(caseStudy.slug, locale);
+      const pageSeo = projectPageSeo(caseStudy.slug, contentLocale(locale));
       const media = CASE_MEDIA[caseStudy.slug];
       const coverUrl = media ? SITE_URL + caseOgImageUrl(caseStudy.slug) : null;
       this.seo.update({
@@ -69,7 +71,7 @@ export class ProjectPage {
         path,
         type: 'article',
         ...(media && coverUrl
-          ? { image: { url: coverUrl, ...CASE_COVER_SIZE, alt: media.coverAlt[locale] } }
+          ? { image: { url: coverUrl, ...CASE_COVER_SIZE, alt: media.coverAlt[contentLocale(locale)] } }
           : {}),
         jsonLd: [
           {

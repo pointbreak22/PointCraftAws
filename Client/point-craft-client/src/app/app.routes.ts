@@ -19,6 +19,12 @@ const publicPages: Routes = [
   { path: '**', loadComponent: () => import('./pages/not-found/not-found').then((m) => m.NotFound) },
 ];
 
+// Romanian (/ro) has the main pages only; the blog and case studies stay ru/en, so those paths
+// fall through to NotFound here and the Romanian pages link to the English ones instead.
+const romanianPages: Routes = publicPages.filter(
+  (route) => !['projects/:slug', 'blog', 'blog/:slug'].includes(route.path ?? ''),
+);
+
 export const routes: Routes = [
   { path: 'login', loadComponent: () => import('./pages/login/login').then((m) => m.Login) },
   {
@@ -36,6 +42,7 @@ export const routes: Routes = [
     ],
   },
   { path: 'en', canActivate: [localeGuard('en')], children: publicPages },
+  { path: 'ro', canActivate: [localeGuard('ro')], children: romanianPages },
   // Unknown URLs fall through to publicPages' '**' (NotFound, HTTP 404) in the matching locale.
   { path: '', canActivate: [localeGuard('ru')], children: publicPages },
 ];

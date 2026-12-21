@@ -1,4 +1,5 @@
-import { Locale } from '../interfaces/locale';
+import { ContentLocale, Locale, withRomanian } from '../interfaces/locale';
+import { PRICE_BADGES_RO, PRICE_GROUPS_RO, PRICE_ITEMS_RO, PRICES_TEXT_RO } from './ro/prices.ro';
 
 // /prices (and /en/prices) — the public price list. Static content, not CMS.
 //
@@ -31,7 +32,13 @@ export interface PriceGroup {
   items: PriceItem[];
 }
 
-export const PRICE_GROUPS: PriceGroup[] = [
+type BaseItem = Omit<PriceItem, 'badges' | 'text'> & {
+  badges?: Record<ContentLocale, string[]>;
+  text: Record<ContentLocale, PriceItem['text']['ru']>;
+};
+type BaseGroup = Omit<PriceGroup, 'text' | 'items'> & { text: Record<ContentLocale, PriceGroup['text']['ru']>; items: BaseItem[] };
+
+const BASE_PRICE_GROUPS: BaseGroup[] = [
   {
     id: 'development',
     icon: 'code',
@@ -500,6 +507,16 @@ export const PRICE_GROUPS: PriceGroup[] = [
   },
 ];
 
+export const PRICE_GROUPS: PriceGroup[] = BASE_PRICE_GROUPS.map((group) => ({
+  ...group,
+  text: withRomanian(group.text, PRICE_GROUPS_RO[group.id]),
+  items: group.items.map((item) => ({
+    ...item,
+    badges: item.badges && withRomanian(item.badges, PRICE_BADGES_RO[item.id]),
+    text: withRomanian(item.text, PRICE_ITEMS_RO[item.id]),
+  })),
+}));
+
 export const PRICES_TEXT: Record<
   Locale,
   {
@@ -636,6 +653,7 @@ export const PRICES_TEXT: Record<
     ctaText: 'Describe the task and I’ll reply with a price and timeline within a day.',
     ctaButton: 'Discuss your project',
   },
+  ro: PRICES_TEXT_RO,
 };
 
 /** Lowest "from" price among price-list items that link to this service page, if any. */
