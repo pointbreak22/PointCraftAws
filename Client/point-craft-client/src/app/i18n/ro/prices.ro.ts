@@ -1,7 +1,7 @@
 // Romanian texts for the price list (i18n/prices.ts), keyed by group and item id.
 
 export const PRICE_GROUPS_RO: Record<string, { title: string; note: string }> = {
-  development: { title: 'Dezvoltare la comandă', note: 'Cod propriu, fără limitele constructorilor: .NET, Angular, Python, PostgreSQL.' },
+  development: { title: 'Dezvoltare la comandă', note: 'Cod propriu pe .NET, Angular, Python și PostgreSQL sau un site rapid pe WordPress și Tilda.' },
   automation: { title: 'Boți, parsare și automatizare', note: 'Preiau rutina: colectează date, răspund clienților, conectează serviciile dumneavoastră.' },
   ai: { title: 'Integrare AI', note: 'Modele de limbaj în produsul dumneavoastră: în cloud (Claude, OpenAI, Gemini) sau locale, pe serverul dumneavoastră.' },
   ops: { title: 'SEO, DevOps și suport', note: 'Pentru site-uri și servicii care funcționează deja.' },
@@ -9,9 +9,24 @@ export const PRICE_GROUPS_RO: Record<string, { title: string; note: string }> = 
 };
 
 export const PRICE_ITEMS_RO: Record<string, { title: string; includes: string; term: string }> = {
+  landing: {
+    title: 'Landing page la cheie',
+    includes: 'Site cu o singură pagină pentru un produs sau serviciu: design, implementare, formular de contact cu notificări în Telegram sau pe e-mail, adaptare pentru telefoane, SEO de bază și lansare pe domeniu.',
+    term: 'de la 1 săptămână',
+  },
   'corporate-site': {
     title: 'Site de prezentare pentru companie',
     includes: 'Site cu mai multe pagini pentru companie: servicii, studii de caz, blog sau noutăți, formulare de contact, mai multe limbi, panou de administrare pentru texte și noutăți, SEO de bază și lansare pe serverul dumneavoastră. Fără înregistrarea utilizatorilor și cabinete personale.',
+    term: 'de la 2 săptămâni',
+  },
+  'wordpress-tilda': {
+    title: 'Site pe WordPress sau Tilda',
+    includes: 'Site pe o platformă gata făcută, cu temă sau implementare proprie: pagini, formulare, adaptare pentru telefoane, SEO de bază. Textele, fotografiile și noutățile le editați singuri în panoul de administrare, fără programator.',
+    term: 'de la 1 săptămână',
+  },
+  redesign: {
+    title: 'Redesign de site',
+    includes: 'Design și implementare noi, moderne, pentru site-ul dumneavoastră: analizăm ce îi încurcă pe clienți, refacem structura și ecranele, adaptăm pentru telefoane și mutăm conținutul fără a pierde pozițiile în căutare.',
     term: 'de la 2 săptămâni',
   },
   'web-services': {
@@ -37,6 +52,11 @@ export const PRICE_ITEMS_RO: Record<string, { title: string; includes: string; t
     title: 'Telegram Mini App',
     includes: 'Aplicație web în Telegram: catalog, coș, programări sau cabinet, autentificare fără înregistrare, plăți, bot inclus.',
     term: 'de la 2 săptămâni',
+  },
+  'mobile-app': {
+    title: 'Aplicație mobilă (iOS și Android)',
+    includes: 'O singură aplicație React Native pentru iOS și Android: autentificare și profil, notificări push, conectare la API-ul sau backend-ul dumneavoastră, publicare în Google Play și App Store. Dezvoltare nativă în Kotlin — la cerere.',
+    term: 'de la 4 săptămâni',
   },
   parsing: { title: 'Parser de prețuri și date', includes: 'Colectare de pe site-uri și marketplace-uri, export în Excel / Google Sheets / 1C / Bitrix, după program.', term: 'de la 3 zile' },
   'ai-api': {
@@ -79,7 +99,10 @@ export const PRICE_ITEMS_RO: Record<string, { title: string; includes: string; t
 };
 
 export const PRICE_BADGES_RO: Record<string, string[]> = {
+  landing: ['La cheie', 'Adaptiv', 'SEO'],
+  'wordpress-tilda': ['WordPress', 'Tilda', 'Cu panou de administrare'],
   'corporate-site': ['La cheie', 'Cu panou de administrare', 'SEO'],
+  'mobile-app': ['iOS și Android', 'Publicare în magazine'],
   'web-services': ['La cheie', 'Cu panou de administrare', 'Lansare pe server'],
   saas: ['La cheie', 'Cu panou de administrare', 'Abonamente și plăți', 'SEO'],
   marketplaces: ['La cheie', 'Cu panou de administrare', 'Sistem de plată', 'SEO'],
