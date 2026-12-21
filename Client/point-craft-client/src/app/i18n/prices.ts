@@ -54,22 +54,6 @@ const BASE_PRICE_GROUPS: BaseGroup[] = [
     },
     items: [
       {
-        id: 'spec',
-        from: 100,
-        text: {
-          ru: {
-            title: 'Техническое задание (ТЗ)',
-            includes: 'Разбор идеи, список функций и ролей, структура экранов, стек и оценка сроков — документ, по которому можно заказывать разработку у любого исполнителя.',
-            term: 'от 2 дней',
-          },
-          en: {
-            title: 'Technical specification',
-            includes: 'Idea breakdown, features and roles, screen map, stack and time estimate — a document any developer can build from.',
-            term: 'from 2 days',
-          },
-        },
-      },
-      {
         id: 'web-services',
         from: 1200,
         href: '/services/web-services',

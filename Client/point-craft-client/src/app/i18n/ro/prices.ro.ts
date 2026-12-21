@@ -9,11 +9,6 @@ export const PRICE_GROUPS_RO: Record<string, { title: string; note: string }> = 
 };
 
 export const PRICE_ITEMS_RO: Record<string, { title: string; includes: string; term: string }> = {
-  spec: {
-    title: 'Caiet de sarcini',
-    includes: 'Analiza ideii, lista funcțiilor și rolurilor, structura ecranelor, stack-ul și estimarea termenelor — un document după care puteți comanda dezvoltarea la orice furnizor.',
-    term: 'de la 2 zile',
-  },
   'web-services': {
     title: 'Serviciu web sau cabinet personal',
     includes: 'Serviciu la cheie: frontend SPA și backend, roluri și autentificare, panou de administrare pentru date și utilizatori, parser sau bot după caz, lansare pe serverul dumneavoastră și predarea acceselor. Fără sistem de plată și SEO.',

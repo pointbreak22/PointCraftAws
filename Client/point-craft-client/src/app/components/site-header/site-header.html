@@ -10,12 +10,12 @@
              focus-visible:ring-accent-500 focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
     >
       <img ngSrc="logo-96.png" width="96" height="96" priority alt="" class="h-[clamp(20px,6vw,28px)] w-[clamp(20px,6vw,28px)] shrink-0 rounded-md sm:rounded-lg" />
-      <span class="flex items-center gap-[clamp(3px,1vw,6px)] whitespace-nowrap font-display text-[clamp(9.5px,3.2vw,14px)] font-extrabold uppercase leading-none tracking-[0.02em] text-foreground sm:tracking-[0.06em]">
+      <span class="flex items-center gap-[clamp(2px,0.6vw,6px)] whitespace-nowrap font-display text-[clamp(9.5px,3vw,14px)] font-extrabold uppercase leading-none tracking-normal text-foreground md:tracking-[0.03em] lg:tracking-[0.06em]">
           <span>POINTBREAK</span>
           <span class="bg-gradient-to-r from-accent-500 to-accent2-500 bg-clip-text text-transparent">VexForge</span>
           <span
-            class="inline-flex max-[374px]:hidden h-[clamp(13px,3.6vw,16px)] items-center rounded border border-accent-500/45 bg-accent-500/10 px-[clamp(3px,1vw,6px)] font-sans
-                   text-[clamp(7px,2vw,9px)] font-semibold leading-none tracking-[0.12em] text-accent-500 sm:ml-0.5 sm:tracking-[0.18em]"
+            class="inline-flex max-[374px]:hidden h-[clamp(13px,3.6vw,16px)] items-center rounded border border-accent-500/45 bg-accent-500/10 px-[clamp(2px,0.8vw,6px)] font-sans
+                   text-[clamp(7px,2vw,9px)] font-semibold leading-none tracking-[0.08em] text-accent-500 sm:ml-0.5 sm:tracking-[0.18em]"
           >Lab</span>
         </span>
     </a>
@@ -95,7 +95,7 @@
                motion-safe:hover:scale-[1.03] motion-safe:active:scale-[0.98]
                focus-visible:outline-none focus-visible:ring-2
                focus-visible:ring-accent-500 focus-visible:ring-offset-2 focus-visible:ring-offset-surface
-               sm:inline-flex"
+               md:inline-flex"
       >
         {{ isDesign() ? t().design.heroCtaPrimary : t().nav.discussProject }}
       </a>
