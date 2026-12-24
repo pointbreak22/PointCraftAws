@@ -32,6 +32,25 @@ export interface BlogPost {
 // time are "depends on the spec", estimated after a call.
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: 'online-store-subscription-vs-custom',
+    published: '2026-12-24',
+    icon: 'cart',
+    services: ['marketplaces-ecommerce', 'support-maintenance', 'web-services'],
+    ideas: ['1c-crm-integration', 'inventory-management'],
+    text: {
+      ru: {
+        title: 'Интернет-магазин по подписке или на заказ: что выгоднее на 1–3 года',
+        summary:
+          'Готовая платформа с CRM за ежемесячную плату или свой магазин с разовой оплатой разработки: честный расчёт расходов на год, два и три, и кому что подходит.',
+      },
+      en: {
+        title: 'Subscription online store or a custom one: what pays off over 1–3 years',
+        summary:
+          'A ready-made platform with a CRM for a monthly fee, or your own store with a one-time development cost: an honest cost comparison over one, two and three years, and who each fits.',
+      },
+    },
+  },
+  {
     slug: 'competitor-price-parser-bitrix',
     published: '2026-12-21',
     icon: 'cpu',

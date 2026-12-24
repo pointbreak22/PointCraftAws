@@ -23,6 +23,223 @@ export interface BlogPostDetails {
 }
 
 export const BLOG_POST_DETAILS: Record<string, Record<ContentLocale, BlogPostDetails>> = {
+  'online-store-subscription-vs-custom': {
+    ru: {
+      lead:
+        'Короткий ответ: подписка выгоднее, когда нужно запуститься быстро и дёшево, товаров немного, а стандартных функций платформы хватает. Магазин на заказ выгоднее на горизонте от полутора–двух лет и в тех случаях, когда нужны 1С, опт, нестандартная логика или свой дизайн: вы один раз платите за разработку, а сайт и код остаются вашими. Ниже — из чего складываются расходы в обоих вариантах и пример расчёта на три года.',
+      sections: [
+        {
+          heading: 'Что такое магазин по подписке',
+          paragraphs: [
+            'Это готовая платформа: вы платите каждый месяц, а получаете шаблонный магазин, корзину, онлайн-оплату, личный кабинет покупателя и часто встроенную CRM с воронкой заявок. Запуск занимает дни, потому что всё уже сделано — нужно только загрузить товары и настроить оформление.',
+            'В Молдове такие решения «под ключ» с CRM стоят примерно от 1 500 леев в месяц (около 85 $) на базовом тарифе, обычно при оплате за год. Мессенджеры, ИИ-ассистенты, телефония, перенос данных, интеграция с 1С и несколько магазинов, как правило, доступны только на старших тарифах или по отдельному запросу.',
+          ],
+        },
+        {
+          heading: 'Что такое магазин на заказ',
+          paragraphs: [
+            'Это сайт, который разрабатывают под ваш бизнес: дизайн, каталог, оплата, доставка и интеграции делаются так, как нужно вам, а не так, как позволяет платформа. Вы платите за разработку один раз, а дальше — только за хостинг, домен и доработки, когда они нужны.',
+            'Главное отличие — владение. Код и база данных принадлежат вам: сайт можно перенести на другой сервер, отдать другому разработчику или развивать как угодно. Если вы перестанете платить подрядчику, магазин продолжит работать.',
+          ],
+        },
+        {
+          heading: 'Из чего складываются расходы',
+          paragraphs: ['У подписки расходы ровные и бессрочные, у магазина на заказ — большой платёж на старте и небольшие потом:'],
+          list: [
+            'Подписка: ежемесячный тариф, доплата за дополнительных пользователей и функции, переход на старший тариф при росте. Платёж не заканчивается никогда.',
+            'Заказ: разработка (разово), хостинг и домен — обычно 10–20 $ в месяц, доработки по часам, когда они нужны.',
+            'Заказ, по желанию: пакет поддержки — абонентская плата за присмотр за сайтом, обновления, резервные копии и закреплённые часы на правки.',
+          ],
+        },
+        {
+          heading: 'Пример расчёта на 1–3 года',
+          paragraphs: [
+            'Условный пример для небольшого магазина. Подписка: базовый тариф около 85 $ в месяц или около 110 $ на тарифе с мессенджерами. Магазин на заказ: разработка от 1 500 $ (точная цена зависит от ТЗ), хостинг и домен около 15 $ в месяц, поддержка по часам.',
+          ],
+          list: [
+            'За 1 год: подписка — около 1 000–1 300 $, свой магазин — около 1 700 $. Подписка дешевле.',
+            'За 2 года: подписка — около 2 000–2 650 $, свой магазин — около 1 900 $. Примерно поровну.',
+            'За 3 года: подписка — около 3 050–3 950 $, свой магазин — около 2 050 $ плюс доработки, если они были.',
+            'С пакетом поддержки около 60 $ в месяц свой магазин за 3 года обойдётся примерно в 4 200 $ — это уже сопоставимо со старшим тарифом подписки, но с закреплёнными часами на доработки и сайтом в вашей собственности.',
+          ],
+        },
+        {
+          heading: 'Когда выбрать подписку',
+          paragraphs: ['Подписка — хороший выбор, если:'],
+          list: [
+            'Вы только проверяете идею и не готовы вкладывать в разработку.',
+            'Товаров немного, а доставка, оплата и скидки укладываются в стандартные настройки.',
+            'Нужна простая CRM для заявок, и вас устраивает её логика.',
+            'Важен запуск за несколько дней, а внешний вид — вторичен.',
+          ],
+        },
+        {
+          heading: 'Когда выгоднее магазин на заказ',
+          paragraphs: ['Свой магазин окупается, если:'],
+          list: [
+            'Нужна интеграция с 1С, складом, маркетплейсами или своей CRM.',
+            'Есть опт, B2B-цены, личные кабинеты для дилеров или нестандартный расчёт стоимости.',
+            'Нужен свой дизайн, который отличает вас от конкурентов на той же платформе.',
+            'Важно SEO: свой сайт можно настраивать без ограничений шаблона.',
+            'Вы планируете работать больше полутора–двух лет и не хотите зависеть от тарифов и правил платформы.',
+          ],
+        },
+        {
+          heading: 'Вопросы, которые стоит задать до выбора',
+          paragraphs: ['Перед тем как подписать договор с платформой или подрядчиком, уточните:'],
+          list: [
+            'Что будет с сайтом и данными, если перестать платить? Можно ли выгрузить товары, клиентов и заказы?',
+            'Какие функции входят в базовый тариф, а за какие придётся доплатить или перейти на старший?',
+            'Можно ли перенести сайт на свой сервер или к другому разработчику?',
+            'Сколько стоит доработка, которой нет в платформе, и возможна ли она вообще?',
+          ],
+        },
+        {
+          heading: 'Итог',
+          paragraphs: [
+            'Подписка — это аренда: дешёвый вход, быстрый старт и постоянный платёж. Магазин на заказ — это покупка: дороже на старте, но через полтора–два года расходы выравниваются, а сайт остаётся вашим и растёт вместе с бизнесом. Если сомневаетесь, напишите нам: разберём ваш случай и посчитаем оба варианта честно, даже если для вас выгоднее окажется подписка.',
+          ],
+        },
+      ],
+      faq: [
+        {
+          question: 'Что будет с магазином на заказ, если не платить за поддержку?',
+          answer: 'Он продолжит работать: вы платите только за хостинг и домен. Поддержка нужна, когда требуются правки, обновления или присмотр за сайтом, — по часам или пакетом.',
+        },
+        {
+          question: 'Можно ли начать с подписки, а потом перейти на свой магазин?',
+          answer: 'Да, если платформа позволяет выгрузить товары, клиентов и заказы. Мы переносим эти данные в новый сайт и настраиваем редиректы, чтобы не потерять позиции в поиске.',
+        },
+        {
+          question: 'Сколько стоит магазин на заказ?',
+          answer: 'Зависит от ТЗ: каталога, оплаты, доставки и интеграций. Ориентиры есть на странице цен, а точную оценку мы даём после короткого созвона.',
+        },
+        {
+          question: 'Есть ли у своего магазина CRM?',
+          answer: 'Можно подключить готовую CRM (amoCRM, Битрикс24 и другие) или сделать простую админку для заказов и заявок под ваш процесс.',
+        },
+      ],
+      seoTitle: 'Интернет-магазин по подписке или на заказ: что выгоднее — расчёт на 3 года',
+      seoDescription:
+        'Магазин на платформе по подписке или разработка на заказ: сравнение расходов на 1–3 года, плюсы и минусы, кому что подходит. Молдова и удалённо.',
+      keywords: [
+        'интернет-магазин по подписке',
+        'магазин по подписке или на заказ',
+        'создание интернет-магазина Молдова',
+        'интернет-магазин под ключ',
+        'интернет-магазин с CRM',
+        'сколько стоит интернет-магазин',
+        'разработка интернет-магазина Кишинёв',
+      ],
+    },
+    en: {
+      lead:
+        'Short answer: a subscription wins when you need to launch fast and cheap, the catalog is small and the platform’s standard features are enough. A custom store pays off over a horizon of a year and a half to two years, and whenever you need accounting integration, wholesale, custom logic or your own design: you pay for development once, and the site and its code stay yours. Below is what each option costs and a three-year example.',
+      sections: [
+        {
+          heading: 'What a subscription store is',
+          paragraphs: [
+            'It is a ready-made platform: you pay every month and get a template store, cart, online payments, customer accounts and often a built-in CRM with a lead pipeline. Launch takes days, because everything already exists — you only upload products and adjust the look.',
+            'In Moldova, turnkey solutions of this kind with a CRM start at about 1,500 MDL a month (around $85) on the basic plan, usually billed yearly. Messengers, AI assistants, telephony, data migration, accounting integration and multiple stores are typically only on higher plans or on request.',
+          ],
+        },
+        {
+          heading: 'What a custom store is',
+          paragraphs: [
+            'It is a site built around your business: design, catalog, payments, delivery and integrations work the way you need, not the way a platform allows. You pay for development once, and after that only for hosting, the domain and changes when you need them.',
+            'The key difference is ownership. The code and the database are yours: the site can move to another server, go to another developer or grow in any direction. If you stop paying the contractor, the store keeps working.',
+          ],
+        },
+        {
+          heading: 'What the costs are made of',
+          paragraphs: ['A subscription costs the same every month, forever; a custom store has one large payment up front and small ones later:'],
+          list: [
+            'Subscription: the monthly plan, extra users and features, and an upgrade as you grow. The payment never ends.',
+            'Custom: development (once), hosting and domain — usually $10–20 a month, and hourly work when you need changes.',
+            'Custom, optional: a support plan — a monthly fee for monitoring, updates, backups and reserved hours for changes.',
+          ],
+        },
+        {
+          heading: 'A 1–3 year example',
+          paragraphs: [
+            'An illustrative example for a small store. Subscription: about $85 a month on the basic plan, or about $110 on a plan with messengers. Custom store: development from $1,500 (the exact price depends on the spec), hosting and domain about $15 a month, support by the hour.',
+          ],
+          list: [
+            'Over 1 year: subscription about $1,000–1,300, custom store about $1,700. The subscription is cheaper.',
+            'Over 2 years: subscription about $2,000–2,650, custom store about $1,900. Roughly even.',
+            'Over 3 years: subscription about $3,050–3,950, custom store about $2,050 plus any changes you ordered.',
+            'With a support plan of about $60 a month, a custom store costs about $4,200 over 3 years — comparable to a higher subscription plan, but with reserved hours for changes and a site you own.',
+          ],
+        },
+        {
+          heading: 'When to choose a subscription',
+          paragraphs: ['A subscription is a good choice if:'],
+          list: [
+            'You are only testing an idea and not ready to invest in development.',
+            'The catalog is small, and delivery, payments and discounts fit the standard settings.',
+            'You need a simple CRM for leads and its logic works for you.',
+            'Launching in a few days matters more than the look.',
+          ],
+        },
+        {
+          heading: 'When a custom store pays off',
+          paragraphs: ['Your own store pays off if:'],
+          list: [
+            'You need integration with accounting, a warehouse, marketplaces or your own CRM.',
+            'You sell wholesale, have B2B prices, dealer accounts or non-standard pricing.',
+            'You want your own design that sets you apart from competitors on the same platform.',
+            'SEO matters: your own site can be tuned without template limits.',
+            'You plan to run the store for more than a year and a half to two years and do not want to depend on a platform’s plans and rules.',
+          ],
+        },
+        {
+          heading: 'Questions to ask before choosing',
+          paragraphs: ['Before signing with a platform or a contractor, ask:'],
+          list: [
+            'What happens to the site and data if I stop paying? Can I export products, customers and orders?',
+            'Which features are in the basic plan, and which cost extra or need a higher plan?',
+            'Can the site move to my own server or to another developer?',
+            'How much does a feature the platform lacks cost, and is it possible at all?',
+          ],
+        },
+        {
+          heading: 'Bottom line',
+          paragraphs: [
+            'A subscription is renting: a cheap entry, a fast start and a payment that never stops. A custom store is buying: more expensive up front, but after a year and a half to two years the costs even out, and the site stays yours and grows with the business. If you are unsure, write to us: we will look at your case and compare both options honestly, even if a subscription turns out better for you.',
+          ],
+        },
+      ],
+      faq: [
+        {
+          question: 'What happens to a custom store if I stop paying for support?',
+          answer: 'It keeps working: you only pay for hosting and the domain. Support is for when you need changes, updates or monitoring — by the hour or as a plan.',
+        },
+        {
+          question: 'Can I start on a subscription and move to my own store later?',
+          answer: 'Yes, if the platform lets you export products, customers and orders. We move that data to the new site and set up redirects so you keep your search rankings.',
+        },
+        {
+          question: 'How much does a custom store cost?',
+          answer: 'It depends on the spec: catalog, payments, delivery and integrations. Our prices page has starting points, and we give an exact estimate after a short call.',
+        },
+        {
+          question: 'Does a custom store come with a CRM?',
+          answer: 'You can connect an existing CRM (HubSpot, amoCRM, Bitrix24 and others) or get a simple admin panel for orders and leads built around your process.',
+        },
+      ],
+      seoTitle: 'Subscription online store vs custom store: which pays off over 3 years',
+      seoDescription:
+        'An online store on a subscription platform or custom development: a 1–3 year cost comparison, pros and cons, and who each option fits.',
+      keywords: [
+        'subscription online store',
+        'subscription vs custom ecommerce',
+        'online store development moldova',
+        'turnkey online store',
+        'online store with crm',
+        'custom online store cost',
+      ],
+    },
+  },
   'competitor-price-parser-bitrix': {
     ru: {
       lead:
