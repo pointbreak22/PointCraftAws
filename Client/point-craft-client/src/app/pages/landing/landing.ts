@@ -10,6 +10,7 @@ import { ServicesGrid } from '../../components/services-grid/services-grid';
 import { SiteFooter } from '../../components/site-footer/site-footer';
 import { SiteHeader } from '../../components/site-header/site-header';
 import { TechStackSection } from '../../components/tech-stack-section/tech-stack-section';
+import { WhyUsSection } from '../../components/why-us-section/why-us-section';
 import { SeoService } from '../../core/seo/seo.service';
 import { BRAND_KEYWORDS, GEO_KEYWORDS, ORGANIZATION_ID, SITE_ALTERNATE_NAMES, SITE_NAME, SITE_URL } from '../../core/seo/site';
 import { RANKED_PROJECT_IDEAS } from '../../i18n/project-ideas';
@@ -23,6 +24,7 @@ import { LocaleStore } from '../../stores/locale.store';
     SiteHeader,
     HeroSection,
     ServicesGrid,
+    WhyUsSection,
     TechStackSection,
     ProcessSection,
     CaseStudiesSection,

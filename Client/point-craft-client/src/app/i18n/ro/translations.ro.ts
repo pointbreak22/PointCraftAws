@@ -51,6 +51,19 @@ export const ro: Translations = {
     heading: 'Tehnologii alese pentru fiabilitate, viteză și SEO',
     subheading: 'Fiecare parte a stack-ului rezolvă o sarcină concretă de business, nu doar una tehnică.',
   },
+  whyUs: {
+    label: 'De ce noi',
+    heading: 'De ce clienții lucrează cu noi',
+    subheading: 'Ce primiți în afară de codul propriu-zis.',
+    items: [
+      { icon: 'check', title: 'Prețul și termenul, cunoscute de la start', text: 'După o evaluare gratuită fixăm prețul și termenul pe etape. Plătiți pe etape, fără surprize la final.' },
+      { icon: 'lock', title: 'Codul și site-ul sunt ale dvs.', text: 'Predăm repository-ul, accesul la server și documentația. Proiectul poate fi continuat de echipa dvs. sau de orice alt contractor.' },
+      { icon: 'package', title: 'Fără abonament obligatoriu', text: 'Site-ul funcționează fără plăți lunare către noi. Plătiți doar hostingul, iar suportul îl luați doar dacă aveți nevoie.' },
+      { icon: 'message', title: 'Direct cu dezvoltatorul', text: 'Fără manageri și fără adaosul unei agenții: vorbiți cu cei care scriu codul și primiți prețul în aceeași zi.' },
+      { icon: 'monitor', title: 'Demo-uri funcționale pe parcurs', text: 'Vă arătăm rezultatul real după fiecare etapă, nu doar la final, ca să puteți corecta direcția la timp.' },
+      { icon: 'wrench', title: '2 săptămâni de corecturi gratuite', text: 'După lansare reparăm gratuit erorile, apoi rămânem în legătură pentru actualizări și funcții noi.' },
+    ],
+  },
   process: {
     heading: 'Un proces de lucru transparent',
     subheading: 'Fiecare etapă se încheie cu un rezultat clar, pe care îl puteți verifica.',

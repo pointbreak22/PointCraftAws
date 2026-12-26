@@ -6,6 +6,13 @@ export interface FaqItem {
   answer: string;
 }
 
+export interface WhyUsItem {
+  /** Symbol id from public/svg/icons.svg. */
+  icon: string;
+  title: string;
+  text: string;
+}
+
 export interface Translations {
   seo: {
     homeTitle: string;
@@ -48,6 +55,13 @@ export interface Translations {
   stack: {
     heading: string;
     subheading: string;
+  };
+  /** «Почему мы» block on the home page (components/why-us-section). */
+  whyUs: {
+    label: string;
+    heading: string;
+    subheading: string;
+    items: WhyUsItem[];
   };
   process: {
     heading: string;
@@ -281,6 +295,19 @@ const en: Translations = {
   stack: {
     heading: 'A stack chosen for reliability, speed, and SEO',
     subheading: 'Every part of the stack solves a specific business problem, not just a technical one.',
+  },
+  whyUs: {
+    label: 'Why us',
+    heading: 'Why clients choose us',
+    subheading: 'What you get besides the code itself.',
+    items: [
+      { icon: 'check', title: 'Price and timeline known upfront', text: 'After a free estimate we fix the price and timeline for each stage. You pay in stages, with no surprises at the end.' },
+      { icon: 'lock', title: 'The code and the site are yours', text: 'We hand over the repository, server access and documentation. Your team or any other contractor can carry on.' },
+      { icon: 'package', title: 'No mandatory subscription', text: 'The site keeps working without monthly payments to us. You pay only for hosting, and support only if you need it.' },
+      { icon: 'message', title: 'Straight to the developer', text: 'No managers and no agency markup: you talk to the people who write the code, and get a price within a day.' },
+      { icon: 'monitor', title: 'Working demos along the way', text: 'You see the real product after every stage, not only at the end, so you can steer it in time.' },
+      { icon: 'wrench', title: '2 weeks of free fixes', text: 'After launch we fix bugs for free, and then stay in touch for updates and new features.' },
+    ],
   },
   process: {
     heading: 'A transparent way of working',
@@ -569,6 +596,19 @@ const ru: Translations = {
   stack: {
     heading: 'Стек, который выбирают ради надёжности, скорости и SEO',
     subheading: 'Каждая часть стека решает конкретную бизнес-задачу — не только техническую.',
+  },
+  whyUs: {
+    label: 'Почему мы',
+    heading: 'Почему с нами удобно работать',
+    subheading: 'Что вы получаете, кроме самого кода.',
+    items: [
+      { icon: 'check', title: 'Цена и сроки известны до старта', text: 'После бесплатной оценки фиксируем цену и сроки по этапам. Оплата по этапам, без сюрпризов в конце.' },
+      { icon: 'lock', title: 'Код и сайт принадлежат вам', text: 'Передаём репозиторий, доступы к серверу и документацию. Продолжить проект сможет ваша команда или любой подрядчик.' },
+      { icon: 'package', title: 'Без обязательной абонентки', text: 'Сайт работает без ежемесячной платы нам. Вы платите только за хостинг, а поддержку берёте, если она нужна.' },
+      { icon: 'message', title: 'Напрямую с разработчиком', text: 'Без менеджеров и наценок агентства: вы общаетесь с теми, кто пишет код, и получаете цену в течение дня.' },
+      { icon: 'monitor', title: 'Рабочие демо по ходу работы', text: 'Показываем живой результат после каждого этапа, а не только в конце, чтобы вовремя поправить курс.' },
+      { icon: 'wrench', title: '2 недели бесплатных правок', text: 'После запуска бесплатно исправляем ошибки, а дальше остаёмся на связи для обновлений и новых функций.' },
+    ],
   },
   process: {
     heading: 'Прозрачный процесс работы',
