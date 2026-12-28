@@ -1,0 +1,29 @@
+/* Cards in one row share row tracks, so titles, prices, descriptions and footers line up
+   across the row however many lines a title or badge list takes. */
+.price-card-slot,
+.price-card {
+  display: grid;
+  grid-row: span 4;
+  grid-template-rows: subgrid;
+}
+
+.price-card-slot {
+  row-gap: 0;
+}
+
+.price-card {
+  row-gap: 0.875rem;
+}
+
+/* Footer (term + «Подробнее») sits at the bottom of the card. */
+.price-card > :last-child {
+  align-self: end;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
