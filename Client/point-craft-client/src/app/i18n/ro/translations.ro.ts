@@ -35,7 +35,7 @@ export const ro: Translations = {
   },
   hero: {
     badge: 'POINTBREAK VexForge Lab · studio de dezvoltare',
-    title: 'Servicii web, marketplace-uri și aplicații desktop construite după procesele dumneavoastră',
+    title: 'Servicii web, marketplace-uri și aplicații desktop pentru sarcinile dumneavoastră',
     subtitle:
       'Am construit cataloage SSR, cabinete SaaS, o aplicație de mesagerie cu apeluri video și programe desktop cu plugin-uri. ' +
       'Fiecare proiect are teste, SEO configurat și cod ușor de dezvoltat mai departe.',
