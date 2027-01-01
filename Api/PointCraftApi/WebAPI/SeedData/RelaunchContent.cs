@@ -22,7 +22,7 @@ public static class RelaunchContent
             SortOrder = 1, Icon = "zap",
             AreaEn = "Frontend", AreaRu = "Frontend",
             Technologies = ["Angular (SSR)", "Next.js (React)", "Nuxt (Vue)", "Tailwind CSS"],
-            BenefitEn = "Server-side rendering out of the box — search engines get fully rendered HTML and index it faster.",
+            BenefitEn = "Server-side rendering out of the box: search engines get fully rendered HTML and index it faster.",
             BenefitRu = "SSR из коробки — поисковики получают готовый HTML и быстрее индексируют сайт.",
         },
         new()
@@ -30,7 +30,7 @@ public static class RelaunchContent
             SortOrder = 2, Icon = "server",
             AreaEn = "Backend", AreaRu = "Backend",
             Technologies = [".NET 10 / ASP.NET Core", "MediatR (CQRS)", "Node.js", "Laravel (PHP)", "Python (Django / Flask)", "Java (Spring Boot)"],
-            BenefitEn = "Business logic split into clear layers — easy to test, extend, and hand over to another team.",
+            BenefitEn = "Business logic split into clear layers: easy to test, extend, and hand over to another team.",
             BenefitRu = "Бизнес-логика разложена по слоям — её легко тестировать, расширять и передавать другой команде.",
         },
         new()
@@ -46,7 +46,7 @@ public static class RelaunchContent
             SortOrder = 4, Icon = "monitor",
             AreaEn = "Desktop", AreaRu = "Desktop",
             Technologies = ["Avalonia", "WPF / WinForms", ".NET MAUI", "Electron / Tauri"],
-            BenefitEn = "One codebase for Windows, macOS, and Linux — or a native Windows app when deep OS integration matters.",
+            BenefitEn = "One codebase for Windows, macOS, and Linux, or a native Windows app when deep OS integration matters.",
             BenefitRu = "Один код для Windows, macOS и Linux — или нативное Windows-приложение, когда нужна глубокая интеграция с ОС.",
         },
         new()
@@ -92,7 +92,7 @@ public static class RelaunchContent
             AudienceEn = "SaaS products, B2B portals, internal company tools",
             AudienceRu = "SaaS-продукты, B2B-порталы, внутренние сервисы компаний",
             BodyEn = """
-                A web service is more than a set of pages: it's the rules your business runs on — who can see what, what happens after a payment, which statuses an order goes through. We start from those rules and only then pick the screens and the technology.
+                A web service is more than a set of pages. It's the rules your business runs on: who can see what, what happens after a payment, which statuses an order goes through. We start from those rules and only then pick the screens and the technology.
 
                 The backend is built on .NET with Clean Architecture and CQRS: every operation is a separate command or query with its own validation and tests, so new features don't break old ones. The frontend is Angular or React with server-side rendering, so public pages are indexed by search engines from day one.
 
@@ -153,7 +153,7 @@ public static class RelaunchContent
             [
                 "Messages, typing indicators, and online presence over SignalR / WebSockets",
                 "1:1 and group audio/video calls on WebRTC",
-                "Outbox pattern and idempotent sending — no lost or duplicated messages",
+                "Outbox pattern and idempotent sending, no lost or duplicated messages",
                 "Horizontal scaling with Redis and Azure SignalR Service",
             ],
             FeaturesRu =
@@ -166,7 +166,7 @@ public static class RelaunchContent
             AudienceEn = "Messengers, support chats, marketplaces, collaborative tools",
             AudienceRu = "Мессенджеры, чаты поддержки, маркетплейсы, сервисы для совместной работы",
             BodyEn = """
-                Real-time features look simple in a demo and break in production: a connection drops, a message is sent twice, a user is online on two devices. We build them on proven patterns — an outbox with a background dispatcher, idempotency keys for every send, presence stored in Redis — so they keep working under real load.
+                Real-time features look simple in a demo and break in production: a connection drops, a message is sent twice, a user is online on two devices. We build them on proven patterns: an outbox with a background dispatcher, idempotency keys for every send, presence stored in Redis, so they keep working under real load.
 
                 We use SignalR for messages, statuses, and notifications, and WebRTC for audio and video calls, with the server handling only signaling. In the cloud the hub scales out through Azure SignalR Service or a Redis backplane.
 
@@ -184,11 +184,11 @@ public static class RelaunchContent
         {
             SortOrder = 4, Slug = "desktop-apps", Icon = "monitor",
             TitleEn = "Desktop apps for Windows, macOS & Linux", TitleRu = "Десктоп-приложения для Windows, macOS и Linux",
-            DescriptionEn = "Desktop software for automation, hardware, audio, and offline work — with a plugin architecture when needed.",
+            DescriptionEn = "Desktop software for automation, hardware, audio, and offline work, with a plugin architecture when needed.",
             DescriptionRu = "Настольные программы для автоматизации, работы с оборудованием, звуком и офлайн-данными — с плагинами, если нужно.",
             FeaturesEn =
             [
-                "Cross-platform UI on Avalonia, Electron, or Tauri — one codebase for every OS",
+                "Cross-platform UI on Avalonia, Electron, or Tauri: one codebase for every OS",
                 "Native Windows apps on WPF / WinForms / .NET MAUI",
                 "Plugin systems, MIDI devices, low-latency audio, local databases",
                 "Auto-updates, installers, and signed builds",
@@ -207,7 +207,7 @@ public static class RelaunchContent
 
                 We build cross-platform apps on Avalonia (.NET) or a web stack in Electron/Tauri, and native Windows apps when deep OS integration matters. The UI is kept separate from the logic (MVP/MVVM), so the logic is covered by tests and the interface can be swapped without a rewrite.
 
-                For extensible products we design plugin architectures: a plugin is built separately against a stable contract, installed from a file, loaded into an isolated context, and works in any project without rebuilding the host — the way VST plugins work in music software.
+                For extensible products we design plugin architectures: a plugin is built separately against a stable contract, installed from a file, loaded into an isolated context, and works in any project without rebuilding the host: the way VST plugins work in music software.
                 """,
             BodyRu = """
                 Не всё должно жить в браузере. Когда программа работает с оборудованием, локальными файлами, звуком или должна работать без интернета, десктоп-приложение быстрее и надёжнее любой веб-страницы.
@@ -240,7 +240,7 @@ public static class RelaunchContent
             AudienceEn = "Price and competitor monitoring, marketing teams, companies with manual routine",
             AudienceRu = "Мониторинг цен и конкурентов, маркетинг, компании с ручной рутиной",
             BodyEn = """
-                If someone on your team spends hours copying data between websites and spreadsheets, that work can be automated. We build services that open pages in a real browser, collect or enter data, and report the result — on a schedule or on demand.
+                If someone on your team spends hours copying data between websites and spreadsheets, that work can be automated. We build services that open pages in a real browser, collect or enter data, and report the result, on a schedule or on demand.
 
                 Each job runs as a background task in a queue: it can be paused, retried after a failure, spread across proxies, and watched live in the dashboard. Settings like pacing and limits are changed in the admin panel without a release.
 
@@ -277,9 +277,9 @@ public static class RelaunchContent
             AudienceEn = "Projects that became hard to change, slow, or depend on one developer",
             AudienceRu = "Проекты, которые стало сложно менять, которые тормозят или держатся на одном разработчике",
             BodyEn = """
-                Rewriting a working project from scratch is risky: the old code holds years of business rules nobody wrote down. So a migration starts with an audit — we extract the domain from the existing code and database, then port it module by module.
+                Rewriting a working project from scratch is risky: the old code holds years of business rules nobody wrote down. So a migration starts with an audit: we extract the domain from the existing code and database, then port it module by module.
 
-                The new version is built on .NET and Angular with Clean Architecture: each module has clear boundaries, commands and queries are covered by unit tests, and the HTTP pipeline is tested against a real PostgreSQL in a container. On the way we fix what the old system lacked — moderation, wallets, real-time notifications, proper access control.
+                The new version is built on .NET and Angular with Clean Architecture: each module has clear boundaries, commands and queries are covered by unit tests, and the HTTP pipeline is tested against a real PostgreSQL in a container. On the way we fix what the old system lacked: moderation, wallets, real-time notifications, proper access control.
 
                 Data moves physically, not by "drop and recreate": users, balances, and history are preserved byte for byte and verified after the switch.
                 """,
@@ -318,7 +318,7 @@ public static class RelaunchContent
 
                 We audit the site the way a search robot sees it, then fix the causes in the code: add server-side rendering or prerendering, set up canonical URLs and hreflang, generate the sitemap from the database, add structured data for the organization, services, products, and FAQ.
 
-                The result is a list of fixes ranked by impact, and — if you want — their implementation, with before/after metrics from PageSpeed and Search Console.
+                The result is a list of fixes ranked by impact, and, if you want, their implementation, with before/after metrics from PageSpeed and Search Console.
                 """,
             BodyRu = """
                 Большинство SEO-проблем современных сайтов — технические: страницы рендерятся только в браузере и поисковый робот видит пустой шаблон, все языки живут на одном адресе, sitemap устарел, страница становится рабочей через четыре секунды.
@@ -332,7 +332,7 @@ public static class RelaunchContent
         {
             SortOrder = 8, Slug = "devops-cloud", Icon = "cloud",
             TitleEn = "DevOps, deployment & cloud", TitleRu = "DevOps, деплой и облако",
-            DescriptionEn = "Docker, CI/CD, and cloud hosting on Azure or AWS — set up so releases are boring.",
+            DescriptionEn = "Docker, CI/CD, and cloud hosting on Azure or AWS: set up so releases are boring.",
             DescriptionRu = "Docker, CI/CD и хостинг в Azure или AWS — настроенные так, чтобы релизы были скучными.",
             FeaturesEn =
             [
@@ -353,7 +353,7 @@ public static class RelaunchContent
             BodyEn = """
                 If a release means someone connects to the server over SSH and runs commands by hand, every release is a risk. We put the project into containers and set up a pipeline: a push to the main branch builds images, runs tests, and updates the server automatically.
 
-                We work with Azure (App Service, Blob Storage, Key Vault, Azure SignalR, Application Insights) and AWS (EC2, S3), and for small projects — a single VM with Docker Compose and Caddy for automatic HTTPS, which keeps hosting costs close to zero.
+                We work with Azure (App Service, Blob Storage, Key Vault, Azure SignalR, Application Insights) and AWS (EC2, S3), and for small projects: a single VM with Docker Compose and Caddy for automatic HTTPS, which keeps hosting costs close to zero.
 
                 Secrets live outside the repository, the database is backed up on a schedule, and errors arrive in Telegram before users notice them.
                 """,
@@ -376,12 +376,12 @@ public static class RelaunchContent
         {
             SortOrder = 1, Slug = MessengerSlug,
             TitleEn = "Real-time messenger with video calls on Azure", TitleRu = "Real-time мессенджер с видеозвонками в Azure",
-            TaskEn = "Build a full messenger: private and group chats, attachments, presence, audio/video calls, and moderation — deployed in the cloud.",
+            TaskEn = "Build a full messenger: private and group chats, attachments, presence, audio/video calls, and moderation, deployed in the cloud.",
             TaskRu = "Сделать полноценный мессенджер: личные и групповые чаты, вложения, онлайн-статусы, аудио- и видеозвонки и модерация — с развёртыванием в облаке.",
             SolutionEn = ".NET 10 with Clean Architecture and CQRS, SignalR for messages and call signaling, WebRTC for calls, an outbox for reliable delivery; Angular 21 client; Azure infrastructure.",
             SolutionRu = ".NET 10 по Clean Architecture и CQRS, SignalR для сообщений и сигнализации звонков, WebRTC для звонков, outbox для надёжной доставки; клиент на Angular 21; инфраструктура в Azure.",
             BodyEn = """
-                The backend is split into Domain, Application, Infrastructure, and WebAPI layers; every operation is a MediatR command or query. Messages go through REST with an idempotency key and are delivered to recipients via SignalR — so a reconnect never loses or duplicates a message. Domain events are written to an outbox table and published by a background dispatcher.
+                The backend is split into Domain, Application, Infrastructure, and WebAPI layers; every operation is a MediatR command or query. Messages go through REST with an idempotency key and are delivered to recipients via SignalR, so a reconnect never loses or duplicates a message. Domain events are written to an outbox table and published by a background dispatcher.
 
                 Presence and group call rooms live in Redis. 1:1 and group calls use WebRTC: the hub only relays signaling, media goes peer-to-peer. In production the hub runs on Azure SignalR Service, so the App Service itself holds no long-lived connections.
 
@@ -415,7 +415,7 @@ public static class RelaunchContent
             BodyEn = """
                 Buyers (SEO specialists) create projects, pick sites from a catalog, and order link placements; sellers (webmasters) accept orders, publish links, and confirm publication. Money is held in an internal wallet and moves to the seller only after confirmation; new sites go through moderation and ownership verification; each order has its own chat, reviews, and ratings.
 
-                Registration and login live in a separate Identity module with its own Domain/Application/Infrastructure projects and its own Postgres schema and migration history — so business data can be wiped or rebuilt without losing accounts. Balance moved out of the user entity into a Wallet aggregate, because money belongs to the marketplace, not to identity.
+                Registration and login live in a separate Identity module with its own Domain/Application/Infrastructure projects and its own Postgres schema and migration history, so business data can be wiped or rebuilt without losing accounts. Balance moved out of the user entity into a Wallet aggregate, because money belongs to the marketplace, not to identity.
 
                 Existing data was migrated physically: tables were moved to the new schema with ALTER TABLE … SET SCHEMA, so every foreign key kept working and 40+ existing users kept their balances to the cent. Command and query handlers are covered by xUnit + Moq tests; the HTTP pipeline is tested with WebApplicationFactory against a real PostgreSQL in Testcontainers.
                 """,
@@ -444,9 +444,9 @@ public static class RelaunchContent
             SolutionEn = "An Avalonia shell that knows only plugin contracts, six instrument plugins built on MVP, its own synthesis core, MIDI and low-latency audio backends, and a collaborative session protocol.",
             SolutionRu = "Оболочка на Avalonia, которая знает только контракты плагинов, шесть плагинов-инструментов на MVP, собственное ядро синтеза, MIDI и аудио-бэкенды с низкой задержкой и протокол совместной сессии.",
             BodyEn = """
-                The system is split into layers: Msys.Core (audio sources, effects, export, MIDI — no UI), Msys.Synth (string modeling, sampler, modular synthesis), Msys.Plugins (plugin contracts and shared parts), Msys.Widgets (shared controls), and Msys.Shell — the Avalonia application with projects, a timeline, and a mixer. The shell knows nothing about specific instruments, only the contracts.
+                The system is split into layers: Msys.Core (audio sources, effects, export, MIDI, no UI), Msys.Synth (string modeling, sampler, modular synthesis), Msys.Plugins (plugin contracts and shared parts), Msys.Widgets (shared controls), and Msys.Shell: the Avalonia application with projects, a timeline, and a mixer. The shell knows nothing about specific instruments, only the contracts.
 
-                Six instruments are separate plugins — guitar, piano, recorder, drum pad, launchpad, and a modular synth that serves as a sound source for the others. Each follows the same MVP structure: the window only assembles views, all logic lives in a session (presenter) covered by tests. Third-party plugins work like VST: built against the contracts, installed from a .dll, loaded into an isolated assembly context, and — in a group session — downloaded from the host if a participant doesn't have one.
+                Six instruments are separate plugins: guitar, piano, recorder, drum pad, launchpad, and a modular synth that serves as a sound source for the others. Each follows the same MVP structure: the window only assembles views, all logic lives in a session (presenter) covered by tests. Third-party plugins work like VST: built against the contracts, installed from a .dll, loaded into an isolated assembly context, and, in a group session, downloaded from the host if a participant doesn't have one.
 
                 The timeline supports pattern blocks with volume and fades, multi-selection, mute/solo, loop regions, and a metronome; the mixer exports to WAV/MP3. In a collaborative session several people edit one project from their own machines and see each other's cursors and selections. Audio runs on WASAPI/WinMM on Windows and PortAudio elsewhere.
                 """,
@@ -477,7 +477,7 @@ public static class RelaunchContent
             BodyEn = """
                 The storefront renders on the server: every category, product, and filter combination has its own URL (filters, sorting, and pagination live in the query string), so any view can be shared and indexed. Sitemap and robots are generated by the app; product pages carry reviews and ratings.
 
-                At checkout, stock is reserved atomically — a conditional UPDATE inside a transaction — so two buyers can't purchase the last pack; cancelling an order returns the stock. Delivery and payment options depend on each other and are validated on both client and server. Order notifications go to Telegram and email through a background queue with retries. The payment gateway sits behind an interface, ready for the region's bank acquiring.
+                At checkout, stock is reserved atomically, a conditional UPDATE inside a transaction, so two buyers can't purchase the last pack; cancelling an order returns the stock. Delivery and payment options depend on each other and are validated on both client and server. Order notifications go to Telegram and email through a background queue with retries. The payment gateway sits behind an interface, ready for the region's bank acquiring.
 
                 Authentication runs on a separate OpenIddict authorization server with Authorization Code + PKCE, roles, and password recovery. The API client on the frontend is generated from OpenAPI (Orval). Handlers are covered by xUnit tests, database tests run against a throwaway PostgreSQL.
                 """,
@@ -506,11 +506,11 @@ public static class RelaunchContent
             SolutionEn = "Playwright workers driven by Hangfire queues on Redis, an OpenIddict identity server, SignalR for live task status, and an Angular control panel.",
             SolutionRu = "Воркеры на Playwright под управлением очередей Hangfire на Redis, сервер авторизации OpenIddict, SignalR для живых статусов задач и панель управления на Angular.",
             BodyEn = """
-                An operator creates a task — which accounts, which scenario, which pace — and the platform splits it into background jobs. Each job opens a real browser through Playwright, signs in with the account's chosen method, performs the scenario, and writes a log entry. Jobs are queued in Hangfire on Redis, so they survive restarts, retry after failures, and can be paused.
+                An operator creates a task (which accounts, which scenario, which pace) and the platform splits it into background jobs. Each job opens a real browser through Playwright, signs in with the account's chosen method, performs the scenario, and writes a log entry. Jobs are queued in Hangfire on Redis, so they survive restarts, retry after failures, and can be paused.
 
                 Accounts, proxies (with type and status), and system settings are managed in the panel; pacing presets set the delay range between actions. Every change to a task or account is pushed to the panel over SignalR, so the operator watches progress and logs live without refreshing.
 
-                Identity is a separate service: ASP.NET Identity users behind an OpenIddict authorization server, with the API validating its tokens. The whole system — API, identity server, headless browser, Redis, PostgreSQL, and the client — runs in Docker Compose.
+                Identity is a separate service: ASP.NET Identity users behind an OpenIddict authorization server, with the API validating its tokens. The whole system (API, identity server, headless browser, Redis, PostgreSQL, and the client) runs in Docker Compose.
                 """,
             BodyRu = """
                 Оператор создаёт задачу — какие аккаунты, какой сценарий, в каком темпе, — и платформа раскладывает её на фоновые задания. Каждое задание открывает настоящий браузер через Playwright, входит выбранным для аккаунта способом, выполняет сценарий и пишет запись в лог. Задания стоят в очереди Hangfire на Redis, поэтому переживают перезапуск, повторяются после сбоя и ставятся на паузу.

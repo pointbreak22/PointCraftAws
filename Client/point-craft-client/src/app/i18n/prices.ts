@@ -387,7 +387,7 @@ const BASE_PRICE_GROUPS: BaseGroup[] = [
           },
           en: {
             title: 'AI assistant over your data',
-            includes: 'Answers from any of your sources — documents, website and knowledge base, chats, call recordings, scans, catalogs — with source links. Chat in a dashboard or Telegram.',
+            includes: 'Answers from any of your sources (documents, website and knowledge base, chats, call recordings, scans, catalogs) with source links. Chat in a dashboard or Telegram.',
             term: 'from 2 weeks',
           },
         },
@@ -586,7 +586,7 @@ const BASE_PRICE_GROUPS: BaseGroup[] = [
         href: '/design/graphic-design',
         text: {
           ru: { title: 'Полиграфия', includes: 'Листовка, визитка, баннер — один макет.', term: 'от 2 дней' },
-          en: { title: 'Print design', includes: 'Flyer, business card, banner — one design.', term: 'from 2 days' },
+          en: { title: 'Print design', includes: 'Flyer, business card, banner: one design.', term: 'from 2 days' },
         },
       },
     ],
@@ -703,7 +703,7 @@ export const PRICES_TEXT: Record<
     faq: [
       {
         q: 'Why are prices shown as “from”?',
-        a: 'That is the price of the basic scope on the card. The exact amount depends on screens, roles, integrations and deadlines — I quote it after a brief and fix it before work starts.',
+        a: 'That is the price of the basic scope on the card. The exact amount depends on screens, roles, integrations and deadlines: I quote it after a brief and fix it before work starts.',
       },
       {
         q: 'Can it be cheaper?',

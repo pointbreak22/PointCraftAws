@@ -4,11 +4,7 @@
   <section class="grain relative isolate overflow-hidden bg-background px-4 pb-14 pt-12 sm:px-6 sm:pb-24 sm:pt-24 lg:pb-28 lg:pt-28">
     <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
       <div class="bg-grid-edges absolute inset-0"></div>
-      <div class="absolute left-1/2 top-[-22rem] h-[34rem] w-[60rem] -translate-x-1/2 rounded-full bg-accent2-500/20 blur-[100px]"></div>
-      <div class="aurora-a absolute -left-40 top-24 h-[26rem] w-[26rem] rounded-full bg-violet-500/15 blur-[90px]"></div>
-      <div class="aurora-b absolute -right-40 top-10 h-[24rem] w-[24rem] rounded-full bg-accent-500/15 blur-[90px]"></div>
       <div class="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-background"></div>
-      <div class="floor-glow"></div>
     </div>
 
     <div appRevealOnScroll class="mx-auto max-w-4xl text-center">
@@ -32,9 +28,8 @@
         <a
           [routerLink]="designHome()"
           fragment="contact"
-          class="btn-shine btn-gloss group inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-accent-500 to-accent2-500 px-6 py-3
-                 text-sm font-semibold text-white transition hover:shadow-xl hover:shadow-accent-500/40 hover:brightness-110
-                 motion-safe:hover:scale-[1.03] motion-safe:active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2
+          class="btn-gloss group inline-flex items-center justify-center gap-2 rounded-xl bg-accent-600 px-6 py-3
+                 text-sm font-semibold text-white transition hover:bg-accent-500 motion-safe:active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2
                  focus-visible:ring-accent-500 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
         >
           {{ t().design.heroCtaPrimary }}
@@ -44,7 +39,7 @@
           [routerLink]="designHome()"
           fragment="services"
           class="rounded-xl border border-border-strong bg-surface/60 px-6 py-3 text-center text-sm font-semibold text-foreground
-                 backdrop-blur transition hover:border-accent-500/50 hover:bg-surface-hover motion-safe:hover:scale-[1.03] motion-safe:active:scale-[0.98]
+                 backdrop-blur transition hover:border-accent-500/50 hover:bg-surface-hover motion-safe:active:scale-[0.98]
                  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
         >
           {{ t().design.heroCtaSecondary }}
@@ -73,7 +68,7 @@
   <!-- Services -->
   <section id="services" class="divider-glow bg-surface-alt px-4 py-16 sm:px-6 sm:py-24 lg:py-28">
     <div class="mx-auto max-w-6xl">
-      <div appRevealOnScroll class="mx-auto max-w-2xl text-center">
+      <div appRevealOnScroll class="max-w-2xl">
         <h2 class="text-[1.75rem] font-bold leading-tight text-foreground sm:text-4xl">{{ t().design.servicesHeading }}</h2>
         <p class="mt-3 text-[15px] leading-relaxed text-muted-foreground sm:mt-4 sm:text-lg">{{ t().design.servicesSubheading }}</p>
       </div>
@@ -82,16 +77,14 @@
         @for (service of services(); track service.slug; let i = $index) {
           <article
             [appRevealOnScroll]="(i % 2) * 100"
-            appSpotlight
-            class="surface-card tilt group relative flex flex-col rounded-2xl border border-border bg-surface p-5 transition duration-300 sm:p-7
-                   card-glow motion-safe:hover:-translate-y-1 hover:border-transparent hover:shadow-2xl hover:shadow-accent-500/10"
+            class="surface-card group relative flex flex-col rounded-2xl border border-border bg-surface p-5 transition duration-300 sm:p-7
+                   motion-safe:hover:-translate-y-1 hover:border-transparent hover:shadow-2xl hover:shadow-accent-500/10"
           >
             <div class="flex items-start justify-between">
               <div
-                class="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-accent2-500 to-accent-500
-                       shadow-lg shadow-accent-500/25 transition-transform duration-300 motion-safe:group-hover:scale-105"
+                class="flex h-12 w-12 items-center justify-center rounded-xl border border-accent-500/25 bg-accent-500/10 transition-transform duration-300 motion-safe:group-hover:scale-105"
               >
-                <svg [appIcon]="service.icon" class="h-5 w-5 text-white"></svg>
+                <svg [appIcon]="service.icon" class="h-5 w-5 text-accent-500"></svg>
               </div>
               <span aria-hidden="true" class="font-mono text-sm text-faint-foreground">{{ (i + 1 < 10 ? '0' : '') + (i + 1) }}</span>
             </div>
@@ -134,7 +127,7 @@
   <!-- Portfolio -->
   <section id="portfolio" class="divider-glow bg-background px-4 py-16 sm:px-6 sm:py-24 lg:py-28">
     <div class="mx-auto max-w-6xl">
-      <div appRevealOnScroll class="mx-auto max-w-2xl text-center">
+      <div appRevealOnScroll class="max-w-2xl">
         <h2 class="text-[1.75rem] font-bold leading-tight text-foreground sm:text-4xl">{{ t().design.portfolioHeading }}</h2>
         <p class="mt-3 text-[15px] leading-relaxed text-muted-foreground sm:mt-4 sm:text-lg">{{ t().design.portfolioSubheading }}</p>
       </div>
@@ -143,9 +136,8 @@
         @for (work of works(); track work.slug; let i = $index) {
           <li
             [appRevealOnScroll]="(i % 3) * 80"
-            appSpotlight
             class="surface-card group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-surface transition duration-300
-                   card-glow motion-safe:hover:-translate-y-1 hover:border-transparent hover:shadow-2xl hover:shadow-accent-500/10"
+                   motion-safe:hover:-translate-y-1 hover:border-transparent hover:shadow-2xl hover:shadow-accent-500/10"
           >
             <button
               type="button"
@@ -285,7 +277,7 @@
             [href]="work.behanceUrl"
             target="_blank"
             rel="noopener"
-            class="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-accent-500 to-accent2-500 px-5 py-2.5 text-sm
+            class="inline-flex items-center justify-center gap-2 rounded-xl bg-accent-600 px-5 py-2.5 text-sm
                    font-semibold text-white transition hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500"
           >
             {{ t().design.portfolioBehance }}
@@ -299,7 +291,7 @@
   <!-- Process -->
   <section id="process" class="divider-glow bg-surface-alt px-4 py-16 sm:px-6 sm:py-24 lg:py-28">
     <div class="mx-auto max-w-6xl">
-      <div appRevealOnScroll class="mx-auto max-w-2xl text-center">
+      <div appRevealOnScroll class="max-w-2xl">
         <h2 class="text-[1.75rem] font-bold leading-tight text-foreground sm:text-4xl">{{ t().design.processHeading }}</h2>
         <p class="mt-3 text-[15px] leading-relaxed text-muted-foreground sm:mt-4 sm:text-lg">{{ t().design.processSubheading }}</p>
       </div>
@@ -307,18 +299,17 @@
       <ol class="relative mt-10 grid gap-4 sm:mt-14 lg:auto-cols-fr lg:grid-flow-col lg:gap-5">
         <span
           aria-hidden="true"
-          class="absolute bottom-6 left-[1.6rem] top-6 w-px bg-gradient-to-b from-accent-500/60 via-border-strong to-accent2-500/60
-                 lg:inset-x-10 lg:bottom-auto lg:top-[2.1rem] lg:h-px lg:w-auto lg:bg-gradient-to-r"
+          class="absolute bottom-6 left-[1.6rem] top-6 w-px bg-border-strong
+                 lg:inset-x-10 lg:bottom-auto lg:top-[2.1rem] lg:h-px lg:w-auto"
         ></span>
         @for (step of t().design.processSteps; track step.title; let i = $index) {
           <li
             [appRevealOnScroll]="i * 100"
-            appSpotlight
             class="surface-card group relative flex gap-4 rounded-2xl border border-border bg-surface p-5 transition duration-300
                    hover:border-accent-500/40 lg:flex-col lg:gap-5 lg:p-6 motion-safe:hover:-translate-y-1"
           >
             <span
-              class="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-accent-500 to-accent2-500
+              class="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-accent-500/25 bg-accent-500/10
                      font-display text-sm font-bold text-white shadow-lg shadow-accent-500/30 ring-4 ring-surface"
             >
               {{ i + 1 }}

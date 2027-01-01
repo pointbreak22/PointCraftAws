@@ -41,12 +41,12 @@ export const PRICE_ITEMS_RO: Record<string, { title: string; includes: string; t
   },
   saas: {
     title: 'SaaS cu abonamente',
-    includes: 'La cheie: tot ce are serviciul web, plus planuri tarifare, plata abonamentului, facturare și limite pe plan, pagini SEO pentru atragerea clienților. În panoul de administrare — utilizatori, planuri, plăți și statistici.',
+    includes: 'La cheie: tot ce are serviciul web, plus planuri tarifare, plata abonamentului, facturare și limite pe plan, pagini SEO pentru atragerea clienților. În panoul de administrare: utilizatori, planuri, plăți și statistici.',
     term: 'de la 4 săptămâni',
   },
   marketplaces: {
     title: 'Marketplace sau magazin online la comandă',
-    includes: 'La cheie: catalog cu filtre, sistem de plată, SEO (SSR, meta, sitemap), cabinete pentru cumpărători și vânzători, integrări. În panoul de administrare — produse, comenzi, clienți și statusuri.',
+    includes: 'La cheie: catalog cu filtre, sistem de plată, SEO (SSR, meta, sitemap), cabinete pentru cumpărători și vânzători, integrări. În panoul de administrare: produse, comenzi, clienți și statusuri.',
     term: 'de la 4 săptămâni',
   },
   realtime: { title: 'Chat, notificări, apeluri video', includes: 'Modul în timp real pentru produsul dumneavoastră sau aplicație separată pe SignalR / WebRTC.', term: 'de la 3 săptămâni' },
@@ -60,7 +60,7 @@ export const PRICE_ITEMS_RO: Record<string, { title: string; includes: string; t
   },
   'mobile-app': {
     title: 'Aplicație mobilă (iOS și Android)',
-    includes: 'O singură aplicație React Native pentru iOS și Android: autentificare și profil, notificări push, conectare la API-ul sau backend-ul dumneavoastră, publicare în Google Play și App Store. Dezvoltare nativă în Kotlin — la cerere.',
+    includes: 'O singură aplicație React Native pentru iOS și Android: autentificare și profil, notificări push, conectare la API-ul sau backend-ul dumneavoastră, publicare în Google Play și App Store. Dezvoltare nativă în Kotlin: la cerere.',
     term: 'de la 4 săptămâni',
   },
   parsing: { title: 'Parser de prețuri și date', includes: 'Colectare de pe site-uri și marketplace-uri, export în Excel / Google Sheets / 1C / Bitrix, după program.', term: 'de la 3 zile' },
@@ -76,7 +76,7 @@ export const PRICE_ITEMS_RO: Record<string, { title: string; includes: string; t
   },
   'ai-rag': {
     title: 'Asistent AI pe datele dumneavoastră',
-    includes: 'Răspunde din orice surse ale dumneavoastră — documente, site și bază de cunoștințe, corespondență, înregistrări de apeluri, scanări, cataloage — cu trimiteri la sursă. Chat în cabinet sau în Telegram.',
+    includes: 'Răspunde din orice surse ale dumneavoastră: documente, site și bază de cunoștințe, corespondență, înregistrări de apeluri, scanări, cataloage, cu trimiteri la sursă. Chat în cabinet sau în Telegram.',
     term: 'de la 2 săptămâni',
   },
   'ai-agents': {
@@ -88,7 +88,7 @@ export const PRICE_ITEMS_RO: Record<string, { title: string; includes: string; t
   devops: { title: 'Lansare, Docker și CI/CD', includes: 'Server sau cloud, Docker, deploy automat, HTTPS, backup-uri și monitorizare.', term: 'de la 3 zile' },
   hourly: {
     title: 'Lucrări pe oră',
-    includes: 'Sarcini care nu se încadrează în pachete: corecturi, funcții noi, refactorizare, consultații, code review. Estimarea în ore — înainte de start.',
+    includes: 'Sarcini care nu se încadrează în pachete: corecturi, funcții noi, refactorizare, consultații, code review. Estimarea în ore: înainte de start.',
     term: 'de la 1 oră',
   },
   support: { title: 'Suport tehnic și dezvoltare', includes: 'Până la 10 ore pe lună: corecturi, actualizări, mici îmbunătățiri, monitorizarea site-ului.', term: 'lunar' },
@@ -100,7 +100,7 @@ export const PRICE_ITEMS_RO: Record<string, { title: string; includes: string; t
   social: { title: 'Creative pentru rețele sociale și reclamă', includes: 'Set de 10 machete într-un stil unitar.', term: 'de la 3 zile' },
   pres: { title: 'Prezentare', includes: 'Până la 10 slide-uri, PDF și fișier editabil.', term: 'de la 3 zile' },
   pack: { title: 'Ambalaj sau etichetă', includes: 'Design și pregătire pentru tipar după cerințele tipografiei.', term: 'de la 1 săptămână' },
-  graphic: { title: 'Poligrafie', includes: 'Pliant, carte de vizită, banner — o machetă.', term: 'de la 2 zile' },
+  graphic: { title: 'Poligrafie', includes: 'Pliant, carte de vizită, banner: o machetă.', term: 'de la 2 zile' },
 };
 
 export const PRICE_BADGES_RO: Record<string, string[]> = {
@@ -133,7 +133,7 @@ export const PRICES_TEXT_RO = {
   faq: [
     {
       q: 'De ce prețul este indicat „de la”?',
-      a: 'Acesta este costul volumului de bază din card. Suma exactă depinde de numărul de ecrane, roluri, integrări și termene — o numim după brief și o fixăm înainte de start.',
+      a: 'Acesta este costul volumului de bază din card. Suma exactă depinde de numărul de ecrane, roluri, integrări și termene: o numim după brief și o fixăm înainte de start.',
     },
     {
       q: 'Se poate mai ieftin?',
@@ -153,7 +153,7 @@ export const PRICES_TEXT_RO = {
     },
     {
       q: 'Ce include suportul după lansare?',
-      a: '2 săptămâni de corectare gratuită a erorilor găsite. Apoi — pachet de suport de la $350 pe lună sau lucrări pe oră de la $25.',
+      a: '2 săptămâni de corectare gratuită a erorilor găsite. Apoi urmează pachet de suport de la $350 pe lună sau lucrări pe oră de la $25.',
     },
   ],
   more: 'Detalii',
@@ -163,9 +163,9 @@ export const PRICES_TEXT_RO = {
     'Prețul „de la” acoperă volumul de bază descris în card. Paginile, limbile și integrările suplimentare se calculează separat.',
     'Lucrez pe etape: avans 30–50%, restul după predare. Puteți plăti în lei, euro sau dolari, la curs.',
     'Domeniul, hostingul și serviciile plătite se achită separat și se înregistrează pe numele dumneavoastră.',
-    'După lansare — 2 săptămâni de corecturi gratuite pentru erorile găsite.',
+    'După lansare: 2 săptămâni de corecturi gratuite pentru erorile găsite.',
   ],
   ctaHeading: 'Aveți nevoie de o estimare exactă?',
-  ctaText: 'Descrieți sarcina — vă răspund cu prețul și termenele în decurs de o zi.',
+  ctaText: 'Descrieți sarcina și vă răspund cu prețul și termenele în decurs de o zi.',
   ctaButton: 'Discutăm proiectul',
 };

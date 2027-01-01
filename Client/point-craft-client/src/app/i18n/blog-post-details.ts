@@ -139,7 +139,7 @@ export const BLOG_POST_DETAILS: Record<string, Record<ContentLocale, BlogPostDet
         {
           heading: 'What a subscription store is',
           paragraphs: [
-            'It is a ready-made platform: you pay every month and get a template store, cart, online payments, customer accounts and often a built-in CRM with a lead pipeline. Launch takes days, because everything already exists — you only upload products and adjust the look.',
+            'It is a ready-made platform: you pay every month and get a template store, cart, online payments, customer accounts and often a built-in CRM with a lead pipeline. Launch takes days, because everything already exists: you only upload products and adjust the look.',
             'In Moldova, turnkey solutions of this kind with a CRM start at about 1,500 MDL a month (around $85) on the basic plan, usually billed yearly. Messengers, AI assistants, telephony, data migration, accounting integration and multiple stores are typically only on higher plans or on request.',
           ],
         },
@@ -155,8 +155,8 @@ export const BLOG_POST_DETAILS: Record<string, Record<ContentLocale, BlogPostDet
           paragraphs: ['A subscription costs the same every month, forever; a custom store has one large payment up front and small ones later:'],
           list: [
             'Subscription: the monthly plan, extra users and features, and an upgrade as you grow. The payment never ends.',
-            'Custom: development (once), hosting and domain — usually $10–20 a month, and hourly work when you need changes.',
-            'Custom, optional: a support plan — a monthly fee for monitoring, updates, backups and reserved hours for changes.',
+            'Custom: development (once), hosting and domain, usually $10–20 a month, and hourly work when you need changes.',
+            'Custom, optional: a support plan, a monthly fee for monitoring, updates, backups and reserved hours for changes.',
           ],
         },
         {
@@ -168,7 +168,7 @@ export const BLOG_POST_DETAILS: Record<string, Record<ContentLocale, BlogPostDet
             'Over 1 year: subscription about $1,000–1,300, custom store about $1,700. The subscription is cheaper.',
             'Over 2 years: subscription about $2,000–2,650, custom store about $1,900. Roughly even.',
             'Over 3 years: subscription about $3,050–3,950, custom store about $2,050 plus any changes you ordered.',
-            'With a support plan of about $60 a month, a custom store costs about $4,200 over 3 years — comparable to a higher subscription plan, but with reserved hours for changes and a site you own.',
+            'With a support plan of about $60 a month, a custom store costs about $4,200 over 3 years: comparable to a higher subscription plan, but with reserved hours for changes and a site you own.',
           ],
         },
         {
@@ -212,7 +212,7 @@ export const BLOG_POST_DETAILS: Record<string, Record<ContentLocale, BlogPostDet
       faq: [
         {
           question: 'What happens to a custom store if I stop paying for support?',
-          answer: 'It keeps working: you only pay for hosting and the domain. Support is for when you need changes, updates or monitoring — by the hour or as a plan.',
+          answer: 'It keeps working: you only pay for hosting and the domain. Support is for when you need changes, updates or monitoring, by the hour or as a plan.',
         },
         {
           question: 'Can I start on a subscription and move to my own store later?',
@@ -342,7 +342,7 @@ export const BLOG_POST_DETAILS: Record<string, Record<ContentLocale, BlogPostDet
           list: [
             'Scheduled monitoring of competitor and marketplace prices.',
             'Automatic catalog price updates by rules: “2% below the lowest”, “never below cost plus margin”.',
-            'Supplier price-list import — prices and stock from Excel, CSV, XML or the supplier’s site.',
+            'Supplier price-list import: prices and stock from Excel, CSV, XML or the supplier’s site.',
             'Reports: where you are above the market, what competitors ran out of, how prices moved over a month.',
           ],
         },
@@ -359,14 +359,14 @@ export const BLOG_POST_DETAILS: Record<string, Record<ContentLocale, BlogPostDet
           list: [
             'Exact match by manufacturer SKU, EAN/barcode or model code.',
             'Name normalisation: units, volume, colour, extra words in listings.',
-            'Similar names — with human review: uncertain pairs go to a confirmation queue in the admin panel.',
+            'Similar names, with human review: uncertain pairs go to a confirmation queue in the admin panel.',
             'Manual links are remembered and never need checking again.',
           ],
         },
         {
           heading: 'Connecting to the Bitrix catalog',
           paragraphs: [
-            'There are two main routes. Through the Bitrix REST API or a custom module, the scraper updates prices and stock precisely — only for products that changed. Through an exchange file (CommerceML or CSV), updates go in batches on a schedule, the same way as the 1C exchange.',
+            'There are two main routes. Through the Bitrix REST API or a custom module, the scraper updates prices and stock precisely, only for products that changed. Through an exchange file (CommerceML or CSV), updates go in batches on a schedule, the same way as the 1C exchange.',
             'If prices are managed in 1C, data should go to 1C or a separate price type, not overwrite what the next exchange will bring. This is settled in the spec.',
           ],
         },
@@ -376,27 +376,27 @@ export const BLOG_POST_DETAILS: Record<string, Record<ContentLocale, BlogPostDet
           list: [
             'A floor price: cost plus margin, below which a price never goes.',
             'A change threshold: a jump of more than 20–30% is not applied automatically but sent for review.',
-            'A report-only mode at the start — review recommendations first, then switch on auto-updates.',
+            'A report-only mode at the start: review recommendations first, then switch on auto-updates.',
             'Telegram or email alerts when a source stops returning data or changes its layout.',
           ],
         },
         {
           heading: 'Legality and load on other sites',
           paragraphs: [
-            'Only public data is collected — prices and stock any visitor can see. Requests are paced and kept to a reasonable volume, and where a platform offers an official API or seller export, that is the better option. The scraper collects no personal data.',
+            'Only public data is collected: prices and stock any visitor can see. Requests are paced and kept to a reasonable volume, and where a platform offers an official API or seller export, that is the better option. The scraper collects no personal data.',
           ],
         },
         {
           heading: 'Where to start',
           paragraphs: [
-            'List the competitors and platforms, pick 50–100 key products and decide what to do with the result: a report only, or automatic price updates. That is enough to estimate a first version — one or two sources and a report that can grow.',
+            'List the competitors and platforms, pick 50–100 key products and decide what to do with the result: a report only, or automatic price updates. That is enough to estimate a first version: one or two sources and a report that can grow.',
           ],
         },
       ],
       faq: [
         {
           question: 'Can marketplaces be scraped?',
-          answer: 'Public prices and stock — yes, with careful load. For your own products on a marketplace, the official seller API is more reliable than scraping.',
+          answer: 'Public prices and stock, yes, with careful load. For your own products on a marketplace, the official seller API is more reliable than scraping.',
         },
         {
           question: 'What happens if a competitor redesigns their site?',
@@ -449,7 +449,7 @@ export const BLOG_POST_DETAILS: Record<string, Record<ContentLocale, BlogPostDet
           ],
         },
         {
-          heading: 'SEO и скорость — часть стоимости, а не опция',
+          heading: 'SEO и скорость закладываются в стоимость сразу',
           paragraphs: [
             'Большая часть покупателей приходит из поиска. Чтобы каталог индексировался, страницы должны отдаваться поисковикам готовым HTML, у каждой категории и товара должны быть свои заголовки, описания и микроразметка, а сайт должен быстро открываться на телефоне. Если заложить это сразу, не придётся переделывать магазин после запуска.',
           ],
@@ -515,7 +515,7 @@ export const BLOG_POST_DETAILS: Record<string, Record<ContentLocale, BlogPostDet
           ],
         },
         {
-          heading: 'SEO and speed are part of the cost, not an option',
+          heading: 'SEO and speed are built into the price from the start',
           paragraphs: [
             'Most buyers come from search. For the catalog to be indexed, pages must reach search engines as ready HTML, every category and product needs its own titles, descriptions and structured data, and the site must load fast on a phone. Building this in from the start saves a rebuild after launch.',
           ],
@@ -526,14 +526,14 @@ export const BLOG_POST_DETAILS: Record<string, Record<ContentLocale, BlogPostDet
           list: [
             'Loyalty programs and bonuses.',
             'Advanced recommendations and “frequently bought together”.',
-            'A mobile app — a responsive site or PWA is often enough at the start.',
-            'Feeds to every marketplace at once — start with one.',
+            'A mobile app: a responsive site or PWA is often enough at the start.',
+            'Feeds to every marketplace at once: start with one.',
           ],
         },
         {
           heading: 'How to get an accurate estimate',
           paragraphs: [
-            'Describe how many products you have and how they are structured, which payment and delivery options you need, and which systems the store must exchange data with. From that, you get the scope of a first version and an estimate per stage — without unnecessary features.',
+            'Describe how many products you have and how they are structured, which payment and delivery options you need, and which systems the store must exchange data with. From that, you get the scope of a first version and an estimate per stage, without unnecessary features.',
           ],
         },
       ],
@@ -544,7 +544,7 @@ export const BLOG_POST_DETAILS: Record<string, Record<ContentLocale, BlogPostDet
         },
         {
           question: 'Is accounting integration needed from day one?',
-          answer: 'If the catalog is large and stock changes often — yes, otherwise it has to be updated by hand. For a small catalog, sync can come in the second stage.',
+          answer: 'If the catalog is large and stock changes often, yes, otherwise it has to be updated by hand. For a small catalog, sync can come in the second stage.',
         },
         {
           question: 'How much does an online store cost?',
@@ -638,7 +638,7 @@ export const BLOG_POST_DETAILS: Record<string, Record<ContentLocale, BlogPostDet
           paragraphs: ['These sections cover most websites, services and bots:'],
           list: [
             'Project goal: which business problem it solves and how success is measured.',
-            'Users and roles: customers, managers, admins — who can do what.',
+            'Users and roles: customers, managers, admins, and who can do what.',
             'Key flows: the user’s path from entry to result, step by step.',
             'List of pages or screens with a short description of each.',
             'Integrations: CRM, accounting, payments, delivery, messengers, external APIs.',
@@ -649,7 +649,7 @@ export const BLOG_POST_DETAILS: Record<string, Record<ContentLocale, BlogPostDet
         {
           heading: 'How to describe features so everyone reads them the same way',
           paragraphs: [
-            'Write flows, not general words. Instead of “a convenient customer account” — “the customer sees a list of their orders with statuses, can download an invoice and reorder in one click”. Add examples, links to sites you like and screenshots of the current process — it saves hours of discussion.',
+            'Write flows, not general words. Instead of “a convenient customer account”: “the customer sees a list of their orders with statuses, can download an invoice and reorder in one click”. Add examples, links to sites you like and screenshots of the current process: it saves hours of discussion.',
           ],
         },
         {
@@ -665,13 +665,13 @@ export const BLOG_POST_DETAILS: Record<string, Record<ContentLocale, BlogPostDet
         {
           heading: 'If you do not have a spec yet',
           paragraphs: [
-            'That is fine. Describe the idea, the users and the main flow — the rest can be written together during analysis. You end up with a document the work can be estimated, split into stages and accepted against.',
+            'That is fine. Describe the idea, the users and the main flow: the rest can be written together during analysis. You end up with a document the work can be estimated, split into stages and accepted against.',
           ],
         },
       ],
       faq: [
         {
-          question: 'Who should write the spec — the client or the developer?',
+          question: 'Who should write the spec: the client or the developer?',
           answer: 'Ideally together: the client knows the business process, the developer knows how to turn it into requirements. Usually the client describes the task and the technical part is added during analysis.',
         },
         {
@@ -704,7 +704,7 @@ export const BLOG_POST_DETAILS: Record<string, Record<ContentLocale, BlogPostDet
           heading: 'Что проверить до начала работы',
           paragraphs: [],
           list: [
-            'Похожие проекты: не просто скриншоты, а задача, решение и результат.',
+            'Похожие проекты с задачей, решением и результатом. По одним скриншотам мало что понятно.',
             'Живые ссылки на работающие сайты и сервисы.',
             'Как исполнитель задаёт вопросы: хороший разработчик сначала разбирается в задаче, а не сразу называет цену.',
             'Предлагает ли первую версию и этапы вместо «сделаем всё сразу».',
@@ -767,7 +767,7 @@ export const BLOG_POST_DETAILS: Record<string, Record<ContentLocale, BlogPostDet
           heading: 'What to check before work starts',
           paragraphs: [],
           list: [
-            'Similar projects: not just screenshots, but the task, the solution and the result.',
+            'Similar projects described by task, solution and result. Screenshots alone say little.',
             'Live links to working sites and services.',
             'How they ask questions: a good developer first understands the task instead of quoting right away.',
             'Whether they propose a first version and stages instead of “we will build everything at once”.',
@@ -781,7 +781,7 @@ export const BLOG_POST_DETAILS: Record<string, Record<ContentLocale, BlogPostDet
             'An estimate with no questions about the task.',
             'Refusal to hand over source code and access.',
             'The site or service is hosted only on the developer’s accounts.',
-            'No interim demos — the result is promised only at the end.',
+            'No interim demos: the result is promised only at the end.',
           ],
         },
         {
@@ -891,7 +891,7 @@ export const BLOG_POST_DETAILS: Record<string, Record<ContentLocale, BlogPostDet
           list: [
             'Products and attributes: from accounting to the website and marketplaces.',
             'Stock per warehouse: so you never sell what you do not have.',
-            'Prices: retail, wholesale and promo — with rules per channel.',
+            'Prices: retail, wholesale and promo, with rules per channel.',
             'Orders: from the website and marketplaces into accounting, and statuses and shipments back.',
             'Customers and payments: for reconciliation and reporting.',
           ],
@@ -899,7 +899,7 @@ export const BLOG_POST_DETAILS: Record<string, Record<ContentLocale, BlogPostDet
         {
           heading: 'Ways to exchange data',
           paragraphs: [
-            'Standard file-based exchange fits simple cases, but it often runs on a schedule and handles errors poorly. Exchange through APIs or 1C HTTP services is faster and more flexible. For several systems at once — website, CRM and multiple marketplaces — an intermediate integration service is more reliable: it receives data, validates it and routes it to the right systems.',
+            'Standard file-based exchange fits simple cases, but it often runs on a schedule and handles errors poorly. Exchange through APIs or 1C HTTP services is faster and more flexible. For several systems at once (website, CRM and multiple marketplaces) an intermediate integration service is more reliable: it receives data, validates it and routes it to the right systems.',
           ],
         },
         {
@@ -921,7 +921,7 @@ export const BLOG_POST_DETAILS: Record<string, Record<ContentLocale, BlogPostDet
         {
           heading: 'Where to start',
           paragraphs: [
-            'Describe which systems you use, where data is copied by hand today and where errors occur most often. Start with the most painful flow — usually stock or marketplace orders — and connect the rest in later stages.',
+            'Describe which systems you use, where data is copied by hand today and where errors occur most often. Start with the most painful flow, usually stock or marketplace orders, and connect the rest in later stages.',
           ],
         },
       ],
@@ -1053,7 +1053,7 @@ export const BLOG_POST_DETAILS: Record<string, Record<ContentLocale, BlogPostDet
         {
           heading: 'Bot builder or custom development',
           paragraphs: [
-            'Bot builders are fine for simple flows: you can assemble one yourself in an evening and pay monthly. The limits show up when you need custom logic, your own database, an integration with your CRM, or when the user count — and the plan price — grows.',
+            'Bot builders are fine for simple flows: you can assemble one yourself in an evening and pay monthly. The limits show up when you need custom logic, your own database, an integration with your CRM, or when the user count, and the plan price, grows.',
             'A custom bot belongs entirely to you: source code, customer base and server. It can grow without platform limits and move to another contractor. If the bot is an important sales channel, that usually pays off in the long run.',
           ],
         },
@@ -1064,13 +1064,13 @@ export const BLOG_POST_DETAILS: Record<string, Record<ContentLocale, BlogPostDet
             'Describe the 2–3 main flows the bot is for and start with those.',
             'Use ready-made services where they do not get in the way: Google Sheets instead of a custom admin at first, an existing payment provider.',
             'Keep the data on your side from day one so you never have to migrate the customer base.',
-            'Agree on handing over the source code and access — it protects your investment.',
+            'Agree on handing over the source code and access: it protects your investment.',
           ],
         },
         {
           heading: 'How to get an accurate estimate',
           paragraphs: [
-            'An exact price can only be given after looking at the task: which flows, who the users are, what to integrate with. Prepare a short description — what the bot should do and how the process works today — and from that you get a scope for the first version and a cost estimate per stage.',
+            'An exact price can only be given after looking at the task: which flows, who the users are, what to integrate with. Prepare a short description, what the bot should do and how the process works today, and from that you get a scope for the first version and a cost estimate per stage.',
           ],
         },
       ],
@@ -1210,9 +1210,9 @@ export const BLOG_POST_DETAILS: Record<string, Record<ContentLocale, BlogPostDet
           heading: 'Step 2. Pick the features for the first version',
           paragraphs: ['Describe the user’s path from the first visit to getting the result, and keep only what that path cannot work without.'],
           list: [
-            'Sign-up — only if unavoidable; sometimes Telegram login or a magic link is enough.',
+            'Sign-up, only if unavoidable; sometimes Telegram login or a magic link is enough.',
             'The key flow: the reason the user came.',
-            'Payments — if the hypothesis is that people will pay.',
+            'Payments, if the hypothesis is that people will pay.',
             'A minimal admin, or even manual processing at first.',
             'Analytics: which steps users go through and where they drop off.',
           ],
@@ -1227,7 +1227,7 @@ export const BLOG_POST_DETAILS: Record<string, Record<ContentLocale, BlogPostDet
         {
           heading: 'Step 4. Timeline and budget',
           paragraphs: [
-            'How long an MVP takes depends on the spec: the number of roles, screens and integrations. A small MVP with clear goals can go live very quickly — sometimes in a matter of days. The more precisely the key flow is described, the more precise the estimate and the fewer rewrites along the way.',
+            'How long an MVP takes depends on the spec: the number of roles, screens and integrations. A small MVP with clear goals can go live very quickly, sometimes in a matter of days. The more precisely the key flow is described, the more precise the estimate and the fewer rewrites along the way.',
           ],
         },
         {
@@ -1255,7 +1255,7 @@ export const BLOG_POST_DETAILS: Record<string, Record<ContentLocale, BlogPostDet
       faq: [
         {
           question: 'How much does an MVP cost?',
-          answer: 'It depends on the spec: roles, screens, integrations and payments. You can get a free estimate after a short review of the task — with the feature list for the first version and a price per stage.',
+          answer: 'It depends on the spec: roles, screens, integrations and payments. You can get a free estimate after a short review of the task, with the feature list for the first version and a price per stage.',
         },
         {
           question: 'Do I need a finished spec to start?',
@@ -1383,7 +1383,7 @@ export const BLOG_POST_DETAILS: Record<string, Record<ContentLocale, BlogPostDet
         {
           heading: 'SEO: what is the difference',
           paragraphs: [
-            'On a builder you can set page titles and descriptions, but much is left to the platform: extra code, loading speed, URL structure, structured data, language versions. A custom site can have server-side rendering, clean URLs, a sitemap and schema.org markup for every page type — the things search engines weigh when ranking.',
+            'On a builder you can set page titles and descriptions, but much is left to the platform: extra code, loading speed, URL structure, structured data, language versions. A custom site can have server-side rendering, clean URLs, a sitemap and schema.org markup for every page type: the things search engines weigh when ranking.',
           ],
         },
         {
@@ -1510,7 +1510,7 @@ export const BLOG_POST_DETAILS: Record<string, Record<ContentLocale, BlogPostDet
     },
     en: {
       lead:
-        'Off-the-shelf CRMs such as HubSpot, Pipedrive or Bitrix24 cover standard sales: pipeline, deals, tasks, calls. But many companies have a process that is not standard, and staff start working "around" the CRM — in spreadsheets, messengers and notebooks. Here is when a ready-made system is enough, and when your own CRM or an integration pays off.',
+        'Off-the-shelf CRMs such as HubSpot, Pipedrive or Bitrix24 cover standard sales: pipeline, deals, tasks, calls. But many companies have a process that is not standard, and staff start working "around" the CRM, in spreadsheets, messengers and notebooks. Here is when a ready-made system is enough, and when your own CRM or an integration pays off.',
       sections: [
         {
           heading: 'When a ready-made CRM is enough',
@@ -1574,7 +1574,7 @@ export const BLOG_POST_DETAILS: Record<string, Record<ContentLocale, BlogPostDet
       ],
       seoTitle: 'Custom CRM or off-the-shelf: when building your own pays off',
       seoDescription:
-        'Ready-made CRM or a custom one: signs your CRM is in the way, and the options — integration, an add-on module or your own system.',
+        'Ready-made CRM or a custom one: signs your CRM is in the way, and the options: integration, an add-on module or your own system.',
       keywords: ['custom crm development', 'custom crm vs off the shelf', 'crm for your business process', 'crm integration', 'build a crm'],
     },
   },

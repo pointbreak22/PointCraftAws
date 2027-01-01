@@ -1,11 +1,9 @@
 <section id="process" class="divider-glow bg-surface-alt px-4 py-16 sm:px-6 sm:py-24 lg:py-28">
   <div class="mx-auto max-w-6xl">
-    <div appRevealOnScroll class="mx-auto max-w-2xl text-center">
+    <div appRevealOnScroll class="max-w-2xl">
       <p
-        class="inline-flex items-center gap-2 rounded-full border border-accent-500/25 bg-accent-500/[0.07] px-3.5 py-1
-               text-xs font-semibold text-accent-500"
+        class="text-sm font-semibold text-accent-500"
       >
-        <span aria-hidden="true" class="h-1.5 w-1.5 rounded-full bg-gradient-to-r from-accent-500 to-accent2-500"></span>
         {{ t().nav.process }}
       </p>
       <h2 class="mt-4 text-[1.75rem] font-bold leading-tight text-foreground sm:text-4xl">{{ t().process.heading }}</h2>
@@ -16,13 +14,12 @@
       <!-- Connecting line: vertical on mobile, horizontal through the step badges on desktop. -->
       <span
         aria-hidden="true"
-        class="absolute bottom-6 left-[1.6rem] top-6 w-px bg-gradient-to-b from-accent-500/60 via-border-strong to-accent2-500/60
-               lg:inset-x-10 lg:bottom-auto lg:top-[2.1rem] lg:h-px lg:w-auto lg:bg-gradient-to-r"
+        class="absolute bottom-6 left-[1.6rem] top-6 w-px bg-border-strong
+               lg:inset-x-10 lg:bottom-auto lg:top-[2.1rem] lg:h-px lg:w-auto"
       ></span>
       @for (step of contentStore.processSteps(); track step.step; let i = $index) {
         <li
           [appRevealOnScroll]="i * 100"
-          appSpotlight
           class="surface-card group relative flex gap-4 rounded-2xl border border-border bg-surface p-5 transition duration-300
                  hover:border-accent-500/40 lg:flex-col lg:gap-5 lg:p-6 motion-safe:hover:-translate-y-1"
         >

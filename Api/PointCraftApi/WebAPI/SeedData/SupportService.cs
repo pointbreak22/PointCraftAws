@@ -14,7 +14,7 @@ public static class SupportService
         Icon = "wrench",
         TitleEn = "Website support & ongoing development",
         TitleRu = "Техподдержка и развитие сайта",
-        DescriptionEn = "We take over websites and web services — ours or built by others: fix bugs, keep them updated, watch uptime and add features as the business grows.",
+        DescriptionEn = "We take over websites and web services, ours or built by others, to fix bugs, keep them updated, watch uptime and add features as the business grows.",
         DescriptionRu = "Берём на сопровождение сайты и сервисы — свои и чужие: исправляем ошибки, обновляем, следим за доступностью и дорабатываем под задачи бизнеса.",
         FeaturesEn =
         [
@@ -33,7 +33,7 @@ public static class SupportService
         AudienceEn = "Companies with a working site or service and no developer of their own",
         AudienceRu = "Компании с работающим сайтом или сервисом без своего разработчика",
         BodyEn = """
-            A site keeps earning only while it works: forms send leads, payments go through, pages open fast and the catalog stays up to date. Once it is launched, someone has to watch all of that — otherwise problems surface when customers are already leaving.
+            A site keeps earning only while it works: forms send leads, payments go through, pages open fast and the catalog stays up to date. Once it is launched, someone has to watch all of that: otherwise problems surface when customers are already leaving.
 
             We set up monitoring of uptime and errors, regular backups and updates of the framework, libraries and server, so known vulnerabilities get closed before they are exploited. Bugs and small changes are handled on request, and larger improvements are planned as separate stages.
 

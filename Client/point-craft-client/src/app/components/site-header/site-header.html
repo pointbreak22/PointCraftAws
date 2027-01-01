@@ -1,7 +1,7 @@
 <header class="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur-md">
   <div
     aria-hidden="true"
-    class="scroll-progress absolute inset-x-0 bottom-0 h-0.5 bg-gradient-to-r from-accent-500 via-accent2-400 to-violet-400"
+    class="scroll-progress absolute inset-x-0 bottom-0 h-0.5 bg-accent-500"
   ></div>
   <div class="mx-auto flex h-14 max-w-6xl items-center justify-between gap-1.5 px-3 sm:h-16 sm:gap-2 sm:px-6">
     <a
@@ -12,7 +12,7 @@
       <img ngSrc="logo-96.png" width="96" height="96" priority alt="" class="h-[clamp(20px,6vw,28px)] w-[clamp(20px,6vw,28px)] shrink-0 rounded-md sm:rounded-lg" />
       <span class="flex items-center gap-[clamp(2px,0.6vw,6px)] whitespace-nowrap font-display text-[clamp(9.5px,3vw,14px)] font-extrabold uppercase leading-none tracking-normal text-foreground md:tracking-[0.03em] lg:tracking-[0.06em]">
           <span>POINTBREAK</span>
-          <span class="bg-gradient-to-r from-accent-500 to-accent2-500 bg-clip-text text-transparent">VexForge</span>
+          <span class="text-accent-500">VexForge</span>
           <span
             class="inline-flex max-[374px]:hidden h-[clamp(13px,3.6vw,16px)] items-center rounded border border-accent-500/45 bg-accent-500/10 px-[clamp(2px,0.8vw,6px)] font-sans
                    text-[clamp(7px,2vw,9px)] font-semibold leading-none tracking-[0.08em] text-accent-500 sm:ml-0.5 sm:tracking-[0.18em]"
@@ -90,9 +90,8 @@
       <a
         [routerLink]="sectionHome()"
         fragment="contact"
-        class="hidden rounded-lg bg-gradient-to-r from-accent-500 to-accent2-500 px-3 py-2 text-sm xl:px-4 font-semibold text-white
-               shadow-md shadow-accent-500/20 transition hover:shadow-lg hover:shadow-accent-500/40 hover:brightness-110
-               motion-safe:hover:scale-[1.03] motion-safe:active:scale-[0.98]
+        class="hidden rounded-lg bg-accent-600 px-3 py-2 text-sm xl:px-4 font-semibold text-white
+               shadow-md shadow-accent-500/20 transition hover:shadow-lg hover:shadow-accent-500/40 hover:brightness-110 motion-safe:active:scale-[0.98]
                focus-visible:outline-none focus-visible:ring-2
                focus-visible:ring-accent-500 focus-visible:ring-offset-2 focus-visible:ring-offset-surface
                md:inline-flex"
@@ -141,7 +140,7 @@
       <a
         [routerLink]="sectionHome()"
         fragment="contact"
-        class="mt-3 flex items-center justify-center rounded-lg bg-gradient-to-r from-accent-500 to-accent2-500 px-4 py-2.5 text-sm
+        class="mt-3 flex items-center justify-center rounded-lg bg-accent-600 px-4 py-2.5 text-sm
                font-semibold text-white transition hover:brightness-110
                focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500
                focus-visible:ring-offset-2 focus-visible:ring-offset-surface

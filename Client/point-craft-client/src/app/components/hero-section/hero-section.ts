@@ -4,11 +4,10 @@ import { Icon } from '../icon/icon';
 import { ContentStore } from '../../stores/content.store';
 import { LocaleStore } from '../../stores/locale.store';
 import { RevealOnScroll } from '../../shared/reveal-on-scroll.directive';
-import { Spotlight } from '../../shared/spotlight.directive';
 
 @Component({
   selector: 'app-hero-section',
-  imports: [Icon, RevealOnScroll, RouterLink, Spotlight],
+  imports: [Icon, RevealOnScroll, RouterLink],
   templateUrl: './hero-section.html',
   styleUrl: './hero-section.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

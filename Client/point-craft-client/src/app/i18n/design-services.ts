@@ -33,7 +33,7 @@ const BASE_DESIGN_SERVICES: (Omit<DesignService, 'text'> & { text: Record<Conten
       },
       en: {
         title: 'Graphic design & print',
-        description: 'Banners, flyers, brochures, catalogs, menus and outdoor ads — layouts ready for print and publishing.',
+        description: 'Banners, flyers, brochures, catalogs, menus and outdoor ads: layouts ready for print and publishing.',
         features: ['Website and ad banners', 'Flyers, brochures, catalogs, menus', 'Outdoor ads and signage', 'Print-ready file preparation'],
         audience: 'Shops, cafés, events, businesses',
       },

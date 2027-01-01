@@ -65,7 +65,7 @@ export const BLOG_POSTS: BlogPost[] = [
       en: {
         title: 'A competitor price scraper for Bitrix: how it works and how to connect it to your catalog',
         summary:
-          'How to collect competitor and marketplace prices, match products and update prices and stock in 1C-Bitrix automatically — with no manual copying and safeguards against bad data.',
+          'How to collect competitor and marketplace prices, match products and update prices and stock in 1C-Bitrix automatically, with no manual copying and safeguards against bad data.',
       },
     },
   },
@@ -84,7 +84,7 @@ export const BLOG_POSTS: BlogPost[] = [
       en: {
         title: 'How much does an online store cost and what drives the price',
         summary:
-          'What the cost of an online store is made of: catalog, payments, delivery, customer accounts, accounting and marketplace integrations, SEO — and which features can wait.',
+          'What the cost of an online store is made of: catalog, payments, delivery, customer accounts, accounting and marketplace integrations, SEO, and which features can wait.',
       },
     },
   },
@@ -103,7 +103,7 @@ export const BLOG_POSTS: BlogPost[] = [
       en: {
         title: 'How to write a technical specification for a website or web service',
         summary:
-          'What to put in a spec so the estimate is accurate and the result matches expectations: goals, roles, flows, integrations and acceptance criteria — with a ready structure.',
+          'What to put in a spec so the estimate is accurate and the result matches expectations: goals, roles, flows, integrations and acceptance criteria, with a ready structure.',
       },
     },
   },
@@ -160,7 +160,7 @@ export const BLOG_POSTS: BlogPost[] = [
       en: {
         title: 'How much does a Telegram bot cost and what drives the price',
         summary:
-          'What the cost of a bot is made of: flows, payments, an admin panel, integrations and AI — and how to avoid paying for features you do not need.',
+          'What the cost of a bot is made of: flows, payments, an admin panel, integrations and AI, and how to avoid paying for features you do not need.',
       },
     },
   },
@@ -217,7 +217,7 @@ export const BLOG_POSTS: BlogPost[] = [
       en: {
         title: 'Custom CRM or an off-the-shelf one: when building your own pays off',
         summary:
-          'When a ready-made CRM is enough, and when the business starts bending to the software. Signs it is time for your own system — or at least an integration.',
+          'When a ready-made CRM is enough, and when the business starts bending to the software. Signs it is time for your own system, or at least an integration.',
       },
     },
   },

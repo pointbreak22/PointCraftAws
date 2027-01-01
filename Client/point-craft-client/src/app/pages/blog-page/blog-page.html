@@ -4,7 +4,6 @@
   <header class="relative isolate overflow-hidden border-b border-border px-4 pb-14 pt-10 sm:px-6">
     <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 flex justify-center overflow-hidden">
       <div class="bg-grid absolute inset-0"></div>
-      <div class="relative mt-4 h-72 w-[32rem] rounded-full bg-gradient-to-br from-accent-500/25 to-accent2-500/20 blur-3xl"></div>
     </div>
 
     <div class="mx-auto max-w-4xl">
@@ -27,8 +26,8 @@
         <li>
           <article class="flex h-full flex-col rounded-2xl border border-border bg-surface p-6 transition hover:border-accent-500/40">
             <div class="flex items-center gap-3">
-              <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-accent-500 to-accent2-500">
-                <svg [appIcon]="post.icon" class="h-4 w-4 text-white"></svg>
+              <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-accent-500/25 bg-accent-500/10">
+                <svg [appIcon]="post.icon" class="h-4 w-4 text-accent-500"></svg>
               </div>
               <time [attr.datetime]="post.published" class="text-xs text-faint-foreground">{{ post.date }}</time>
             </div>

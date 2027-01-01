@@ -68,7 +68,7 @@ export const SERVICE_FAQ: Record<string, Record<Locale, ServiceFaqItem[]>> = {
       },
       {
         q: 'Se poate plăti direct în Telegram?',
-        a: 'Da. Conectăm furnizori de plăți care lucrează cu Telegram, Telegram Stars pentru produse digitale sau plata prin link prin sistemul dumneavoastră de plăți. Varianta potrivită depinde de țară și de tipul produsului — vă sfătuim de la început.',
+        a: 'Da. Conectăm furnizori de plăți care lucrează cu Telegram, Telegram Stars pentru produse digitale sau plata prin link prin sistemul dumneavoastră de plăți. Varianta potrivită depinde de țară și de tipul produsului: vă sfătuim de la început.',
       },
       {
         q: 'Puteți conecta botul la CRM-ul sau 1C-ul nostru?',
@@ -76,7 +76,7 @@ export const SERVICE_FAQ: Record<string, Record<Locale, ServiceFaqItem[]>> = {
       },
       {
         q: 'Cât durează dezvoltarea?',
-        a: 'Depinde de caietul de sarcini: un bot simplu pentru cereri poate fi lansat uneori în câteva zile, un Mini App cu plăți și cabinet — mai mult. Termenele exacte le numim după discutarea sarcinii.',
+        a: 'Depinde de caietul de sarcini: un bot simplu pentru cereri poate fi lansat uneori în câteva zile, un Mini App cu plăți și cabinet, mai mult. Termenele exacte le numim după discutarea sarcinii.',
       },
       {
         q: 'Cine administrează botul după lansare?',
@@ -118,7 +118,7 @@ export const SERVICE_FAQ: Record<string, Record<Locale, ServiceFaqItem[]>> = {
       },
       {
         q: 'Where do we start if orders now come by phone and in Excel?',
-        a: 'With a short review of the process: who orders and how, where prices and stock come from, which documents clients need. Then we launch a first version with what matters most — the catalog with your prices and ordering — and grow it based on client feedback.',
+        a: 'With a short review of the process: who orders and how, where prices and stock come from, which documents clients need. Then we launch a first version with what matters most, the catalog with your prices and ordering, and grow it based on client feedback.',
       },
     ],
     ro: [
@@ -136,7 +136,7 @@ export const SERVICE_FAQ: Record<string, Record<Locale, ServiceFaqItem[]>> = {
       },
       {
         q: 'De unde începem dacă acum comenzile vin la telefon și în Excel?',
-        a: 'Cu o scurtă analiză a procesului: cine și cum comandă, de unde vin prețurile și stocurile, ce documente le trebuie clienților. Apoi lansăm prima versiune cu ce e mai important — catalogul cu prețurile dumneavoastră și comenzile — și o dezvoltăm după feedback-ul clienților.',
+        a: 'Cu o scurtă analiză a procesului: cine și cum comandă, de unde vin prețurile și stocurile, ce documente le trebuie clienților. Apoi lansăm prima versiune cu ce e mai important, catalogul cu prețurile dumneavoastră și comenzile, și o dezvoltăm după feedback-ul clienților.',
       },
     ],
   },

@@ -30,7 +30,7 @@ const BASE_DESIGN_SERVICE_DETAILS: Record<string, Record<ContentLocale, DesignSe
     },
     en: {
       body: [
-        'Your website meets the customer before you do. That is why web design starts with structure, not pretty pictures: who comes to the page, what they look for and what they should do — send a request, buy, book.',
+        'Your website meets the customer before you do. That is why web design starts with structure, not pretty pictures: who comes to the page, what they look for and what they should do (send a request, buy, book).',
         'First we build a prototype: blocks, their order, placeholder copy and calls to action. Once the logic is agreed, we design it in Figma for desktop, tablet and phone, including button, form and menu states.',
         'You get mockups any developer can build without guessing: a UI kit, grid, colors, typefaces, icons and exported graphics. If needed, the site can go straight into development.',
       ],
@@ -127,7 +127,7 @@ const BASE_DESIGN_SERVICE_DETAILS: Record<string, Record<ContentLocale, DesignSe
     en: {
       body: [
         'Graphic design covers everything a business shows people on paper and on screen besides its website: banners, flyers, brochures, catalogs, menus, signs and posters.',
-        'Each layout is designed for a specific task and place: what is seen from a distance, what is read up close, how much text fits. For print, files are prepared to the printer’s requirements — bleed, color profile and resolution.',
+        'Each layout is designed for a specific task and place: what is seen from a distance, what is read up close, how much text fits. For print, files are prepared to the printer’s requirements: bleed, color profile and resolution.',
         'If you already have a brand identity, we work within it; if not, we can set basic rules so all your materials look like one family.',
       ],
       deliverables: ['Layouts in the formats you need', 'Print files (PDF, CMYK, bleed)', 'Screen and social versions', 'Source files for edits'],
@@ -151,7 +151,7 @@ const BASE_DESIGN_SERVICE_DETAILS: Record<string, Record<ContentLocale, DesignSe
     en: {
       body: [
         'A social feed is a shop window. A consistent visual style makes the account recognizable and saves time: new posts are assembled from ready templates in minutes.',
-        'We design the profile (avatar, covers, highlights), post, carousel and story templates, and ad creatives for paid campaigns in every size you need. For YouTube — thumbnails people want to click and channel art.',
+        'We design the profile (avatar, covers, highlights), post, carousel and story templates, and ad creatives for paid campaigns in every size you need. For YouTube: thumbnails people want to click and channel art.',
         'Templates are delivered in Figma or Canva, so you or your SMM specialist can change copy and photos without a designer.',
       ],
       deliverables: ['Profile design', 'Post, carousel and story templates', 'Ad creatives in every format', 'YouTube thumbnails and channel art', 'Editable templates in Figma or Canva'],
@@ -175,7 +175,7 @@ const BASE_DESIGN_SERVICE_DETAILS: Record<string, Record<ContentLocale, DesignSe
     en: {
       body: [
         'A presentation should lead the audience to a decision: invest, buy, approve. So we first build the logic and the story, and only then design the slides.',
-        'We help with structure and copy, turn tables and numbers into clear charts and diagrams, and choose the visuals. For pitch decks we keep in mind what investors look for; for sales proposals — what a client needs to see to say yes.',
+        'We help with structure and copy, turn tables and numbers into clear charts and diagrams, and choose the visuals. For pitch decks we keep in mind what investors look for; for sales proposals: what a client needs to see to say yes.',
         'We work in PowerPoint, Keynote, Google Slides or Figma. You can order a one-off deck or a branded template your team can use to build their own slides.',
       ],
       deliverables: ['Deck structure and storyline', 'All slides designed', 'Charts, diagrams, infographics', 'Editable file', 'Branded template for the team'],

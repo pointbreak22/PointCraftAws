@@ -280,21 +280,21 @@ const en: Translations = {
   },
   hero: {
     badge: 'POINTBREAK VexForge Lab · development studio',
-    title: 'Web services, marketplaces, and desktop apps for problems a template can’t solve',
+    title: 'Web services, marketplaces and desktop apps built around how your business works',
     subtitle:
-      'From SSR catalogs and SaaS dashboards to messengers with video calls and plugin-based desktop software. ' +
-      'Clean architecture, tests, and SEO are part of every project, not an extra.',
+      'We have built SSR catalogs, SaaS dashboards, a messenger with video calls and plugin-based desktop software. ' +
+      'Every project gets tests, SEO setup and code that is easy to keep developing.',
     ctaPrimary: 'Get a project estimate',
     ctaSecondary: 'See projects',
   },
   services: {
-    heading: 'Services organized by the problem, not the stack',
-    subheading: 'Pick a direction based on your business goal — we choose the technology to fit it.',
+    heading: 'What we can help with',
+    subheading: 'Start from the business goal and we will pick the technology.',
     more: 'Learn more',
   },
   stack: {
     heading: 'A stack chosen for reliability, speed, and SEO',
-    subheading: 'Every part of the stack solves a specific business problem, not just a technical one.',
+    subheading: 'Each group says what it gives your project.',
   },
   whyUs: {
     label: 'Why us',
@@ -305,7 +305,7 @@ const en: Translations = {
       { icon: 'lock', title: 'The code and the site are yours', text: 'We hand over the repository, server access and documentation. Your team or any other contractor can carry on.' },
       { icon: 'package', title: 'No mandatory subscription', text: 'The site keeps working without monthly payments to us. You pay only for hosting, and support only if you need it.' },
       { icon: 'message', title: 'Straight to the developer', text: 'No managers and no agency markup: you talk to the people who write the code, and get a price within a day.' },
-      { icon: 'monitor', title: 'Working demos along the way', text: 'You see the real product after every stage, not only at the end, so you can steer it in time.' },
+      { icon: 'monitor', title: 'Working demos along the way', text: 'We show a working version after every stage, so you can steer the project in time.' },
       { icon: 'wrench', title: '2 weeks of free fixes', text: 'After launch we fix bugs for free, and then stay in touch for updates and new features.' },
     ],
   },
@@ -317,8 +317,8 @@ const en: Translations = {
   },
   cases: {
     heading: 'Projects',
-    subheading: 'Systems we designed and built — with the architecture behind them.',
-    empty: "We're collecting our first case studies — real project results will show up here soon.",
+    subheading: 'Systems we designed and built, with the architecture behind them.',
+    empty: "We're collecting our first case studies: real project results will show up here soon.",
     taskLabel: 'Task:',
     solutionLabel: 'Solution:',
     more: 'Architecture in detail',
@@ -326,7 +326,7 @@ const en: Translations = {
   ideas: {
     heading: 'Projects we can take on at any moment',
     subheading:
-      'Ten products businesses ask for most often on freelance marketplaces and forums. Each one is ready to start — ' +
+      'Ten products businesses ask for most often on freelance marketplaces and forums. Each one is ready to start: ' +
       'pick an idea or bring your own.',
     badge: 'Ready to start',
     more: 'What’s inside',
@@ -344,7 +344,7 @@ const en: Translations = {
     relatedServices: 'Related services',
     otherIdeas: 'Other projects we can start right away',
     ctaHeading: 'Want this for your business?',
-    ctaText: 'Tell us about your task — we’ll suggest the scope of a first working version and an estimate.',
+    ctaText: 'Tell us about your task and we’ll suggest the scope of a first working version and an estimate.',
     ctaButton: 'Discuss the project',
     titleSuffix: 'POINTBREAK VexForge',
   },
@@ -363,7 +363,7 @@ const en: Translations = {
     relatedIdeas: 'Ready-to-start projects',
     otherPosts: 'Other articles',
     ctaHeading: 'Need a project like this?',
-    ctaText: 'Tell us about your task — we will suggest the scope of the first version and a cost estimate.',
+    ctaText: 'Tell us about your task and we will suggest the scope of the first version and a cost estimate.',
     ctaButton: 'Get in touch',
     titleSuffix: 'POINTBREAK VexForge blog',
     homeHeading: 'Useful reading before you order',
@@ -378,13 +378,13 @@ const en: Translations = {
         question: 'How much does it cost to build a web service?',
         answer:
           'It depends on the scope: the number of user roles, integrations, and screens. We give a free estimate ' +
-          'after a short call — with a list of features, a timeline, and a fixed price per stage.',
+          'after a short call, with a list of features, a timeline, and a fixed price per stage.',
       },
       {
         question: 'How long does development take?',
         answer:
-          'It depends on the requirements. A compact MVP with a clear scope can be launched very quickly — sometimes ' +
-          'in just a few days. Larger systems — marketplaces, messengers, desktop software — are built in iterations ' +
+          'It depends on the requirements. A compact MVP with a clear scope can be launched very quickly, sometimes ' +
+          'in just a few days. Larger systems (marketplaces, messengers, desktop software) are built in iterations ' +
           'with working demos along the way. We give exact timelines after reviewing your brief, together with the estimate.',
       },
       {
@@ -396,8 +396,8 @@ const en: Translations = {
       {
         question: 'Can you take over or migrate an existing project?',
         answer:
-          'Yes. We start with a code audit, then refactor or port the project — for example from PHP/Laravel to ' +
-          '.NET and Angular — preserving all users and data.',
+          'Yes. We start with a code audit, then refactor or port the project, for example from PHP/Laravel to ' +
+          '.NET and Angular, preserving all users and data.',
       },
       {
         question: 'Will the site be visible in Google and Yandex?',
@@ -425,7 +425,7 @@ const en: Translations = {
     whatsIncluded: 'What’s included',
     forWhom: 'Who it’s for',
     integrationsHeading: 'Integrations and services',
-    integrationsText: 'What we connect projects in this area to — data flows between systems on its own.',
+    integrationsText: 'What we connect projects in this area to: data flows between systems on its own.',
     relatedProjects: 'Projects in this area',
     otherServices: 'Other services',
     task: 'Task',
@@ -438,7 +438,7 @@ const en: Translations = {
     viewProject: 'Visit the website',
     screenshots: 'Screenshots',
     ctaHeading: 'Need something similar?',
-    ctaText: 'Tell us about your task — we’ll reply with a scope and cost estimate.',
+    ctaText: 'Tell us about your task and we’ll reply with a scope and cost estimate.',
     ctaButton: 'Discuss your project',
     loading: 'Loading…',
     notFoundTitle: 'Page not found',
@@ -457,15 +457,15 @@ const en: Translations = {
     navFaq: 'FAQ',
     heroBadge: 'Design studio · taking new projects',
     heroTitle: 'Design that makes your business easy to choose',
-    heroSubtitle: 'Graphic design and print, websites and apps, logos and brand identity, marketplace product cards, social media, presentations and packaging — from the first sketch to files ready for development or print.',
+    heroSubtitle: 'Graphic design and print, websites and apps, logos and brand identity, marketplace product cards, social media, presentations and packaging, from the first sketch to files ready for development or print.',
     heroCtaPrimary: 'Order design',
     heroCtaSecondary: 'See services',
     heroPoints: ['Figma source files', 'Responsive layouts', 'Revisions included', 'Print- and dev-ready files'],
     servicesHeading: 'Design services',
-    servicesSubheading: 'Pick what you need — or describe the task and we will suggest the right format.',
+    servicesSubheading: 'Pick what you need, or describe the task and we will suggest the right format.',
     more: 'Learn more',
     portfolioHeading: 'Our work',
-    portfolioSubheading: 'Brand identity, packaging, banners, emblems, patterns and lettering — selected projects by our designer.',
+    portfolioSubheading: 'Brand identity, packaging, banners, emblems, patterns and lettering: selected projects by our designer.',
     portfolioOpen: 'View work',
     portfolioImages: 'images',
     portfolioBehance: 'On Behance',
@@ -478,19 +478,19 @@ const en: Translations = {
       { title: 'Brief', description: 'We discuss the task, audience, competitors and references you like.' },
       { title: 'Concepts', description: 'Prototype or several design directions to choose from.' },
       { title: 'Design', description: 'The chosen direction is worked out in detail, with revisions along the way.' },
-      { title: 'Handoff', description: 'Source files, exports, guidelines — everything needed for development or print.' },
+      { title: 'Handoff', description: 'Source files, exports, guidelines: everything needed for development or print.' },
     ],
     faqHeading: 'Design FAQ',
     faqSubheading: 'Answers to what people usually ask before ordering design.',
     faq: [
-      { question: 'How long does a design project take?', answer: 'It depends on the scope and the number of revisions. A single banner or product card can be quick, a full brand identity or app design takes longer — we give a realistic estimate after the brief.' },
+      { question: 'How long does a design project take?', answer: 'It depends on the scope and the number of revisions. A single banner or product card can be quick, a full brand identity or app design takes longer: we give a realistic estimate after the brief.' },
       { question: 'How many revisions are included?', answer: 'Revisions are part of the work: we agree on the number of rounds in advance, and small edits within the agreed direction are always included.' },
       { question: 'What files will I get?', answer: 'Figma (or other) source files plus exports in the formats you need: SVG, PNG, PDF, print-ready files with bleed, and editable templates where it makes sense.' },
-      { question: 'Can you also build the website or app?', answer: 'Yes. Development is a separate section of this site — the design can go straight into development without losing anything in translation.' },
+      { question: 'Can you also build the website or app?', answer: 'Yes. Development is a separate section of this site: the design can go straight into development without losing anything in translation.' },
       { question: 'How much does design cost?', answer: 'The price depends on the brief: the number of pages, screens or items and the level of detail. Describe the task in the form below and we will reply with an estimate.' },
     ],
     contactHeading: 'Let’s discuss your design',
-    contactSubheading: 'Tell us what you need — we will reply with an estimate and suggestions.',
+    contactSubheading: 'Tell us what you need and we will reply with an estimate and suggestions.',
     contactServiceLabel: 'Design service',
     contactMessageLabel: 'What should be designed',
     requestPrefix: 'Design',
@@ -499,21 +499,21 @@ const en: Translations = {
     forWhom: 'Who it’s for',
     otherServices: 'Other design services',
     ctaHeading: 'Need this design?',
-    ctaText: 'Describe the task — we will reply with an estimate and suggestions.',
+    ctaText: 'Describe the task and we will reply with an estimate and suggestions.',
     ctaButton: 'Order design',
     footerTagline: 'POINTBREAK VexForge Lab. Web, UI/UX, brand and graphic design.',
   },
   sectionSwitch: {
     toDesignTitle: 'Need design?',
-    toDesignText: 'Websites, UI/UX, logos, marketplace cards, social media and more — in a separate design section.',
+    toDesignText: 'Websites, UI/UX, logos, marketplace cards, social media and more, in a separate design section.',
     toDesignButton: 'Go to design services',
     toDevTitle: 'Need IT development?',
-    toDevText: 'Web services, SaaS, marketplaces, real-time, desktop and mobile apps — in the IT development section.',
+    toDevText: 'Web services, SaaS, marketplaces, real-time, desktop and mobile apps, in the IT development section.',
     toDevButton: 'Go to IT development services',
   },
   contact: {
     heading: "Let's discuss your project",
-    subheading: "Tell us what you need — we'll reply and suggest the best way to start.",
+    subheading: "Tell us what you need and we'll reply and suggest the best way to start.",
     successMessage: "Request sent. We'll get back to you shortly.",
     sendError: "Couldn't send the request. Please try again in a few minutes or message us directly via the buttons above.",
     nameLabel: 'Name',
@@ -532,7 +532,7 @@ const en: Translations = {
     projectTypeLabel: 'Project type',
     projectTypePlaceholder: 'Need advice first',
     messageLabel: 'What do you need built',
-    messageError: 'Describe the task — even in a couple of sentences',
+    messageError: 'Describe the task, even in a couple of sentences',
     submit: 'Send request',
     submitting: 'Sending…',
   },
@@ -581,21 +581,21 @@ const ru: Translations = {
   },
   hero: {
     badge: 'POINTBREAK VexForge Lab · студия разработки',
-    title: 'Веб-сервисы, маркетплейсы и десктоп-приложения для задач, которые не решить шаблоном',
+    title: 'Веб-сервисы, маркетплейсы и десктоп-приложения под ваши процессы',
     subtitle:
-      'От SSR-каталогов и SaaS-кабинетов до мессенджеров с видеозвонками и десктоп-программ на плагинах. ' +
-      'Чистая архитектура, тесты и SEO — часть каждого проекта, а не опция.',
+      'Мы делали SSR-каталоги, SaaS-кабинеты, мессенджер с видеозвонками и десктоп-программу на плагинах. ' +
+      'В каждом проекте пишем тесты, настраиваем SEO и держим код в порядке, чтобы его было легко развивать.',
     ctaPrimary: 'Рассчитать стоимость проекта',
     ctaSecondary: 'Смотреть проекты',
   },
   services: {
-    heading: 'Услуги по решаемой задаче, а не по стеку',
-    subheading: 'Выбирайте направление по цели бизнеса — технологии подберём под неё.',
+    heading: 'Чем можем помочь',
+    subheading: 'Начните с задачи бизнеса, технологии подберём сами.',
     more: 'Подробнее',
   },
   stack: {
     heading: 'Стек, который выбирают ради надёжности, скорости и SEO',
-    subheading: 'Каждая часть стека решает конкретную бизнес-задачу — не только техническую.',
+    subheading: 'У каждой группы написано, что она даёт вашему проекту.',
   },
   whyUs: {
     label: 'Почему мы',
@@ -606,7 +606,7 @@ const ru: Translations = {
       { icon: 'lock', title: 'Код и сайт принадлежат вам', text: 'Передаём репозиторий, доступы к серверу и документацию. Продолжить проект сможет ваша команда или любой подрядчик.' },
       { icon: 'package', title: 'Без обязательной абонентки', text: 'Сайт работает без ежемесячной платы нам. Вы платите только за хостинг, а поддержку берёте, если она нужна.' },
       { icon: 'message', title: 'Напрямую с разработчиком', text: 'Без менеджеров и наценок агентства: вы общаетесь с теми, кто пишет код, и получаете цену в течение дня.' },
-      { icon: 'monitor', title: 'Рабочие демо по ходу работы', text: 'Показываем живой результат после каждого этапа, а не только в конце, чтобы вовремя поправить курс.' },
+      { icon: 'monitor', title: 'Рабочие демо по ходу работы', text: 'Показываем рабочую версию после каждого этапа, чтобы вовремя поправить курс.' },
       { icon: 'wrench', title: '2 недели бесплатных правок', text: 'После запуска бесплатно исправляем ошибки, а дальше остаёмся на связи для обновлений и новых функций.' },
     ],
   },
@@ -618,7 +618,7 @@ const ru: Translations = {
   },
   cases: {
     heading: 'Проекты',
-    subheading: 'Системы, которые мы спроектировали и построили, — и архитектура за ними.',
+    subheading: 'Системы, которые мы спроектировали и построили, и как они устроены внутри.',
     empty: 'Мы собираем первые кейсы — совсем скоро здесь появятся реальные результаты проектов.',
     taskLabel: 'Задача:',
     solutionLabel: 'Решение:',
@@ -784,11 +784,11 @@ const ru: Translations = {
     faqHeading: 'Частые вопросы о дизайне',
     faqSubheading: 'Ответы на то, что обычно спрашивают перед заказом дизайна.',
     faq: [
-      { question: 'Сколько времени занимает дизайн?', answer: 'Зависит от объёма и количества правок. Один баннер или карточку товара можно сделать быстро, полный фирменный стиль или дизайн приложения — дольше. Реальную оценку даю после брифа.' },
+      { question: 'Сколько времени занимает дизайн?', answer: 'Зависит от объёма и количества правок. Один баннер или карточку товара можно сделать быстро, полный фирменный стиль или дизайн приложения — дольше. Реальную оценку дадим после брифа.' },
       { question: 'Сколько правок входит в работу?', answer: 'Правки — часть работы: количество кругов согласуем заранее, а мелкие доработки в рамках выбранного направления всегда включены.' },
       { question: 'Какие файлы я получу?', answer: 'Исходники в Figma (или другой программе) и экспорт в нужных форматах: SVG, PNG, PDF, файлы для печати с вылетами, редактируемые шаблоны там, где это уместно.' },
       { question: 'Можно потом сделать по дизайну сайт или приложение?', answer: 'Да. Разработка — отдельный раздел этого сайта: дизайн можно сразу передать в разработку без потерь на стыке.' },
-      { question: 'Сколько стоит дизайн?', answer: 'Стоимость зависит от ТЗ: количества страниц, экранов или позиций и глубины проработки. Опишите задачу в форме ниже — пришлю оценку.' },
+      { question: 'Сколько стоит дизайн?', answer: 'Стоимость зависит от ТЗ: количества страниц, экранов или позиций и глубины проработки. Опишите задачу в форме ниже, и мы пришлём оценку.' },
     ],
     contactHeading: 'Обсудим ваш дизайн',
     contactSubheading: 'Расскажите, что нужно, — ответим с оценкой и предложениями.',
