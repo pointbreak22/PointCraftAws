@@ -430,7 +430,7 @@ export const BLOG_POST_DETAILS: Record<string, Record<ContentLocale, BlogPostDet
       sections: [
         {
           heading: 'Из чего складывается стоимость',
-          paragraphs: ['Интернет-магазин — это не одна страница, а набор модулей. Каждый добавляет работы:'],
+          paragraphs: ['Интернет-магазин состоит из модулей, и каждый из них увеличивает объём работы:'],
           list: [
             'Каталог: количество товаров, фильтры и фасеты, варианты (размеры, цвета), поиск.',
             'Корзина и оформление заказа: регистрация или покупка без неё, промокоды, минимальная сумма.',
@@ -496,7 +496,7 @@ export const BLOG_POST_DETAILS: Record<string, Record<ContentLocale, BlogPostDet
       sections: [
         {
           heading: 'What the cost is made of',
-          paragraphs: ['An online store is not one page but a set of modules. Each adds work:'],
+          paragraphs: ['An online store is made of modules, and each one adds to the scope of work:'],
           list: [
             'Catalog: number of products, filters and facets, variants (sizes, colors), search.',
             'Cart and checkout: sign-up or guest checkout, promo codes, minimum order.',

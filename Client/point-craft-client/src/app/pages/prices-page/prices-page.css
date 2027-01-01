@@ -15,7 +15,7 @@
   row-gap: 0.875rem;
 }
 
-/* Footer (term + «Подробнее») sits at the bottom of the card. */
+/* Footer (the "Details" link) sits at the bottom of the card. */
 .price-card > :last-child {
   align-self: end;
 }
@@ -26,4 +26,11 @@
 
 .no-scrollbar::-webkit-scrollbar {
   display: none;
+}
+
+/* On phones the category chips scroll sideways; fading the right edge shows there is more. */
+@media (max-width: 639px) {
+  .scroll-fade {
+    mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 3rem), transparent);
+  }
 }

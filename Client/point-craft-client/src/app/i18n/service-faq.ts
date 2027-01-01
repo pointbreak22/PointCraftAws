@@ -32,7 +32,7 @@ export const SERVICE_FAQ: Record<string, Record<Locale, ServiceFaqItem[]>> = {
       },
       {
         q: 'Сколько времени занимает разработка?',
-        a: 'Зависит от ТЗ: простого бота для заявок иногда запускаем за считаные дни, Mini App с оплатой и кабинетом — дольше. Точные сроки называем после обсуждения задачи.',
+        a: 'Зависит от ТЗ: простой бот для заявок делается быстрее, Mini App с оплатой и кабинетом — дольше. Точные сроки называем после обсуждения задачи.',
       },
       {
         q: 'Кто будет управлять ботом после запуска?',
@@ -54,7 +54,7 @@ export const SERVICE_FAQ: Record<string, Record<Locale, ServiceFaqItem[]>> = {
       },
       {
         q: 'How long does development take?',
-        a: 'It depends on the brief: a simple lead bot can sometimes go live in a matter of days, while a Mini App with payments and a client account takes longer. We give exact timelines after discussing the task.',
+        a: 'It depends on the brief: a simple lead bot is quicker to build, while a Mini App with payments and a client account takes longer. We give exact timelines after discussing the task.',
       },
       {
         q: 'Who manages the bot after launch?',
@@ -76,7 +76,7 @@ export const SERVICE_FAQ: Record<string, Record<Locale, ServiceFaqItem[]>> = {
       },
       {
         q: 'Cât durează dezvoltarea?',
-        a: 'Depinde de caietul de sarcini: un bot simplu pentru cereri poate fi lansat uneori în câteva zile, un Mini App cu plăți și cabinet, mai mult. Termenele exacte le numim după discutarea sarcinii.',
+        a: 'Depinde de caietul de sarcini: un bot simplu pentru cereri se face mai repede, un Mini App cu plăți și cabinet, mai mult. Termenele exacte le numim după discutarea sarcinii.',
       },
       {
         q: 'Cine administrează botul după lansare?',

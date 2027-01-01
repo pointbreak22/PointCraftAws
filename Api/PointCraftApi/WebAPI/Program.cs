@@ -152,6 +152,16 @@ builder.Services.AddRateLimiter(options =>
             Window = TimeSpan.FromMinutes(15),
             QueueLimit = 0,
         }));
+    // Admin login: caps password guessing per IP. Counts every attempt, so a real admin who
+    // mistypes a few times is still well inside the limit.
+    options.AddPolicy("admin-login", httpContext => RateLimitPartition.GetFixedWindowLimiter(
+        partitionKey: httpContext.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+        factory: _ => new FixedWindowRateLimiterOptions
+        {
+            PermitLimit = 10,
+            Window = TimeSpan.FromMinutes(15),
+            QueueLimit = 0,
+        }));
 });
 
 var app = builder.Build();

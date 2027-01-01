@@ -301,7 +301,7 @@ const en: Translations = {
     heading: 'Why clients choose us',
     subheading: 'What you get besides the code itself.',
     items: [
-      { icon: 'check', title: 'Price and timeline known upfront', text: 'After a free estimate we fix the price and timeline for each stage. You pay in stages, with no surprises at the end.' },
+      { icon: 'check', title: 'Price and stages known upfront', text: 'After a free estimate we fix the price and scope of each stage. You pay in stages, with no surprises at the end.' },
       { icon: 'lock', title: 'The code and the site are yours', text: 'We hand over the repository, server access and documentation. Your team or any other contractor can carry on.' },
       { icon: 'package', title: 'No mandatory subscription', text: 'The site keeps working without monthly payments to us. You pay only for hosting, and support only if you need it.' },
       { icon: 'message', title: 'Straight to the developer', text: 'No managers and no agency markup: you talk to the people who write the code, and get a price within a day.' },
@@ -312,7 +312,7 @@ const en: Translations = {
   process: {
     heading: 'A transparent way of working',
     subheading: 'Every stage ends with a concrete, checkable result.',
-    terms: ['Paid in stages: 30–50% upfront, the rest on delivery', 'A fixed price and timeline before work starts', '2 weeks of free fixes after launch'],
+    terms: ['Paid in stages: 30–50% upfront, the rest on delivery', 'A fixed price and scope before work starts', '2 weeks of free fixes after launch'],
     pricesLink: 'See prices',
   },
   cases: {
@@ -378,7 +378,7 @@ const en: Translations = {
         question: 'How much does it cost to build a web service?',
         answer:
           'It depends on the scope: the number of user roles, integrations, and screens. We give a free estimate ' +
-          'after a short call, with a list of features, a timeline, and a fixed price per stage.',
+          'after a short call, with a list of features and a fixed price per stage.',
       },
       {
         question: 'How long does development take?',
@@ -456,7 +456,7 @@ const en: Translations = {
     navPortfolio: 'Work',
     navFaq: 'FAQ',
     heroBadge: 'Design studio · taking new projects',
-    heroTitle: 'Design that makes your business easy to choose',
+    heroTitle: 'Design that helps customers choose you',
     heroSubtitle: 'Graphic design and print, websites and apps, logos and brand identity, marketplace product cards, social media, presentations and packaging, from the first sketch to files ready for development or print.',
     heroCtaPrimary: 'Order design',
     heroCtaSecondary: 'See services',
@@ -602,7 +602,7 @@ const ru: Translations = {
     heading: 'Почему с нами удобно работать',
     subheading: 'Что вы получаете, кроме самого кода.',
     items: [
-      { icon: 'check', title: 'Цена и сроки известны до старта', text: 'После бесплатной оценки фиксируем цену и сроки по этапам. Оплата по этапам, без сюрпризов в конце.' },
+      { icon: 'check', title: 'Цена и этапы известны до старта', text: 'После бесплатной оценки фиксируем цену и состав каждого этапа. Оплата по этапам, без сюрпризов в конце.' },
       { icon: 'lock', title: 'Код и сайт принадлежат вам', text: 'Передаём репозиторий, доступы к серверу и документацию. Продолжить проект сможет ваша команда или любой подрядчик.' },
       { icon: 'package', title: 'Без обязательной абонентки', text: 'Сайт работает без ежемесячной платы нам. Вы платите только за хостинг, а поддержку берёте, если она нужна.' },
       { icon: 'message', title: 'Напрямую с разработчиком', text: 'Без менеджеров и наценок агентства: вы общаетесь с теми, кто пишет код, и получаете цену в течение дня.' },
@@ -613,7 +613,7 @@ const ru: Translations = {
   process: {
     heading: 'Прозрачный процесс работы',
     subheading: 'Каждый этап заканчивается понятным результатом, который можно проверить.',
-    terms: ['Оплата по этапам: 30–50% предоплата, остаток после сдачи', 'Цена и сроки фиксируются до начала работы', '2 недели бесплатных правок после запуска'],
+    terms: ['Оплата по этапам: 30–50% предоплата, остаток после сдачи', 'Цена и состав этапов фиксируются до начала работы', '2 недели бесплатных правок после запуска'],
     pricesLink: 'Смотреть цены',
   },
   cases: {
@@ -679,7 +679,7 @@ const ru: Translations = {
         question: 'Сколько стоит разработка веб-сервиса?',
         answer:
           'Зависит от объёма: количества ролей пользователей, интеграций и экранов. Оценку делаем бесплатно ' +
-          'после короткого созвона — со списком функций, сроками и фиксированной ценой по этапам.',
+          'после короткого созвона — со списком функций и фиксированной ценой по этапам.',
       },
       {
         question: 'Сколько времени занимает разработка?',
@@ -757,7 +757,7 @@ const ru: Translations = {
     navPortfolio: 'Работы',
     navFaq: 'Вопросы',
     heroBadge: 'Студия дизайна · берём новые проекты',
-    heroTitle: 'Дизайн, с которым ваш бизнес легко выбрать',
+    heroTitle: 'Дизайн, который помогает клиентам выбрать вас',
     heroSubtitle: 'Графический дизайн и полиграфия, сайты и приложения, логотип и фирменный стиль, карточки для маркетплейсов, соцсети, презентации и упаковка — от первого эскиза до файлов, готовых к разработке или печати.',
     heroCtaPrimary: 'Заказать дизайн',
     heroCtaSecondary: 'Смотреть услуги',

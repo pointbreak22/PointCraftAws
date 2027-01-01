@@ -47,7 +47,7 @@
   /* text */
   --color-foreground: #f2f3f5;
   --color-muted-foreground: #9aa0ab;
-  --color-faint-foreground: #5b616d;
+  --color-faint-foreground: #7d8390;
 
   /* accent: blue -> cyan */
   --color-accent-400: #38bdf8;
@@ -79,7 +79,7 @@
 
   --color-foreground: #10131a;
   --color-muted-foreground: #4b5563;
-  --color-faint-foreground: #8a93a2;
+  --color-faint-foreground: #646b78;
 
   --color-online: #16a34a;
   --color-danger: #dc2626;

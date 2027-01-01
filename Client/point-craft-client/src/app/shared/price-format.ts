@@ -4,7 +4,7 @@ export type Currency = 'USD' | 'EUR' | 'MDL';
 export const CURRENCIES: Currency[] = ['USD', 'EUR', 'MDL'];
 
 // Prices are stored in USD. Conversion uses the National Bank of Moldova official rates
-// (21.12.2026: 1 USD = 18.7568 MDL, 1 EUR = 20.0942 MDL). Update together with PRICES_UPDATED.
+// (21.12.2026: 1 USD = 18.7568 MDL, 1 EUR = 20.0942 MDL). Update together with the prices in i18n/prices.ts.
 const USD_TO: Record<Currency, number> = {
   USD: 1,
   EUR: 18.7568 / 20.0942,
