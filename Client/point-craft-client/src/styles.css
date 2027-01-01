@@ -268,11 +268,14 @@
   font-weight: 800;
   letter-spacing: -0.03em;
   line-height: 0.8;
-  color: transparent;
-  -webkit-text-stroke: 1px color-mix(in oklab, var(--color-foreground) 9%, transparent);
-  background-image: linear-gradient(180deg, color-mix(in oklab, var(--color-foreground) 5%, transparent), transparent 85%);
-  -webkit-background-clip: text;
-  background-clip: text;
+  /* Manrope is a variable font whose glyphs are built from overlapping contours (the leg and bowl of R,
+     for example). A plain text-stroke outlines every contour, so the overlaps showed as stray lines inside
+     the letters. Painting the stroke first and an opaque fill over it hides the inner half of the stroke and
+     every overlap, leaving only the outer outline. The fill is a solid colour a shade off the footer
+     background, so it must stay opaque (a transparent or gradient fill brings the lines back). */
+  color: color-mix(in oklab, var(--color-foreground) 3%, var(--color-background));
+  -webkit-text-stroke: 2px color-mix(in oklab, var(--color-foreground) 12%, var(--color-background));
+  paint-order: stroke fill;
   user-select: none;
 }
 
