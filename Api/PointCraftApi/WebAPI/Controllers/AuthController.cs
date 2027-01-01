@@ -4,6 +4,7 @@ using System.Text;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.IdentityModel.Tokens;
 
 namespace WebAPI.Controllers;
@@ -18,6 +19,7 @@ public class AuthController(IConfiguration configuration) : ControllerBase
     private static readonly PasswordHasher<object> Hasher = new();
 
     [HttpPost("login")]
+    [EnableRateLimiting("admin-login")]
     public IActionResult Login([FromBody] LoginRequest request)
     {
         var username = configuration["Admin:Username"];

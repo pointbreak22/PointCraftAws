@@ -7,8 +7,7 @@ import { SiteHeader } from '../../components/site-header/site-header';
 import { SeoService } from '../../core/seo/seo.service';
 import { ORGANIZATION_ID, SITE_URL } from '../../core/seo/site';
 import { breadcrumbJsonLd } from '../../core/seo/structured-data';
-import { PRICE_CURRENCY, PRICE_GROUPS, PRICES_TEXT, PRICES_UPDATED } from '../../i18n/prices';
-import { formatBlogDate } from '../../shared/blog-date';
+import { PRICE_CURRENCY, PRICE_GROUPS, PRICES_TEXT } from '../../i18n/prices';
 import { CURRENCIES, Currency, formatPrice } from '../../shared/price-format';
 import { CurrencyStore } from '../../stores/currency.store';
 import { hasRomanian, localizePath } from '../../shared/locale-path';
@@ -34,7 +33,6 @@ export class PricesPage {
   protected readonly home = this.localeStore.home;
   protected readonly prefix = this.localeStore.prefix;
   protected readonly text = computed(() => PRICES_TEXT[this.localeStore.locale()]);
-  protected readonly updated = computed(() => formatBlogDate(PRICES_UPDATED, this.localeStore.locale()));
 
   protected readonly groups = computed(() => {
     const locale = this.localeStore.locale();

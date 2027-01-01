@@ -56,7 +56,7 @@ export const ro: Translations = {
     heading: 'De ce clienții lucrează cu noi',
     subheading: 'Ce primiți în afară de codul propriu-zis.',
     items: [
-      { icon: 'check', title: 'Prețul și termenul, cunoscute de la start', text: 'După o evaluare gratuită fixăm prețul și termenul pe etape. Plătiți pe etape, fără surprize la final.' },
+      { icon: 'check', title: 'Prețul și etapele, cunoscute de la start', text: 'După o evaluare gratuită fixăm prețul și conținutul fiecărei etape. Plătiți pe etape, fără surprize la final.' },
       { icon: 'lock', title: 'Codul și site-ul sunt ale dvs.', text: 'Predăm repository-ul, accesul la server și documentația. Proiectul poate fi continuat de echipa dvs. sau de orice alt contractor.' },
       { icon: 'package', title: 'Fără abonament obligatoriu', text: 'Site-ul funcționează fără plăți lunare către noi. Plătiți doar hostingul, iar suportul îl luați doar dacă aveți nevoie.' },
       { icon: 'message', title: 'Direct cu dezvoltatorul', text: 'Fără manageri și fără adaosul unei agenții: vorbiți cu cei care scriu codul și primiți prețul în aceeași zi.' },
@@ -67,7 +67,7 @@ export const ro: Translations = {
   process: {
     heading: 'Un proces de lucru transparent',
     subheading: 'Fiecare etapă se încheie cu un rezultat clar, pe care îl puteți verifica.',
-    terms: ['Plata pe etape: 30–50% avans, restul la predare', 'Prețul și termenul se fixează înainte de start', '2 săptămâni de corecturi gratuite după lansare'],
+    terms: ['Plata pe etape: 30–50% avans, restul la predare', 'Prețul și conținutul etapelor se fixează înainte de start', '2 săptămâni de corecturi gratuite după lansare'],
     pricesLink: 'Vezi prețurile',
   },
   cases: {
@@ -132,7 +132,7 @@ export const ro: Translations = {
         question: 'Cât costă dezvoltarea unui serviciu web?',
         answer:
           'Depinde de volum: numărul de roluri, integrări și ecrane. Prețurile de pornire sunt pe pagina „Prețuri”, ' +
-          'iar estimarea exactă o facem gratuit după o scurtă discuție, cu lista funcțiilor, termene și preț fix pe etape.',
+          'iar estimarea exactă o facem gratuit după o scurtă discuție, cu lista funcțiilor și preț fix pe etape.',
       },
       {
         question: 'Cât durează dezvoltarea?',
@@ -211,7 +211,7 @@ export const ro: Translations = {
     navPortfolio: 'Lucrări',
     navFaq: 'Întrebări',
     heroBadge: 'Studio de design · acceptăm proiecte noi',
-    heroTitle: 'Design care face ușoară alegerea afacerii dumneavoastră',
+    heroTitle: 'Design care îi ajută pe clienți să vă aleagă',
     heroSubtitle:
       'Design grafic și poligrafie, site-uri și aplicații, logo și identitate vizuală, carduri pentru marketplace-uri, rețele sociale, prezentări și ambalaje, de la prima schiță până la fișiere gata de dezvoltare sau tipar.',
     heroCtaPrimary: 'Comandă design',

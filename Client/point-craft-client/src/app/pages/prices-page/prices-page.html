@@ -34,12 +34,14 @@
             </button>
           }
         </div>
-        <p class="text-xs text-faint-foreground">{{ text().updated }} {{ updated() }}@if (currency() !== 'USD') { · {{ text().rateNote }} }</p>
+        @if (currency() !== 'USD') {
+          <p class="text-xs text-muted-foreground">{{ text().rateNote }}</p>
+        }
       </div>
 
       <nav
         [attr.aria-label]="text().heading"
-        class="no-scrollbar -mx-4 mt-8 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0"
+        class="no-scrollbar scroll-fade -mx-4 mt-8 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0"
       >
         <a
           [routerLink]="[]"
@@ -104,8 +106,7 @@
                   <p class="self-end text-lg font-bold text-foreground">{{ text().onRequest }}</p>
                 }
                 <p class="text-sm leading-relaxed text-muted-foreground">{{ item.includes }}</p>
-                <div class="flex items-center justify-between gap-3 border-t border-border pt-4 text-sm">
-                  <span class="text-faint-foreground">{{ item.term }}</span>
+                <div class="flex items-center justify-end gap-3 border-border text-sm" [class.border-t]="item.href" [class.pt-4]="item.href">
                   @if (item.href) {
                     <a
                       [routerLink]="item.href"

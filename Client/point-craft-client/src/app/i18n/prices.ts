@@ -7,9 +7,8 @@ import { PRICE_BADGES_RO, PRICE_GROUPS_RO, PRICE_ITEMS_RO, PRICES_TEXT_RO } from
 // 10%, rounded DOWN to a multiple of 50 (so the discount never rounds away). Custom development
 // is benchmarked against Moldovan freelancers (~25 $/h × typical hours), not studios; design and
 // small jobs against studio starting prices. WordPress/Tilda sites are offered since Dec 2026.
-// Prices are "from", in USD. Update the date in PRICES_UPDATED when you revise them.
+// Prices are "from", in USD.
 
-export const PRICES_UPDATED = '2026-12-21';
 export const PRICE_CURRENCY = 'USD';
 
 export interface PriceItem {
@@ -22,7 +21,7 @@ export interface PriceItem {
   href?: string;
   /** Short labels shown as chips under the title, e.g. "turnkey". */
   badges?: Record<Locale, string[]>;
-  text: Record<Locale, { title: string; includes: string; term: string }>;
+  text: Record<Locale, { title: string; includes: string }>;
 }
 
 export interface PriceGroup {
@@ -61,12 +60,10 @@ const BASE_PRICE_GROUPS: BaseGroup[] = [
           ru: {
             title: 'Сайт на WordPress или Tilda',
             includes: 'Сайт на готовой платформе со своей темой или вёрсткой: страницы, формы, адаптив, базовое SEO. Тексты, фото и новости вы правите сами в админке, без программиста.',
-            term: 'от 1 недели',
           },
           en: {
             title: 'WordPress or Tilda website',
             includes: 'A website on a ready-made platform with a custom theme or layout: pages, forms, mobile-friendly design, basic SEO. You edit texts, photos and news yourself in the admin panel, no developer needed.',
-            term: 'from 1 week',
           },
         },
       },
@@ -78,12 +75,10 @@ const BASE_PRICE_GROUPS: BaseGroup[] = [
           ru: {
             title: 'Лендинг под ключ',
             includes: 'Одностраничный сайт под продукт или услугу: дизайн, вёрстка, форма заявки с уведомлением в Telegram или на почту, адаптив под телефоны, базовое SEO и запуск на домене.',
-            term: 'от 1 недели',
           },
           en: {
             title: 'Turnkey landing page',
             includes: 'A one-page site for a product or service: design, build, a lead form with Telegram or email alerts, mobile-friendly layout, basic SEO and launch on your domain.',
-            term: 'from 1 week',
           },
         },
       },
@@ -94,12 +89,10 @@ const BASE_PRICE_GROUPS: BaseGroup[] = [
           ru: {
             title: 'Редизайн сайта',
             includes: 'Новый современный дизайн и вёрстка для вашего сайта: разбираем, что мешает клиентам, переделываем структуру и экраны, адаптируем под телефоны и переносим контент без потери позиций в поиске.',
-            term: 'от 2 недель',
           },
           en: {
             title: 'Website redesign',
             includes: 'A fresh, modern design and build for your existing site: we find what gets in customers’ way, rework the structure and screens, make it mobile-friendly and move the content over without losing search rankings.',
-            term: 'from 2 weeks',
           },
         },
       },
@@ -111,12 +104,10 @@ const BASE_PRICE_GROUPS: BaseGroup[] = [
           ru: {
             title: 'Корпоративный сайт',
             includes: 'Многостраничный сайт компании: услуги, кейсы, блог или новости, формы заявок, несколько языков, админка для текстов и новостей, базовое SEO и деплой на ваш сервер. Без регистрации пользователей и личных кабинетов.',
-            term: 'от 2 недель',
           },
           en: {
             title: 'Corporate website',
             includes: 'A multi-page company website: services, case studies, a blog or news, lead forms, several languages, an admin panel for texts and news, basic SEO and deployment to your server. No user sign-up or client accounts.',
-            term: 'from 2 weeks',
           },
         },
       },
@@ -129,12 +120,10 @@ const BASE_PRICE_GROUPS: BaseGroup[] = [
           ru: {
             title: 'Веб-сервис или личный кабинет',
             includes: 'Готовый сервис под ключ: SPA-фронтенд и бэкенд, роли и авторизация, админ-панель для управления данными и пользователями, парсер или бот по задаче, деплой на ваш сервер и передача доступов. Без платёжной системы и SEO.',
-            term: 'от 3 недель',
           },
           en: {
             title: 'Web service or client portal',
             includes: 'A turnkey service: SPA frontend and backend, roles and auth, an admin panel to manage data and users, a scraper or bot as needed, deployment to your server and handover of access. No payment system or SEO.',
-            term: 'from 3 weeks',
           },
         },
       },
@@ -147,12 +136,10 @@ const BASE_PRICE_GROUPS: BaseGroup[] = [
           ru: {
             title: 'B2B-портал для оптовиков и дилеров',
             includes: 'Кабинет оптового клиента: индивидуальные цены и скидки, каталог с остатками, заказы и их статусы, счета и акты сверки. Обмен с 1С (товары, цены, остатки, заказы), роли для менеджеров и дилеров, админка.',
-            term: 'от 4 недель',
           },
           en: {
             title: 'B2B portal for wholesale & dealers',
             includes: 'A wholesale client account: per-client prices and discounts, a catalog with stock levels, orders and their statuses, invoices and statements. Sync with 1C (products, prices, stock, orders), roles for managers and dealers, admin panel.',
-            term: 'from 4 weeks',
           },
         },
       },
@@ -165,12 +152,10 @@ const BASE_PRICE_GROUPS: BaseGroup[] = [
           ru: {
             title: 'SaaS с подписками',
             includes: 'Под ключ: всё из веб-сервиса плюс тарифы, оплата подписки, биллинг и лимиты по тарифу, SEO-страницы для привлечения клиентов. В админке — пользователи, тарифы, платежи и статистика.',
-            term: 'от 4 недель',
           },
           en: {
             title: 'SaaS with subscriptions',
             includes: 'Turnkey: everything in a web service plus plans, subscription payments, billing and plan limits, SEO pages to attract customers. The admin panel covers users, plans, payments and stats.',
-            term: 'from 4 weeks',
           },
         },
       },
@@ -183,12 +168,10 @@ const BASE_PRICE_GROUPS: BaseGroup[] = [
           ru: {
             title: 'Маркетплейс или интернет-магазин на заказ',
             includes: 'Под ключ: каталог с фильтрами, платёжная система, SEO (SSR, мета, sitemap), кабинеты покупателей и продавцов, интеграции. В админке — товары, заказы, клиенты и статусы.',
-            term: 'от 4 недель',
           },
           en: {
             title: 'Custom marketplace or online store',
             includes: 'Turnkey: filtered catalog, payment system, SEO (SSR, meta, sitemap), buyer and seller accounts, integrations. The admin panel covers products, orders, customers and statuses.',
-            term: 'from 4 weeks',
           },
         },
       },
@@ -200,12 +183,10 @@ const BASE_PRICE_GROUPS: BaseGroup[] = [
           ru: {
             title: 'Чат, уведомления, видеозвонки',
             includes: 'Real-time модуль в ваш продукт или отдельное приложение на SignalR / WebRTC.',
-            term: 'от 3 недель',
           },
           en: {
             title: 'Chat, notifications, video calls',
             includes: 'A real-time module for your product or a standalone app on SignalR / WebRTC.',
-            term: 'from 3 weeks',
           },
         },
       },
@@ -217,12 +198,10 @@ const BASE_PRICE_GROUPS: BaseGroup[] = [
           ru: {
             title: 'Десктоп-приложение для Windows, macOS, Linux',
             includes: 'Кроссплатформенное приложение с установщиком и автообновлением.',
-            term: 'от 4 недель',
           },
           en: {
             title: 'Desktop app for Windows, macOS, Linux',
             includes: 'A cross-platform app with an installer and auto-updates.',
-            term: 'from 4 weeks',
           },
         },
       },
@@ -234,12 +213,10 @@ const BASE_PRICE_GROUPS: BaseGroup[] = [
           ru: {
             title: 'Миграция и рефакторинг legacy',
             includes: 'Аудит кода, план переноса, поэтапная миграция без остановки работы.',
-            term: 'от 3 недель',
           },
           en: {
             title: 'Legacy migration & refactoring',
             includes: 'Code audit, migration plan, step-by-step move with no downtime.',
-            term: 'from 3 weeks',
           },
         },
       },
@@ -267,12 +244,10 @@ const BASE_PRICE_GROUPS: BaseGroup[] = [
           ru: {
             title: 'Telegram-бот',
             includes: 'Меню и сценарии, заявки и оплата, уведомления менеджеру, админка.',
-            term: 'от 1 недели',
           },
           en: {
             title: 'Telegram bot',
             includes: 'Menus and flows, orders and payments, manager notifications, admin.',
-            term: 'from 1 week',
           },
         },
       },
@@ -284,12 +259,10 @@ const BASE_PRICE_GROUPS: BaseGroup[] = [
           ru: {
             title: 'Telegram Mini App',
             includes: 'Веб-приложение внутри Telegram: каталог, корзина, запись или личный кабинет, вход без регистрации, оплата, бот в комплекте.',
-            term: 'от 2 недель',
           },
           en: {
             title: 'Telegram Mini App',
             includes: 'A web app inside Telegram: catalog, cart, booking or dashboard, no-signup login, payments, bot included.',
-            term: 'from 2 weeks',
           },
         },
       },
@@ -301,12 +274,10 @@ const BASE_PRICE_GROUPS: BaseGroup[] = [
           ru: {
             title: 'Мобильное приложение (iOS и Android)',
             includes: 'Одно приложение на React Native для iOS и Android: вход и профиль, push-уведомления, связь с вашим API или бэкендом, публикация в Google Play и App Store. Нативная разработка на Kotlin — по запросу.',
-            term: 'от 4 недель',
           },
           en: {
             title: 'Mobile app (iOS & Android)',
             includes: 'One React Native app for iOS and Android: sign-in and profile, push notifications, connection to your API or backend, release to Google Play and the App Store. Native Kotlin development on request.',
-            term: 'from 4 weeks',
           },
         },
       },
@@ -318,12 +289,10 @@ const BASE_PRICE_GROUPS: BaseGroup[] = [
           ru: {
             title: 'Парсер цен и данных',
             includes: 'Сбор с сайтов и маркетплейсов, выгрузка в Excel / Google Sheets / 1С / Битрикс, расписание.',
-            term: 'от 3 дней',
           },
           en: {
             title: 'Price & data scraper',
             includes: 'Collects from sites and marketplaces, exports to Excel / Google Sheets / your CMS, on a schedule.',
-            term: 'from 3 days',
           },
         },
       },
@@ -350,12 +319,10 @@ const BASE_PRICE_GROUPS: BaseGroup[] = [
           ru: {
             title: 'Подключение ИИ по API',
             includes: 'ИИ в готовый сервис или бот: генерация текстов, ответы на вопросы, разбор заявок, саммари; промпты, лимиты, логирование. Токены оплачиваются отдельно.',
-            term: 'от 3 дней',
           },
           en: {
             title: 'AI via API',
             includes: 'AI in your existing service or bot: text generation, Q&A, request triage, summaries; prompts, limits, logging. Tokens billed separately.',
-            term: 'from 3 days',
           },
         },
       },
@@ -366,12 +333,10 @@ const BASE_PRICE_GROUPS: BaseGroup[] = [
           ru: {
             title: 'Локальная модель на вашем сервере',
             includes: 'Развёртывание через Ollama или vLLM, API к модели, подключение к вашему сервису, проверка скорости и качества. Данные не уходят наружу.',
-            term: 'от 4 дней',
           },
           en: {
             title: 'Local model on your server',
             includes: 'Deployment with Ollama or vLLM, a model API, hookup to your service, speed and quality checks. Data never leaves your server.',
-            term: 'from 4 days',
           },
         },
       },
@@ -383,12 +348,10 @@ const BASE_PRICE_GROUPS: BaseGroup[] = [
           ru: {
             title: 'ИИ-ассистент по вашим данным',
             includes: 'Отвечает по любым вашим источникам — документы, сайт и база знаний, переписка, записи звонков, сканы, каталоги — со ссылками на источник. Чат в кабинете или Telegram.',
-            term: 'от 2 недель',
           },
           en: {
             title: 'AI assistant over your data',
             includes: 'Answers from any of your sources (documents, website and knowledge base, chats, call recordings, scans, catalogs) with source links. Chat in a dashboard or Telegram.',
-            term: 'from 2 weeks',
           },
         },
       },
@@ -398,12 +361,10 @@ const BASE_PRICE_GROUPS: BaseGroup[] = [
           ru: {
             title: 'Мультиагентная ИИ-система',
             includes: 'Несколько ИИ-агентов, которые сами собирают данные (почта, CRM, GPS, банк, документы), работают по расписанию и событиям, находят отклонения, готовят отчёты и уведомления. Единая база, кабинет, журнал действий.',
-            term: 'по этапам',
           },
           en: {
             title: 'Multi-agent AI system',
             includes: 'Several AI agents that collect data on their own (email, CRM, GPS, bank, documents), run on schedules and events, flag anomalies, prepare reports and alerts. One database, a dashboard, an action log.',
-            term: 'in stages',
           },
         },
       },
@@ -431,12 +392,10 @@ const BASE_PRICE_GROUPS: BaseGroup[] = [
           ru: {
             title: 'SEO-аудит и ускорение сайта',
             includes: 'Технический аудит, Core Web Vitals, индексация, список правок по приоритету.',
-            term: 'от 3 дней',
           },
           en: {
             title: 'SEO audit & site speed',
             includes: 'Technical audit, Core Web Vitals, indexing, a prioritised fix list.',
-            term: 'from 3 days',
           },
         },
       },
@@ -448,12 +407,10 @@ const BASE_PRICE_GROUPS: BaseGroup[] = [
           ru: {
             title: 'Деплой, Docker и CI/CD',
             includes: 'Сервер или облако, Docker, автодеплой, HTTPS, бэкапы и мониторинг.',
-            term: 'от 3 дней',
           },
           en: {
             title: 'Deployment, Docker & CI/CD',
             includes: 'Server or cloud, Docker, auto-deploy, HTTPS, backups and monitoring.',
-            term: 'from 3 days',
           },
         },
       },
@@ -465,12 +422,10 @@ const BASE_PRICE_GROUPS: BaseGroup[] = [
           ru: {
             title: 'Почасовые доработки',
             includes: 'Задачи, которые не подходят под пакеты: правки, новые функции, рефакторинг, консультации, код-ревью. Оценка в часах до начала работы.',
-            term: 'от 1 часа',
           },
           en: {
             title: 'Hourly work',
             includes: 'Tasks that don’t fit a package: fixes, new features, refactoring, consulting, code review. Estimated in hours before work starts.',
-            term: 'from 1 hour',
           },
         },
       },
@@ -483,12 +438,10 @@ const BASE_PRICE_GROUPS: BaseGroup[] = [
           ru: {
             title: 'Техподдержка и развитие',
             includes: 'До 10 часов в месяц: правки, обновления, мелкие доработки, контроль работы сайта.',
-            term: 'ежемесячно',
           },
           en: {
             title: 'Support & ongoing development',
             includes: 'Up to 10 hours a month: fixes, updates, small features, uptime checks.',
-            term: 'monthly',
           },
         },
       },
@@ -513,8 +466,8 @@ const BASE_PRICE_GROUPS: BaseGroup[] = [
         from: 300,
         href: '/design/web-design',
         text: {
-          ru: { title: 'Дизайн лендинга в Figma', includes: 'Макет десктоп + мобильная версия, UI-кит.', term: 'от 5 дней' },
-          en: { title: 'Landing page design in Figma', includes: 'Desktop + mobile layouts, UI kit.', term: 'from 5 days' },
+          ru: { title: 'Дизайн лендинга в Figma', includes: 'Макет десктоп + мобильная версия, UI-кит.' },
+          en: { title: 'Landing page design in Figma', includes: 'Desktop + mobile layouts, UI kit.' },
         },
       },
       {
@@ -522,8 +475,8 @@ const BASE_PRICE_GROUPS: BaseGroup[] = [
         from: 800,
         href: '/design/ui-ux-design',
         text: {
-          ru: { title: 'UI/UX приложения или сервиса', includes: 'Прототип, ключевые экраны, дизайн-система.', term: 'от 2 недель' },
-          en: { title: 'App or service UI/UX', includes: 'Prototype, key screens, design system.', term: 'from 2 weeks' },
+          ru: { title: 'UI/UX приложения или сервиса', includes: 'Прототип, ключевые экраны, дизайн-система.' },
+          en: { title: 'App or service UI/UX', includes: 'Prototype, key screens, design system.' },
         },
       },
       {
@@ -531,8 +484,8 @@ const BASE_PRICE_GROUPS: BaseGroup[] = [
         from: 200,
         href: '/design/logo-branding',
         text: {
-          ru: { title: 'Логотип', includes: '3 концепции, доработка выбранной, исходники.', term: 'от 5 дней' },
-          en: { title: 'Logo', includes: '3 concepts, refinement of the chosen one, source files.', term: 'from 5 days' },
+          ru: { title: 'Логотип', includes: '3 концепции, доработка выбранной, исходники.' },
+          en: { title: 'Logo', includes: '3 concepts, refinement of the chosen one, source files.' },
         },
       },
       {
@@ -540,8 +493,8 @@ const BASE_PRICE_GROUPS: BaseGroup[] = [
         from: 600,
         href: '/design/logo-branding',
         text: {
-          ru: { title: 'Фирменный стиль', includes: 'Логотип, цвета, шрифты, носители, мини-брендбук.', term: 'от 2 недель' },
-          en: { title: 'Brand identity', includes: 'Logo, colours, typefaces, applications, mini brand book.', term: 'from 2 weeks' },
+          ru: { title: 'Фирменный стиль', includes: 'Логотип, цвета, шрифты, носители, мини-брендбук.' },
+          en: { title: 'Brand identity', includes: 'Logo, colours, typefaces, applications, mini brand book.' },
         },
       },
       {
@@ -549,8 +502,8 @@ const BASE_PRICE_GROUPS: BaseGroup[] = [
         from: 150,
         href: '/design/marketplace-design',
         text: {
-          ru: { title: 'Карточки для маркетплейсов', includes: 'Пакет из 10 слайдов: главный кадр и инфографика.', term: 'от 3 дней' },
-          en: { title: 'Marketplace product cards', includes: 'A set of 10 slides: hero image and infographics.', term: 'from 3 days' },
+          ru: { title: 'Карточки для маркетплейсов', includes: 'Пакет из 10 слайдов: главный кадр и инфографика.' },
+          en: { title: 'Marketplace product cards', includes: 'A set of 10 slides: hero image and infographics.' },
         },
       },
       {
@@ -558,8 +511,8 @@ const BASE_PRICE_GROUPS: BaseGroup[] = [
         from: 100,
         href: '/design/social-media-design',
         text: {
-          ru: { title: 'Креативы для соцсетей и рекламы', includes: 'Пакет из 10 макетов в едином стиле.', term: 'от 3 дней' },
-          en: { title: 'Social media & ad creatives', includes: 'A set of 10 designs in one style.', term: 'from 3 days' },
+          ru: { title: 'Креативы для соцсетей и рекламы', includes: 'Пакет из 10 макетов в едином стиле.' },
+          en: { title: 'Social media & ad creatives', includes: 'A set of 10 designs in one style.' },
         },
       },
       {
@@ -567,8 +520,8 @@ const BASE_PRICE_GROUPS: BaseGroup[] = [
         from: 150,
         href: '/design/presentation-design',
         text: {
-          ru: { title: 'Презентация', includes: 'До 10 слайдов, PDF и редактируемый файл.', term: 'от 3 дней' },
-          en: { title: 'Presentation', includes: 'Up to 10 slides, PDF and an editable file.', term: 'from 3 days' },
+          ru: { title: 'Презентация', includes: 'До 10 слайдов, PDF и редактируемый файл.' },
+          en: { title: 'Presentation', includes: 'Up to 10 slides, PDF and an editable file.' },
         },
       },
       {
@@ -576,8 +529,8 @@ const BASE_PRICE_GROUPS: BaseGroup[] = [
         from: 250,
         href: '/design/packaging-design',
         text: {
-          ru: { title: 'Упаковка или этикетка', includes: 'Дизайн и подготовка к печати по техтребованиям типографии.', term: 'от 1 недели' },
-          en: { title: 'Packaging or label', includes: 'Design and print-ready files to the printer’s specs.', term: 'from 1 week' },
+          ru: { title: 'Упаковка или этикетка', includes: 'Дизайн и подготовка к печати по техтребованиям типографии.' },
+          en: { title: 'Packaging or label', includes: 'Design and print-ready files to the printer’s specs.' },
         },
       },
       {
@@ -585,8 +538,8 @@ const BASE_PRICE_GROUPS: BaseGroup[] = [
         from: 50,
         href: '/design/graphic-design',
         text: {
-          ru: { title: 'Полиграфия', includes: 'Листовка, визитка, баннер — один макет.', term: 'от 2 дней' },
-          en: { title: 'Print design', includes: 'Flyer, business card, banner: one design.', term: 'from 2 days' },
+          ru: { title: 'Полиграфия', includes: 'Листовка, визитка, баннер — один макет.' },
+          en: { title: 'Print design', includes: 'Flyer, business card, banner: one design.' },
         },
       },
     ],
@@ -621,7 +574,6 @@ export const PRICES_TEXT: Record<
     faqHeading: string;
     faq: { q: string; a: string }[];
     more: string;
-    updated: string;
     notesHeading: string;
     notes: string[];
     ctaHeading: string;
@@ -635,7 +587,7 @@ export const PRICES_TEXT: Record<
       'Сколько стоит сайт, MVP, веб-сервис, SaaS, интернет-магазин, Telegram-бот, парсер, интеграция ИИ и дизайн. Кишинёв, Тирасполь, вся Молдова и удалённо.',
     heading: 'Цены',
     subheading:
-      'Стартовые цены на основные услуги. Итоговую сумму и сроки фиксируем после короткого брифа.',
+      'Стартовые цены на основные услуги. Итоговую сумму и этапы согласуем после короткого брифа.',
     from: 'от',
     perMonth: '/ мес',
     perHour: '/ час',
@@ -648,15 +600,15 @@ export const PRICES_TEXT: Record<
     faq: [
       {
         q: 'Почему цена указана «от»?',
-        a: 'Это стоимость базового объёма из карточки. Точная сумма зависит от числа экранов, ролей, интеграций и сроков — её мы называем после брифа и фиксируем до начала работы.',
+        a: 'Это стоимость базового объёма из карточки. Точная сумма зависит от числа экранов, ролей, интеграций и сложности — её мы называем после брифа и фиксируем до начала работы.',
       },
       {
         q: 'Можно сделать дешевле?',
-        a: 'Да, если урезать первую версию: запустить MVP с главными функциями, а остальное добавить позже. Скидку ради скидки не даю — экономия идёт за счёт объёма, а не качества.',
+        a: 'Да, если урезать первую версию: запустить MVP с главными функциями, а остальное добавить позже. Скидку ради скидки не даём: экономия идёт за счёт объёма, а не качества.',
       },
       {
         q: 'Изменится ли цена в процессе?',
-        a: 'Нет, если не меняется задача. Новые функции, которых не было в ТЗ, оцениваю отдельно и начинаю только после вашего согласия.',
+        a: 'Нет, если не меняется задача. Новые функции, которых не было в ТЗ, оцениваем отдельно и начинаем только после вашего согласия.',
       },
       {
         q: 'Как оплатить, если я не в Молдове?',
@@ -668,20 +620,19 @@ export const PRICES_TEXT: Record<
       },
       {
         q: 'Что входит в поддержку после запуска?',
-        a: '2 недели бесплатно исправляю найденные ошибки. Дальше — пакет поддержки от $350 в месяц или почасовые доработки от $25 в час.',
+        a: '2 недели бесплатно исправляем найденные ошибки. Дальше — пакет поддержки от $350 в месяц или почасовые доработки от $25 в час.',
       },
     ],
     more: 'Подробнее',
-    updated: 'Цены актуальны на',
     notesHeading: 'Как формируется цена',
     notes: [
       'Цена «от» — за базовый объём, описанный в карточке. Дополнительные страницы, языки и интеграции считаются отдельно.',
-      'Работаю по этапам: предоплата 30–50%, остаток после сдачи. Можно платить в леях, евро или долларах по курсу.',
+      'Работаем по этапам: предоплата 30–50%, остаток после сдачи. Можно платить в леях, евро или долларах по курсу.',
       'Домен, хостинг и платные сервисы оплачиваются отдельно и оформляются на вас.',
       'После запуска — 2 недели бесплатных правок по найденным ошибкам.',
     ],
     ctaHeading: 'Нужна точная оценка?',
-    ctaText: 'Опишите задачу — отвечу с ценой и сроками в течение дня.',
+    ctaText: 'Опишите задачу, и в течение дня мы ответим с оценкой стоимости.',
     ctaButton: 'Обсудить проект',
   },
   en: {
@@ -690,7 +641,7 @@ export const PRICES_TEXT: Record<
       'What a website, MVP, web service, SaaS, online store, Telegram bot, scraper, AI integration or design costs. Chișinău, Tiraspol, Moldova and remote.',
     heading: 'Prices',
     subheading:
-      'Starting prices for the main services. The final quote and timeline are fixed after a short brief.',
+      'Starting prices for the main services. The final quote and stages are agreed after a short brief.',
     from: 'from',
     perMonth: '/ mo',
     perHour: '/ hr',
@@ -703,7 +654,7 @@ export const PRICES_TEXT: Record<
     faq: [
       {
         q: 'Why are prices shown as “from”?',
-        a: 'That is the price of the basic scope on the card. The exact amount depends on screens, roles, integrations and deadlines: I quote it after a brief and fix it before work starts.',
+        a: 'That is the price of the basic scope on the card. The exact amount depends on screens, roles, integrations and complexity: we quote it after a brief and fix it before work starts.',
       },
       {
         q: 'Can it be cheaper?',
@@ -727,7 +678,6 @@ export const PRICES_TEXT: Record<
       },
     ],
     more: 'Details',
-    updated: 'Prices as of',
     notesHeading: 'How pricing works',
     notes: [
       'A "from" price covers the basic scope shown on the card. Extra pages, languages and integrations are quoted separately.',
@@ -736,7 +686,7 @@ export const PRICES_TEXT: Record<
       'After launch, 2 weeks of free fixes for any bugs found.',
     ],
     ctaHeading: 'Need an exact quote?',
-    ctaText: 'Describe the task and I’ll reply with a price and timeline within a day.',
+    ctaText: 'Describe the task and we’ll reply with a price estimate within a day.',
     ctaButton: 'Discuss your project',
   },
   ro: PRICES_TEXT_RO,
