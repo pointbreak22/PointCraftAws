@@ -38,7 +38,7 @@ export class ContactSection {
       return {
         heading: t.design.contactHeading,
         subheading: t.design.contactSubheading,
-        badge: t.design.heroCtaPrimary,
+        badge: t.contact.badge,
         projectTypeLabel: t.design.contactServiceLabel,
         messageLabel: t.design.contactMessageLabel,
         // Sent as "Дизайн: …" so a design request is told apart from a development one in the inbox.
@@ -51,7 +51,7 @@ export class ContactSection {
     return {
       heading: t.contact.heading,
       subheading: t.contact.subheading,
-      badge: t.nav.discussProject,
+      badge: t.contact.badge,
       projectTypeLabel: t.contact.projectTypeLabel,
       messageLabel: t.contact.messageLabel,
       options: this.contentStore.services().map((service) => ({ id: service.id, label: service.title, value: service.title })),
