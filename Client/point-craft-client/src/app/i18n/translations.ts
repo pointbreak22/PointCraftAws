@@ -91,6 +91,7 @@ export interface Translations {
     edge: string;
     otherTask: string;
     otherTaskButton: string;
+    otherTaskText: string;
     crumb: string;
     features: string;
     audience: string;
@@ -216,6 +217,7 @@ export interface Translations {
     toDevButton: string;
   };
   contact: {
+    badge: string;
     heading: string;
     subheading: string;
     successMessage: string;
@@ -310,7 +312,7 @@ const en: Translations = {
     ],
   },
   process: {
-    heading: 'A transparent way of working',
+    heading: 'From brief to launch',
     subheading: 'Every stage ends with a concrete, checkable result.',
     terms: ['Paid in stages: 30–50% upfront, the rest on delivery', 'A fixed price and scope before work starts', '2 weeks of free fixes after launch'],
     pricesLink: 'See prices',
@@ -326,17 +328,18 @@ const en: Translations = {
   ideas: {
     heading: 'Projects we can take on at any moment',
     subheading:
-      'Ten products businesses ask for most often on freelance marketplaces and forums. Each one is ready to start: ' +
-      'pick an idea or bring your own.',
+      'Ten products businesses ask for most often on freelance marketplaces and forums. ' +
+      'We can start any of them right away: pick one or bring your own.',
     badge: 'Ready to start',
     more: 'What’s inside',
-    rankingNote: 'Ranked by demand on freelance marketplaces and forums and by how few ready-made alternatives there are.',
+    rankingNote: 'Higher on the list means more demand and fewer ready-made alternatives.',
     demand: 'Demand',
     gap: 'Few alternatives',
     outOf: 'out of',
     edge: 'Why build it custom',
     otherTask: 'Your task is not on the list?',
     otherTaskButton: 'Describe it',
+    otherTaskText: 'We’ll shape a solution around your process and name the price before we start.',
     crumb: 'Ready-to-start projects',
     features: 'What the product does',
     audience: 'Who orders it',
@@ -512,6 +515,7 @@ const en: Translations = {
     toDevButton: 'Go to IT development services',
   },
   contact: {
+    badge: 'Contact',
     heading: "Let's discuss your project",
     subheading: "Tell us what you need and we'll reply and suggest the best way to start.",
     successMessage: "Request sent. We'll get back to you shortly.",
@@ -611,7 +615,7 @@ const ru: Translations = {
     ],
   },
   process: {
-    heading: 'Прозрачный процесс работы',
+    heading: 'От задачи до запуска',
     subheading: 'Каждый этап заканчивается понятным результатом, который можно проверить.',
     terms: ['Оплата по этапам: 30–50% предоплата, остаток после сдачи', 'Цена и состав этапов фиксируются до начала работы', '2 недели бесплатных правок после запуска'],
     pricesLink: 'Смотреть цены',
@@ -628,16 +632,17 @@ const ru: Translations = {
     heading: 'Проекты, за которые можем взяться в любой момент',
     subheading:
       'Десять продуктов, которые бизнес чаще всего заказывает на фриланс-биржах и обсуждает на форумах. ' +
-      'Каждый готов начать сразу — выберите идею или предложите свою.',
-    badge: 'Готов начать',
+      'Любой из них можем начать сразу: выберите идею или предложите свою.',
+    badge: 'Готовы начать',
     more: 'Что входит',
-    rankingNote: 'Отсортировано по спросу на фриланс-биржах и форумах и по тому, насколько мало готовых аналогов.',
+    rankingNote: 'Чем выше в списке, тем больше спрос и меньше готовых аналогов.',
     demand: 'Спрос',
     gap: 'Мало аналогов',
     outOf: 'из',
     edge: 'Почему на заказ',
     otherTask: 'Вашей задачи нет в списке?',
     otherTaskButton: 'Опишите её',
+    otherTaskText: 'Соберём решение под ваш процесс и назовём цену до старта.',
     crumb: 'Готовые к старту проекты',
     features: 'Что умеет продукт',
     audience: 'Кому подходит',
@@ -813,8 +818,9 @@ const ru: Translations = {
     toDevButton: 'Перейти к услугам IT-разработки',
   },
   contact: {
+    badge: 'Контакты',
     heading: 'Обсудим ваш проект',
-    subheading: 'Расскажите, что нужно, — ответим и подскажем, с чего лучше начать.',
+    subheading: 'Расскажите, что нужно сделать. Ответим и подскажем, с чего лучше начать.',
     successMessage: 'Заявка отправлена. Мы свяжемся с вами в ближайшее время.',
     sendError: 'Не удалось отправить заявку. Попробуйте ещё раз через пару минут или напишите нам напрямую кнопками выше.',
     nameLabel: 'Имя',

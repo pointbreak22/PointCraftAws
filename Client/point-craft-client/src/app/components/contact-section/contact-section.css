@@ -9,3 +9,20 @@
   background-size: 1.1rem;
   cursor: pointer;
 }
+
+/* Direct contact rows next to the form: full-width, easy to tap. */
+.contact-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  padding: 0.75rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-foreground);
+  transition: border-color 150ms;
+}
+.contact-link:hover { border-color: color-mix(in oklab, var(--color-accent-500) 50%, transparent); }
+.contact-link:focus-visible { outline: 2px solid var(--color-accent-500); outline-offset: 2px; }

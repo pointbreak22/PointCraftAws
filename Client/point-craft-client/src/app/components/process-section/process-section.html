@@ -1,36 +1,28 @@
 <section id="process" class="divider-glow bg-surface-alt px-4 py-16 sm:px-6 sm:py-24 lg:py-28">
   <div class="mx-auto max-w-6xl">
     <div appRevealOnScroll class="max-w-2xl">
-      <p
-        class="text-sm font-semibold text-accent-500"
-      >
-        {{ t().nav.process }}
-      </p>
+      <p class="text-sm font-semibold text-accent-500">{{ t().nav.process }}</p>
       <h2 class="mt-4 text-[1.75rem] font-bold leading-tight text-foreground sm:text-4xl">{{ t().process.heading }}</h2>
       <p class="mt-3 text-[15px] leading-relaxed text-muted-foreground sm:mt-4 sm:text-lg">{{ t().process.subheading }}</p>
     </div>
 
-    <ol class="relative mt-10 sm:mt-14 grid gap-4 lg:auto-cols-fr lg:grid-flow-col lg:gap-5">
-      <!-- Connecting line: vertical on mobile, horizontal through the step badges on desktop. -->
+    <!-- Steps as a plain timeline: numbered dots on one line, text under them (beside them on mobile), no boxes,
+         so short descriptions don't leave empty card bottoms. -->
+    <ol class="relative mt-10 grid gap-7 sm:mt-14 lg:auto-cols-fr lg:grid-flow-col lg:gap-8">
       <span
         aria-hidden="true"
-        class="absolute bottom-6 left-[1.6rem] top-6 w-px bg-border-strong
-               lg:inset-x-10 lg:bottom-auto lg:top-[2.1rem] lg:h-px lg:w-auto"
+        class="absolute bottom-4 left-[1.125rem] top-4 w-px bg-border-strong
+               lg:bottom-auto lg:left-[1.125rem] lg:right-0 lg:top-[1.125rem] lg:h-px lg:w-auto"
       ></span>
       @for (step of contentStore.processSteps(); track step.step; let i = $index) {
-        <li
-          [appRevealOnScroll]="i * 100"
-          class="surface-card group relative flex gap-4 rounded-2xl border border-border bg-surface p-5 transition duration-300
-                 hover:border-accent-500/40 lg:flex-col lg:gap-5 lg:p-6 motion-safe:hover:-translate-y-1"
-        >
+        <li [appRevealOnScroll]="i * 100" class="relative flex gap-4 lg:flex-col lg:gap-5">
           <span
-            class="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br
-                   from-accent-500 to-accent2-500 font-display text-sm font-bold text-white
-                   shadow-lg shadow-accent-500/30 ring-4 ring-surface"
+            class="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-accent-500/60 bg-surface-alt
+                   font-display text-sm font-bold text-accent-500 ring-4 ring-surface-alt"
           >
             {{ step.step }}
           </span>
-          <div>
+          <div class="lg:pr-2">
             <h3 class="text-base font-bold text-foreground">{{ step.title }}</h3>
             <p class="mt-1.5 text-sm leading-relaxed text-muted-foreground">{{ step.description }}</p>
           </div>
@@ -40,11 +32,11 @@
 
     <div
       appRevealOnScroll
-      class="mt-8 flex flex-col gap-4 rounded-2xl border border-border bg-surface p-5 sm:mt-10 lg:flex-row lg:items-center lg:justify-between lg:p-6"
+      class="mt-12 grid gap-5 border-t border-border pt-8 sm:mt-14 lg:grid-cols-[1fr_auto] lg:items-center lg:gap-10"
     >
-      <ul class="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:gap-x-6">
+      <ul class="grid gap-3 sm:grid-cols-3 sm:gap-6">
         @for (term of t().process.terms; track $index) {
-          <li class="flex items-start gap-2 text-sm text-muted-foreground">
+          <li class="flex items-start gap-2.5 text-sm leading-relaxed text-muted-foreground">
             <svg appIcon="check" class="mt-0.5 h-4 w-4 shrink-0 text-accent-500"></svg>
             <span>{{ term }}</span>
           </li>
@@ -52,8 +44,8 @@
       </ul>
       <a
         [routerLink]="prefix() + '/prices'"
-        class="inline-flex shrink-0 items-center gap-1.5 self-start rounded-lg border border-accent-500/50 px-4 py-2 text-sm font-medium text-accent-500
-               transition hover:bg-accent-500/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 lg:self-auto"
+        class="inline-flex shrink-0 items-center gap-1.5 self-start justify-self-start rounded-lg border border-accent-500/50 px-4 py-2 text-sm font-medium text-accent-500
+               transition hover:bg-accent-500/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 lg:self-center"
       >
         {{ t().process.pricesLink }}
         <svg appIcon="arrow-right" class="h-4 w-4"></svg>

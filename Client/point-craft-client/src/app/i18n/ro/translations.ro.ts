@@ -65,7 +65,7 @@ export const ro: Translations = {
     ],
   },
   process: {
-    heading: 'Un proces de lucru transparent',
+    heading: 'De la sarcină la lansare',
     subheading: 'Fiecare etapă se încheie cu un rezultat clar, pe care îl puteți verifica.',
     terms: ['Plata pe etape: 30–50% avans, restul la predare', 'Prețul și conținutul etapelor se fixează înainte de start', '2 săptămâni de corecturi gratuite după lansare'],
     pricesLink: 'Vezi prețurile',
@@ -82,16 +82,17 @@ export const ro: Translations = {
     heading: 'Proiecte pe care le putem începe oricând',
     subheading:
       'Zece produse pe care afacerile le comandă cel mai des pe platformele de freelancing și le discută pe forumuri. ' +
-      'Fiecare poate porni imediat: alegeți o idee sau propuneți-o pe a dumneavoastră.',
+      'Putem începe oricare dintre ele imediat: alegeți o idee sau propuneți-o pe a dumneavoastră.',
     badge: 'Gata de start',
     more: 'Ce include',
-    rankingNote: 'Ordonate după cererea de pe platformele de freelancing și forumuri și după cât de puține alternative gata făcute există.',
+    rankingNote: 'Cu cât mai sus în listă, cu atât cererea e mai mare și alternativele gata făcute mai puține.',
     demand: 'Cerere',
     gap: 'Puține alternative',
     outOf: 'din',
     edge: 'De ce la comandă',
     otherTask: 'Sarcina dumneavoastră nu e în listă?',
     otherTaskButton: 'Descrieți-o',
+    otherTaskText: 'Construim soluția în jurul procesului dumneavoastră și vă spunem prețul înainte de start.',
     crumb: 'Proiecte gata de start',
     features: 'Ce poate produsul',
     audience: 'Cui i se potrivește',
@@ -268,6 +269,7 @@ export const ro: Translations = {
     toDevButton: 'Mergi la serviciile de dezvoltare IT',
   },
   contact: {
+    badge: 'Contact',
     heading: 'Discutăm proiectul dumneavoastră',
     subheading: 'Spuneți-ne ce vă trebuie: răspundem și vă sugerăm cu ce e mai bine să începeți.',
     successMessage: 'Cererea a fost trimisă. Vă contactăm în cel mai scurt timp.',
