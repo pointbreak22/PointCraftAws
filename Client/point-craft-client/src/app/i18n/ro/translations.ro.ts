@@ -35,21 +35,21 @@ export const ro: Translations = {
   },
   hero: {
     badge: 'POINTBREAK VexForge Lab · studio de dezvoltare',
-    title: 'Servicii web, marketplace-uri și aplicații desktop pentru sarcini care nu se rezolvă cu un șablon',
+    title: 'Servicii web, marketplace-uri și aplicații desktop construite după procesele dumneavoastră',
     subtitle:
-      'De la cataloage SSR și cabinete SaaS până la mesagerie cu apeluri video și programe desktop cu plugin-uri. ' +
-      'Arhitectura curată, testele și SEO fac parte din fiecare proiect, nu sunt opționale.',
+      'Am construit cataloage SSR, cabinete SaaS, o aplicație de mesagerie cu apeluri video și programe desktop cu plugin-uri. ' +
+      'Fiecare proiect are teste, SEO configurat și cod ușor de dezvoltat mai departe.',
     ctaPrimary: 'Calculează costul proiectului',
     ctaSecondary: 'Vezi proiectele',
   },
   services: {
-    heading: 'Servicii după problema rezolvată, nu după tehnologie',
-    subheading: 'Alegeți direcția după obiectivul afacerii — tehnologiile le alegem noi pentru ea.',
+    heading: 'Cu ce vă putem ajuta',
+    subheading: 'Porniți de la obiectivul afacerii, tehnologiile le alegem noi.',
     more: 'Detalii',
   },
   stack: {
     heading: 'Tehnologii alese pentru fiabilitate, viteză și SEO',
-    subheading: 'Fiecare parte a stack-ului rezolvă o sarcină concretă de business, nu doar una tehnică.',
+    subheading: 'Fiecare grup arată ce aduce proiectului dumneavoastră.',
   },
   whyUs: {
     label: 'De ce noi',
@@ -60,7 +60,7 @@ export const ro: Translations = {
       { icon: 'lock', title: 'Codul și site-ul sunt ale dvs.', text: 'Predăm repository-ul, accesul la server și documentația. Proiectul poate fi continuat de echipa dvs. sau de orice alt contractor.' },
       { icon: 'package', title: 'Fără abonament obligatoriu', text: 'Site-ul funcționează fără plăți lunare către noi. Plătiți doar hostingul, iar suportul îl luați doar dacă aveți nevoie.' },
       { icon: 'message', title: 'Direct cu dezvoltatorul', text: 'Fără manageri și fără adaosul unei agenții: vorbiți cu cei care scriu codul și primiți prețul în aceeași zi.' },
-      { icon: 'monitor', title: 'Demo-uri funcționale pe parcurs', text: 'Vă arătăm rezultatul real după fiecare etapă, nu doar la final, ca să puteți corecta direcția la timp.' },
+      { icon: 'monitor', title: 'Demo-uri funcționale pe parcurs', text: 'Vă arătăm o versiune funcțională după fiecare etapă, ca să puteți corecta direcția la timp.' },
       { icon: 'wrench', title: '2 săptămâni de corecturi gratuite', text: 'După lansare reparăm gratuit erorile, apoi rămânem în legătură pentru actualizări și funcții noi.' },
     ],
   },
@@ -72,8 +72,8 @@ export const ro: Translations = {
   },
   cases: {
     heading: 'Proiecte',
-    subheading: 'Sisteme pe care le-am proiectat și construit — și arhitectura din spatele lor.',
-    empty: 'Adunăm primele studii de caz — în curând aici vor apărea rezultate reale.',
+    subheading: 'Sisteme pe care le-am proiectat și construit, și arhitectura din spatele lor.',
+    empty: 'Adunăm primele studii de caz, în curând aici vor apărea rezultate reale.',
     taskLabel: 'Sarcina:',
     solutionLabel: 'Soluția:',
     more: 'Arhitectura în detaliu',
@@ -82,7 +82,7 @@ export const ro: Translations = {
     heading: 'Proiecte pe care le putem începe oricând',
     subheading:
       'Zece produse pe care afacerile le comandă cel mai des pe platformele de freelancing și le discută pe forumuri. ' +
-      'Fiecare poate porni imediat — alegeți o idee sau propuneți-o pe a dumneavoastră.',
+      'Fiecare poate porni imediat: alegeți o idee sau propuneți-o pe a dumneavoastră.',
     badge: 'Gata de start',
     more: 'Ce include',
     rankingNote: 'Ordonate după cererea de pe platformele de freelancing și forumuri și după cât de puține alternative gata făcute există.',
@@ -99,7 +99,7 @@ export const ro: Translations = {
     relatedServices: 'Servicii conexe',
     otherIdeas: 'Alte proiecte pe care le putem începe imediat',
     ctaHeading: 'Aveți nevoie de așa ceva pentru afacerea dumneavoastră?',
-    ctaText: 'Povestiți-ne despre sarcină — propunem volumul primei versiuni funcționale și o estimare a costului.',
+    ctaText: 'Povestiți-ne despre sarcină: propunem volumul primei versiuni funcționale și o estimare a costului.',
     ctaButton: 'Discutăm proiectul',
     titleSuffix: 'POINTBREAK VexForge',
   },
@@ -117,7 +117,7 @@ export const ro: Translations = {
     relatedIdeas: 'Proiecte gata de start',
     otherPosts: 'Alte articole',
     ctaHeading: 'Aveți nevoie de un astfel de proiect?',
-    ctaText: 'Povestiți-ne despre sarcină — propunem volumul primei versiuni și o estimare a costului.',
+    ctaText: 'Povestiți-ne despre sarcină: propunem volumul primei versiuni și o estimare a costului.',
     ctaButton: 'Contactați-ne',
     titleSuffix: 'blog POINTBREAK VexForge',
     homeHeading: 'De citit înainte de comandă',
@@ -132,26 +132,26 @@ export const ro: Translations = {
         question: 'Cât costă dezvoltarea unui serviciu web?',
         answer:
           'Depinde de volum: numărul de roluri, integrări și ecrane. Prețurile de pornire sunt pe pagina „Prețuri”, ' +
-          'iar estimarea exactă o facem gratuit după o scurtă discuție — cu lista funcțiilor, termene și preț fix pe etape.',
+          'iar estimarea exactă o facem gratuit după o scurtă discuție, cu lista funcțiilor, termene și preț fix pe etape.',
       },
       {
         question: 'Cât durează dezvoltarea?',
         answer:
           'Depinde de caietul de sarcini. Un MVP mic cu sarcini clare poate fi lansat foarte repede. ' +
-          'Sistemele mari — marketplace-uri, mesagerie, programe desktop — le facem iterativ, cu demo-uri funcționale pe parcurs. ' +
+          'Sistemele mari (marketplace-uri, mesagerie, programe desktop) le facem iterativ, cu demo-uri funcționale pe parcurs. ' +
           'Termenele exacte le numim după analiza sarcinii, împreună cu estimarea costului.',
       },
       {
         question: 'Cui îi aparține codul sursă?',
         answer:
-          'Dumneavoastră. Predăm repository-ul, accesele la server și documentația — proiectul poate fi continuat de echipa ' +
+          'Dumneavoastră. Predăm repository-ul, accesele la server și documentația: proiectul poate fi continuat de echipa ' +
           'dumneavoastră sau de alt furnizor, fără rescriere.',
       },
       {
         question: 'Puteți îmbunătăți sau migra un proiect existent?',
         answer:
-          'Da. Începem cu un audit al codului, apoi refactorizăm sau migrăm proiectul — de exemplu, de pe PHP/Laravel pe ' +
-          '.NET și Angular — păstrând toți utilizatorii și datele.',
+          'Da. Începem cu un audit al codului, apoi refactorizăm sau migrăm proiectul, de exemplu, de pe PHP/Laravel pe ' +
+          '.NET și Angular, păstrând toți utilizatorii și datele.',
       },
       {
         question: 'Site-ul va fi vizibil în Google?',
@@ -179,7 +179,7 @@ export const ro: Translations = {
     whatsIncluded: 'Ce include',
     forWhom: 'Pentru cine',
     integrationsHeading: 'Integrări și servicii',
-    integrationsText: 'Sistemele cu care conectăm proiectele din această direcție — datele circulă singure între ele.',
+    integrationsText: 'Sistemele cu care conectăm proiectele din această direcție: datele circulă singure între ele.',
     relatedProjects: 'Proiecte din această direcție',
     otherServices: 'Alte servicii',
     task: 'Sarcina',
@@ -192,7 +192,7 @@ export const ro: Translations = {
     viewProject: 'Deschide site-ul',
     screenshots: 'Capturi de ecran',
     ctaHeading: 'Aveți nevoie de un proiect similar?',
-    ctaText: 'Povestiți-ne despre sarcină — răspundem cu o estimare a volumului și costului.',
+    ctaText: 'Povestiți-ne despre sarcină: răspundem cu o estimare a volumului și costului.',
     ctaButton: 'Discutăm proiectul',
     loading: 'Se încarcă…',
     notFoundTitle: 'Pagina nu a fost găsită',
@@ -213,15 +213,15 @@ export const ro: Translations = {
     heroBadge: 'Studio de design · acceptăm proiecte noi',
     heroTitle: 'Design care face ușoară alegerea afacerii dumneavoastră',
     heroSubtitle:
-      'Design grafic și poligrafie, site-uri și aplicații, logo și identitate vizuală, carduri pentru marketplace-uri, rețele sociale, prezentări și ambalaje — de la prima schiță până la fișiere gata de dezvoltare sau tipar.',
+      'Design grafic și poligrafie, site-uri și aplicații, logo și identitate vizuală, carduri pentru marketplace-uri, rețele sociale, prezentări și ambalaje, de la prima schiță până la fișiere gata de dezvoltare sau tipar.',
     heroCtaPrimary: 'Comandă design',
     heroCtaSecondary: 'Vezi serviciile',
     heroPoints: ['Surse în Figma', 'Machete adaptive', 'Corecturi incluse', 'Fișiere pentru dezvoltare și tipar'],
     servicesHeading: 'Servicii de design',
-    servicesSubheading: 'Alegeți ce vă trebuie — sau descrieți sarcina și vă sugerăm formatul potrivit.',
+    servicesSubheading: 'Alegeți ce vă trebuie, sau descrieți sarcina și vă sugerăm formatul potrivit.',
     more: 'Detalii',
     portfolioHeading: 'Lucrările noastre',
-    portfolioSubheading: 'Identitate vizuală, ambalaje, bannere, embleme, modele și lettering — proiecte alese ale designerului nostru.',
+    portfolioSubheading: 'Identitate vizuală, ambalaje, bannere, embleme, modele și lettering: proiecte alese ale designerului nostru.',
     portfolioOpen: 'Vezi lucrarea',
     portfolioImages: 'imag.',
     portfolioBehance: 'Pe Behance',
@@ -229,24 +229,24 @@ export const ro: Translations = {
     portfolioService: 'Serviciu similar',
     portfolioClose: 'Închide',
     processHeading: 'Cum lucrăm',
-    processSubheading: 'Etape clare — știți mereu ce urmează.',
+    processSubheading: 'Etape clare: știți mereu ce urmează.',
     processSteps: [
       { title: 'Brief', description: 'Discutăm sarcina, publicul, concurenții și referințele care vă plac.' },
       { title: 'Concepte', description: 'Un prototip sau câteva direcții de design la alegere.' },
-      { title: 'Design', description: 'Detaliem direcția aleasă, corecturile — pe parcurs.' },
-      { title: 'Predare', description: 'Surse, export, ghiduri — tot ce trebuie pentru dezvoltare sau tipar.' },
+      { title: 'Design', description: 'Detaliem direcția aleasă, cu corecturi pe parcurs.' },
+      { title: 'Predare', description: 'Surse, export, ghiduri: tot ce trebuie pentru dezvoltare sau tipar.' },
     ],
     faqHeading: 'Întrebări frecvente despre design',
     faqSubheading: 'Răspunsuri la ce se întreabă de obicei înainte de a comanda design.',
     faq: [
-      { question: 'Cât durează designul?', answer: 'Depinde de volum și de numărul de corecturi. Un banner sau un card de produs se face repede, o identitate vizuală completă sau designul unei aplicații — mai mult. Estimarea reală o dau după brief.' },
+      { question: 'Cât durează designul?', answer: 'Depinde de volum și de numărul de corecturi. Un banner sau un card de produs se face repede, o identitate vizuală completă sau designul unei aplicații, mai mult. Estimarea reală o facem după brief.' },
       { question: 'Câte corecturi sunt incluse?', answer: 'Corecturile fac parte din lucru: numărul de runde îl stabilim din timp, iar ajustările mici în cadrul direcției alese sunt mereu incluse.' },
       { question: 'Ce fișiere voi primi?', answer: 'Surse în Figma (sau alt program) și export în formatele necesare: SVG, PNG, PDF, fișiere de tipar cu margini de tăiere, șabloane editabile unde e cazul.' },
       { question: 'Se poate face apoi site-ul sau aplicația după design?', answer: 'Da. Dezvoltarea este o secțiune separată a acestui site: designul poate fi predat direct în dezvoltare, fără pierderi la îmbinare.' },
       { question: 'Cât costă designul?', answer: 'Prețurile de pornire sunt pe pagina „Prețuri”; costul exact depinde de numărul de pagini, ecrane sau poziții și de nivelul de detaliu. Descrieți sarcina în formularul de mai jos și vă trimit o estimare.' },
     ],
     contactHeading: 'Discutăm designul dumneavoastră',
-    contactSubheading: 'Spuneți-ne ce vă trebuie — răspundem cu o estimare și propuneri.',
+    contactSubheading: 'Spuneți-ne ce vă trebuie: răspundem cu o estimare și propuneri.',
     contactServiceLabel: 'Serviciu de design',
     contactMessageLabel: 'Ce trebuie desenat',
     requestPrefix: 'Design',
@@ -255,21 +255,21 @@ export const ro: Translations = {
     forWhom: 'Pentru cine',
     otherServices: 'Alte servicii de design',
     ctaHeading: 'Aveți nevoie de un astfel de design?',
-    ctaText: 'Descrieți sarcina — răspundem cu o estimare și propuneri.',
+    ctaText: 'Descrieți sarcina: răspundem cu o estimare și propuneri.',
     ctaButton: 'Comandă design',
     footerTagline: 'POINTBREAK VexForge Lab. Web, UI/UX, brand și design grafic.',
   },
   sectionSwitch: {
     toDesignTitle: 'Aveți nevoie de design?',
-    toDesignText: 'Site-uri, UI/UX, logo-uri, carduri pentru marketplace-uri, rețele sociale și altele — în secțiunea separată de design.',
+    toDesignText: 'Site-uri, UI/UX, logo-uri, carduri pentru marketplace-uri, rețele sociale și altele, în secțiunea separată de design.',
     toDesignButton: 'Mergi la serviciile de design',
     toDevTitle: 'Aveți nevoie de dezvoltare IT?',
-    toDevText: 'Servicii web, SaaS, marketplace-uri, aplicații în timp real, desktop și mobile — în secțiunea de dezvoltare IT.',
+    toDevText: 'Servicii web, SaaS, marketplace-uri, aplicații în timp real, desktop și mobile, în secțiunea de dezvoltare IT.',
     toDevButton: 'Mergi la serviciile de dezvoltare IT',
   },
   contact: {
     heading: 'Discutăm proiectul dumneavoastră',
-    subheading: 'Spuneți-ne ce vă trebuie — răspundem și vă sugerăm cu ce e mai bine să începeți.',
+    subheading: 'Spuneți-ne ce vă trebuie: răspundem și vă sugerăm cu ce e mai bine să începeți.',
     successMessage: 'Cererea a fost trimisă. Vă contactăm în cel mai scurt timp.',
     sendError: 'Cererea nu a putut fi trimisă. Încercați din nou peste câteva minute sau scrieți-ne direct prin butoanele de mai sus.',
     nameLabel: 'Nume',
@@ -288,7 +288,7 @@ export const ro: Translations = {
     projectTypeLabel: 'Tipul proiectului',
     projectTypePlaceholder: 'Am nevoie de o consultație',
     messageLabel: 'Ce trebuie făcut',
-    messageError: 'Descrieți sarcina — măcar în două cuvinte',
+    messageError: 'Descrieți sarcina, măcar în două cuvinte',
     submit: 'Trimite cererea',
     submitting: 'Se trimite…',
   },

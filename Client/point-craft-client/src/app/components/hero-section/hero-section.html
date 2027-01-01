@@ -2,22 +2,7 @@
   <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
     <!-- Grid only around the edges; the centre stays clean behind the headline. -->
     <div class="bg-grid-edges absolute inset-0"></div>
-    <!-- Soft light from above the headline, not behind it. -->
-    <div
-      class="absolute left-1/2 top-[-22rem] h-[34rem] w-[60rem] -translate-x-1/2 rounded-full bg-accent-500/20 blur-[100px]"
-    ></div>
-    <!-- Coloured glows parked at the sides, drifting slowly. -->
-    <div
-      class="aurora-a absolute -left-40 top-24 h-[26rem] w-[26rem] rounded-full bg-accent-500/15 blur-[90px]"
-    ></div>
-    <div
-      class="aurora-b absolute -right-40 top-10 h-[24rem] w-[24rem] rounded-full bg-violet-500/15 blur-[90px]"
-    ></div>
-    <div
-      class="aurora-c absolute -right-20 bottom-0 h-[20rem] w-[20rem] rounded-full bg-accent2-500/10 blur-[90px]"
-    ></div>
     <div class="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-background"></div>
-    <div class="floor-glow"></div>
   </div>
 
   <div appRevealOnScroll class="mx-auto max-w-4xl text-center">
@@ -26,7 +11,7 @@
              font-medium text-muted-foreground shadow-sm backdrop-blur"
     >
       <span aria-hidden="true" class="relative flex h-2 w-2">
-        <span class="absolute inline-flex h-full w-full rounded-full bg-online opacity-60 motion-safe:animate-ping"></span>
+        <span class="absolute inline-flex h-full w-full rounded-full bg-online opacity-60"></span>
         <span class="relative inline-flex h-2 w-2 rounded-full bg-online"></span>
       </span>
       {{ t().hero.badge }}
@@ -46,10 +31,9 @@
       <a
         [routerLink]="home()"
         fragment="contact"
-        class="btn-shine btn-gloss group inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-accent-500 to-accent2-500 px-6 py-3
+        class="btn-gloss group inline-flex items-center justify-center gap-2 rounded-xl bg-accent-600 px-6 py-3
                text-sm font-semibold text-white transition
-               hover:shadow-xl hover:shadow-accent-500/40 hover:brightness-110
-               motion-safe:hover:scale-[1.03] motion-safe:active:scale-[0.98]
+               hover:bg-accent-500 motion-safe:active:scale-[0.98]
                focus-visible:outline-none focus-visible:ring-2
                focus-visible:ring-accent-500 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
       >
@@ -60,7 +44,7 @@
         [routerLink]="home()"
         fragment="cases"
         class="rounded-xl border border-border-strong bg-surface/60 px-6 py-3 text-center text-sm font-semibold text-foreground
-               backdrop-blur transition hover:border-accent-500/50 hover:bg-surface-hover motion-safe:hover:scale-[1.03] motion-safe:active:scale-[0.98]
+               backdrop-blur transition hover:border-accent-500/50 hover:bg-surface-hover motion-safe:active:scale-[0.98]
                focus-visible:outline-none focus-visible:ring-2
                focus-visible:ring-accent-500 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
       >
@@ -76,7 +60,6 @@
     @for (point of contentStore.trustPoints(); track point.label; let i = $index) {
       <li
         [appRevealOnScroll]="i * 80"
-        appSpotlight
         class="relative flex items-center gap-3 bg-surface/90 px-4 py-3.5 sm:px-5 sm:py-4 backdrop-blur transition hover:bg-surface-elevated"
       >
         <span
@@ -98,7 +81,7 @@
                    font-mono text-xs text-muted-foreground backdrop-blur transition hover:border-accent-500/50
                    hover:text-foreground"
           >
-            <span class="h-1.5 w-1.5 rounded-full bg-gradient-to-r from-accent-500 to-accent2-500"></span>
+            <span class="h-1.5 w-1.5 rounded-full bg-accent-600"></span>
             {{ tech }}
           </li>
         }

@@ -11,7 +11,7 @@ export const PROJECT_IDEA_DETAILS_RO: Record<string, ProjectIdeaDetails> = {
       'Catalog de produse sau servicii cu filtre și coș',
       'Plată prin Telegram Stars sau achiziționarea băncii',
       'Bot: statusul comenzii, mementouri, mesaje către bază',
-      'Autentificare prin contul Telegram — fără parole și SMS',
+      'Autentificare prin contul Telegram, fără parole și SMS',
       'Panou de administrare: comenzi, produse, clienți, statistici',
       'Export de comenzi în CRM, 1C sau Google Sheets',
     ],
@@ -60,7 +60,7 @@ export const PROJECT_IDEA_DETAILS_RO: Record<string, ProjectIdeaDetails> = {
   'custom-crm': {
     intro: [
       'CRM-urile gata făcute sunt adesea implementate, iar apoi clienții continuă să fie ținuți în Excel: prea multe câmpuri inutile, pâlnii incomode, plată pentru fiecare angajat. Un CRM propriu repetă procesul dumneavoastră real și crește împreună cu afacerea.',
-      'Pe platformele de freelancing este una dintre comenzile constant populare — „CRM doar cu câmpurile necesare”, „evidența cererilor și sarcinilor pentru 3–5 roluri”. Începem cu un nucleu minim funcțional și adăugăm funcții pe măsură ce echipa lucrează în el.',
+      'Pe platformele de freelancing este una dintre comenzile constant populare: „CRM doar cu câmpurile necesare”, „evidența cererilor și sarcinilor pentru 3–5 roluri”. Începem cu un nucleu minim funcțional și adăugăm funcții pe măsură ce echipa lucrează în el.',
     ],
     features: [
       'Pâlnii, statusuri de tranzacții și sarcini cu mementouri',
@@ -77,7 +77,7 @@ export const PROJECT_IDEA_DETAILS_RO: Record<string, ProjectIdeaDetails> = {
   },
   '1c-crm-integration': {
     intro: [
-      'Situația tipică: comanda vine pe site, managerul o mută în CRM, contabilul — în 1C, iar stocurile de pe marketplace-uri se actualizează manual o dată pe zi. Fiecare acțiune manuală înseamnă timp și erori, iar stocurile nesincronizate duc la anulări și penalități.',
+      'Situația tipică: comanda vine pe site, managerul o mută în CRM, contabilul, în 1C, iar stocurile de pe marketplace-uri se actualizează manual o dată pe zi. Fiecare acțiune manuală înseamnă timp și erori, iar stocurile nesincronizate duc la anulări și penalități.',
       'Integrările sunt cea mai frecventă sarcină în automatizare și se comandă constant pe platformele de freelancing. Facem un schimb de date fiabil, cu cozi și reîncercări: dacă unul dintre sisteme nu este disponibil, datele nu se pierd, ci îl așteaptă.',
     ],
     features: [
@@ -85,7 +85,7 @@ export const PROJECT_IDEA_DETAILS_RO: Record<string, ProjectIdeaDetails> = {
       'Sincronizare cu amoCRM, Bitrix24, RetailCRM',
       'Export de produse și stocuri pe marketplace-uri',
       'Sisteme de plată, livrare și case de marcat online',
-      'Cozi, reîncercări și jurnal de erori — datele nu se pierd',
+      'Cozi, reîncercări și jurnal de erori: datele nu se pierd',
       'Notificări în Telegram dacă schimbul s-a oprit',
     ],
     audience: ['Magazine online pe 1C', 'Vânzători pe marketplace-uri', 'Companii angro și distribuitori', 'Afaceri unde datele trăiesc în mai multe sisteme'],

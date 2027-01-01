@@ -57,7 +57,7 @@ const BASE_DESIGN_PORTFOLIO: BaseWork[] = [
         tags: ['Логотип', 'Брендбук', 'Упаковка', 'Паттерн', 'Плакат'],
       },
       en: {
-        title: 'GRIDO Coffee to Go — coffee shop identity',
+        title: 'GRIDO Coffee to Go: coffee shop identity',
         category: 'Brand identity & packaging',
         description:
           'A concept brand identity for a takeaway coffee shop: brief and moodboard, logo and its construction, colors and typography, a brand pattern, packaging for cups, snacks and bags, and an ad poster.',
@@ -117,7 +117,7 @@ const BASE_DESIGN_PORTFOLIO: BaseWork[] = [
         title: 'Vector emblems',
         category: 'Icons & emblems',
         description:
-          'Round flat-style emblems — a lighthouse and a rocket. Clean vector art that works for icons, stickers, badges, merch and social media.',
+          'Round flat-style emblems: a lighthouse and a rocket. Clean vector art that works for icons, stickers, badges, merch and social media.',
         tags: ['Vector', 'Flat', 'Icons', 'Illustrator'],
       },
     },
@@ -166,7 +166,7 @@ const BASE_DESIGN_PORTFOLIO: BaseWork[] = [
         title: 'Decorative lettering',
         category: 'Lettering',
         description:
-          'Calligraphic lettering “Sabotage” and “Original” — a base for a logo, an apparel print, a cover or packaging.',
+          'Calligraphic lettering “Sabotage” and “Original”: a base for a logo, an apparel print, a cover or packaging.',
         tags: ['Lettering', 'Calligraphy', 'Typography'],
       },
     },

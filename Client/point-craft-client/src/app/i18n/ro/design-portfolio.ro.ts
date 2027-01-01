@@ -5,7 +5,7 @@ import type { PortfolioWorkText } from '../design-portfolio';
 export const DESIGN_PORTFOLIO_RO: Record<string, { text: PortfolioWorkText; coverAlt: string; captions: string[] }> = {
   'grido-coffee-to-go': {
     text: {
-      title: 'GRIDO Coffee to Go — identitatea unei cafenele',
+      title: 'GRIDO Coffee to Go: identitatea unei cafenele',
       category: 'Identitate vizuală și ambalaje',
       description:
         'Concept de identitate vizuală pentru o cafenea la pachet: brief și moodboard, logo și construcția lui, culori și tipografie, model de brand, ambalaje pentru pahare, gustări și pungi, afiș publicitar.',
@@ -41,7 +41,7 @@ export const DESIGN_PORTFOLIO_RO: Record<string, { text: PortfolioWorkText; cove
       title: 'Embleme vectoriale',
       category: 'Iconițe și embleme',
       description:
-        'Embleme rotunde în stil flat — far și rachetă. Vector curat, potrivit pentru iconițe, stickere, insigne, merch și design pentru rețele sociale.',
+        'Embleme rotunde în stil flat: far și rachetă. Vector curat, potrivit pentru iconițe, stickere, insigne, merch și design pentru rețele sociale.',
       tags: ['Vector', 'Flat', 'Iconițe', 'Illustrator'],
     },
     coverAlt: 'Embleme vectoriale: far și rachetă',
@@ -62,7 +62,7 @@ export const DESIGN_PORTFOLIO_RO: Record<string, { text: PortfolioWorkText; cove
     text: {
       title: 'Lettering decorativ',
       category: 'Lettering',
-      description: 'Inscripțiile caligrafice Sabotage și Original — bază pentru logo, imprimeu pe haine, copertă sau ambalaj.',
+      description: 'Inscripțiile caligrafice Sabotage și Original: bază pentru logo, imprimeu pe haine, copertă sau ambalaj.',
       tags: ['Lettering', 'Caligrafie', 'Tipografie'],
     },
     coverAlt: 'Lettering Sabotage și Original',

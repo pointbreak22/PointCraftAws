@@ -4,7 +4,7 @@ import type { DesignServiceText } from '../design-services';
 export const DESIGN_SERVICES_RO: Record<string, DesignServiceText> = {
   'graphic-design': {
     title: 'Design grafic și poligrafie',
-    description: 'Bannere, pliante, broșuri, cataloage, meniuri și publicitate exterioară — machete gata de tipar și publicare.',
+    description: 'Bannere, pliante, broșuri, cataloage, meniuri și publicitate exterioară: machete gata de tipar și publicare.',
     features: ['Bannere pentru site și reclamă', 'Pliante, broșuri, cataloage, meniuri', 'Publicitate exterioară și firme', 'Pregătirea fișierelor pentru tipar'],
     audience: 'Magazine, cafenele, evenimente, afaceri',
   },

@@ -5,7 +5,7 @@ export const PROJECT_IDEAS_RO: Record<string, ProjectIdeaText> = {
   'telegram-mini-app': {
     title: 'Telegram Mini App și bot pentru afaceri',
     summary: 'Magazin, catalog, programări sau program de loialitate direct în Telegram: clientul comandă și plătește fără să instaleze o aplicație.',
-    edge: 'Constructorii de Mini Apps aproape că nu știu plăți, CRM și logică nestandard — acestea se fac la comandă.',
+    edge: 'Constructorii de Mini Apps aproape că nu știu plăți, CRM și logică nestandard: acestea se fac la comandă.',
   },
   'ai-assistant': {
     title: 'Asistent AI pe baza documentelor dumneavoastră',
@@ -35,7 +35,7 @@ export const PROJECT_IDEAS_RO: Record<string, ProjectIdeaText> = {
   'client-portal': {
     title: 'Cabinet personal pentru clienți',
     summary: 'Un cabinet unde clienții văd singuri statusul comenzilor, documentele, facturile și corespondența, iar managerii nu mai răspund la „ce se întâmplă cu comanda mea?”.',
-    edge: 'Cabinete gata făcute pentru un anumit CRM sau 1C aproape nu există — se construiesc după proces.',
+    edge: 'Cabinete gata făcute pentru un anumit CRM sau 1C aproape nu există: se construiesc după proces.',
   },
   'price-monitoring': {
     title: 'Parser și monitorizarea prețurilor concurenților',
@@ -44,8 +44,8 @@ export const PROJECT_IDEAS_RO: Record<string, ProjectIdeaText> = {
   },
   'inventory-management': {
     title: 'Evidența stocurilor și gestionarea comenzilor',
-    summary: 'Evidența produselor, stocurilor și mișcărilor între depozite cu scaner de coduri de bare — pentru cei cărora 1C le e prea mult, iar Excel nu mai face față.',
-    edge: 'Între Excel și un ERP greu aproape că nu există nimic — evidența mică pentru operațiunile proprii se face la comandă.',
+    summary: 'Evidența produselor, stocurilor și mișcărilor între depozite cu scaner de coduri de bare, pentru cei cărora 1C le e prea mult, iar Excel nu mai face față.',
+    edge: 'Între Excel și un ERP greu aproape că nu există nimic: evidența mică pentru operațiunile proprii se face la comandă.',
   },
   'business-dashboard': {
     title: 'Dashboard pentru manager și rapoarte automate',

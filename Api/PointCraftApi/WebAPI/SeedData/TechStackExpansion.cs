@@ -38,7 +38,7 @@ public static class TechStackExpansion
             Icon = "smartphone",
             AreaEn = "Mobile", AreaRu = "Мобильные приложения",
             Technologies = ["React Native", "Flutter", ".NET MAUI", "PWA"],
-            BenefitEn = "One codebase for iOS and Android — faster and cheaper than two native apps; a PWA when you don't need the app stores.",
+            BenefitEn = "One codebase for iOS and Android: faster and cheaper than two native apps; a PWA when you don't need the app stores.",
             BenefitRu = "Одно приложение для iOS и Android из общего кода — быстрее и дешевле двух нативных; PWA, если магазины приложений не нужны.",
         },
         new()
@@ -46,7 +46,7 @@ public static class TechStackExpansion
             Icon = "cpu",
             AreaEn = "AI & automation", AreaRu = "ИИ и автоматизация",
             Technologies = ["OpenAI / Claude API", "RAG / pgvector", "Semantic Kernel", "LangChain"],
-            BenefitEn = "Chatbots, search over your knowledge base, and automatic processing of documents and requests — built into your workflow.",
+            BenefitEn = "Chatbots, search over your knowledge base, and automatic processing of documents and requests: built into your workflow.",
             BenefitRu = "Чат-боты, поиск по базе знаний, автоматическая обработка документов и заявок — ИИ встраивается прямо в ваши процессы.",
         },
         new()
@@ -54,7 +54,7 @@ public static class TechStackExpansion
             Icon = "plug",
             AreaEn = "Integrations", AreaRu = "Интеграции",
             Technologies = ["1C", "Bitrix24 / amoCRM", "YooKassa / Stripe", "Telegram Bot API"],
-            BenefitEn = "The site talks to your accounting, CRM, payments, and messengers — no more copying data by hand.",
+            BenefitEn = "The site talks to your accounting, CRM, payments, and messengers, no more copying data by hand.",
             BenefitRu = "Сайт связан с 1С, CRM, онлайн-оплатой и мессенджерами — данные больше не нужно переносить вручную.",
         },
     ];

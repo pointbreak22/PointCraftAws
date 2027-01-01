@@ -16,7 +16,6 @@ import {
 import { DESIGN_SERVICES } from '../../i18n/design-services';
 import { localizePath } from '../../shared/locale-path';
 import { RevealOnScroll } from '../../shared/reveal-on-scroll.directive';
-import { Spotlight } from '../../shared/spotlight.directive';
 import { LocaleStore } from '../../stores/locale.store';
 
 // /design (and /en/design) — the design section's home: services, process, FAQ and its own contact
@@ -24,7 +23,7 @@ import { LocaleStore } from '../../stores/locale.store';
 // It shares nothing with the development pages except the SectionSwitch card in the footer.
 @Component({
   selector: 'app-design-landing',
-  imports: [SiteHeader, SiteFooter, ContactSection, Icon, RouterLink, RevealOnScroll, Spotlight],
+  imports: [SiteHeader, SiteFooter, ContactSection, Icon, RouterLink, RevealOnScroll],
   templateUrl: './design-landing.html',
   styleUrl: './design-landing.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

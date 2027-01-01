@@ -101,7 +101,7 @@ export const ESTIMATOR_TEXT: Record<
   },
   en: {
     heading: 'Estimate your project',
-    subheading: 'Pick a project type and the features you need — the calculator shows a rough budget and timeline.',
+    subheading: 'Pick a project type and the features you need: the calculator shows a rough budget and timeline.',
     stepType: '1. What to build',
     stepAddons: '2. Extras',
     stepSize: '3. Scope',
@@ -118,7 +118,7 @@ export const ESTIMATOR_TEXT: Record<
   },
   ro: {
     heading: 'Calculează proiectul',
-    subheading: 'Alegeți tipul proiectului și funcțiile necesare — calculatorul arată bugetul și termenul aproximativ.',
+    subheading: 'Alegeți tipul proiectului și funcțiile necesare: calculatorul arată bugetul și termenul aproximativ.',
     stepType: '1. Ce trebuie făcut',
     stepAddons: '2. Suplimentar',
     stepSize: '3. Volum',

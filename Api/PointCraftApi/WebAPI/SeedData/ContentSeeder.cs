@@ -23,6 +23,7 @@ namespace WebAPI.SeedData;
 //   revision 11 — two Python case studies (DocMind, PriceRadar), appended after the existing ones.
 //   revision 12 — DocMind is described as an assistant over any text source, not only documents.
 //   revision 13 — the "Telegram bots & Mini Apps" and "B2B portal" services, appended after the others.
+//   revision 14 — plainer punctuation in the English texts (see PlainTypography).
 //
 // A table is only rewritten when it's empty or still holds exactly the original seed (matched
 // by English title); anything the admin added or renamed is kept and just gets a slug.
@@ -40,6 +41,7 @@ public static partial class ContentSeeder
     private const int PythonCaseStudiesRevision = 11;
     private const int DocMindSourcesRevision = 12;
     private const int TelegramAndB2bServicesRevision = 13;
+    private const int PlainTypographyRevision = 14;
     private static readonly string[] BackendLanguages = ["Python (Django / Flask)", "Java (Spring Boot)"];
 
     // English titles of the content seeded before the relaunch (revision 1, never recorded as a
@@ -136,6 +138,13 @@ public static partial class ContentSeeder
         {
             await AddTelegramAndB2bServicesAsync(db, logger, cancellationToken);
             db.AppliedContentRevisions.Add(new AppliedContentRevision { Revision = TelegramAndB2bServicesRevision, AppliedAtUtc = DateTime.UtcNow });
+            await db.SaveChangesAsync(cancellationToken);
+        }
+
+        if (!applied.Contains(PlainTypographyRevision))
+        {
+            await PlainTypography.ApplyAsync(db, logger, PlainTypographyRevision, cancellationToken);
+            db.AppliedContentRevisions.Add(new AppliedContentRevision { Revision = PlainTypographyRevision, AppliedAtUtc = DateTime.UtcNow });
             await db.SaveChangesAsync(cancellationToken);
         }
     }

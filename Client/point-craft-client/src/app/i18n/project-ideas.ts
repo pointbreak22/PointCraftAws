@@ -53,7 +53,7 @@ const BASE_PROJECT_IDEAS: (Omit<ProjectIdea, 'text'> & { text: Record<ContentLoc
         title: 'Telegram Mini App & business bot',
         summary:
           'A store, catalog, booking or loyalty program right inside Telegram: customers order and pay without installing an app.',
-        edge: 'Mini App builders barely handle payments, CRM sync or custom logic — these apps are built to order.',
+        edge: 'Mini App builders barely handle payments, CRM sync or custom logic: these apps are built to order.',
       },
     },
   },
@@ -118,7 +118,7 @@ const BASE_PROJECT_IDEAS: (Omit<ProjectIdea, 'text'> & { text: Record<ContentLoc
       en: {
         title: 'A CRM built around your sales process',
         summary:
-          'A simple CRM with exactly the fields, stages and roles you need — instead of a bulky off-the-shelf box your team never really adopted.',
+          'A simple CRM with exactly the fields, stages and roles you need, instead of a bulky off-the-shelf box your team never really adopted.',
         edge: 'There are plenty of CRMs, but they impose their own process and charge per seat.',
       },
     },
@@ -185,7 +185,7 @@ const BASE_PROJECT_IDEAS: (Omit<ProjectIdea, 'text'> & { text: Record<ContentLoc
         title: 'Customer portal',
         summary:
           'A portal where customers see order statuses, documents, invoices and messages themselves, so managers stop answering “what’s up with my order?”.',
-        edge: 'Ready-made portals for a specific CRM or ERP barely exist — they are built around the process.',
+        edge: 'Ready-made portals for a specific CRM or ERP barely exist: they are built around the process.',
       },
     },
   },
@@ -228,8 +228,8 @@ const BASE_PROJECT_IDEAS: (Omit<ProjectIdea, 'text'> & { text: Record<ContentLoc
       en: {
         title: 'Inventory & order management system',
         summary:
-          'Track goods, stock and movements across warehouses with a barcode scanner — for teams that have outgrown spreadsheets but do not need a heavy ERP.',
-        edge: 'There is little between Excel and a heavy ERP — small teams get a system built around their own operations.',
+          'Track goods, stock and movements across warehouses with a barcode scanner, for teams that have outgrown spreadsheets but do not need a heavy ERP.',
+        edge: 'There is little between Excel and a heavy ERP: small teams get a system built around their own operations.',
       },
     },
   },

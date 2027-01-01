@@ -53,7 +53,7 @@ const BASE_PROJECT_IDEA_DETAILS: Record<string, Record<ContentLocale, ProjectIde
         'Product or service catalog with filters and a cart',
         'Payments via Telegram Stars, Stripe or a bank acquirer',
         'Bot: order statuses, reminders, broadcasts to your audience',
-        'Sign-in with the Telegram account — no passwords or SMS',
+        'Sign-in with the Telegram account, no passwords or SMS',
         'Admin panel: orders, products, customers, statistics',
         'Orders exported to your CRM, accounting system or Google Sheets',
       ],
@@ -178,7 +178,7 @@ const BASE_PROJECT_IDEA_DETAILS: Record<string, Record<ContentLocale, ProjectIde
     en: {
       intro: [
         'Off-the-shelf CRMs often get rolled out while customers keep living in Excel: too many fields, awkward pipelines and a fee for every seat. A custom CRM mirrors your real process and grows with the business.',
-        'It is one of the steadily popular orders on freelance marketplaces — “a CRM with only the fields we need”, “lead and task tracking for 3–5 roles”. We start with a minimal working core and add features as the team uses it.',
+        'It is one of the steadily popular orders on freelance marketplaces: “a CRM with only the fields we need”, “lead and task tracking for 3–5 roles”. We start with a minimal working core and add features as the team uses it.',
       ],
       features: [
         'Pipelines, deal stages and tasks with reminders',
@@ -225,7 +225,7 @@ const BASE_PROJECT_IDEA_DETAILS: Record<string, Record<ContentLocale, ProjectIde
         'Sync with HubSpot, Pipedrive, amoCRM, Bitrix24',
         'Product and stock feeds for Amazon, Ozon, Wildberries and others',
         'Payment providers, shipping carriers and fiscal registers',
-        'Queues, retries and an error log — no data gets lost',
+        'Queues, retries and an error log, no data gets lost',
         'Telegram alerts when a sync stops',
       ],
       audience: ['Online stores backed by an ERP', 'Marketplace sellers', 'Wholesalers and distributors', 'Any business whose data lives in several systems'],
@@ -355,7 +355,7 @@ const BASE_PROJECT_IDEA_DETAILS: Record<string, Record<ContentLocale, ProjectIde
     en: {
       intro: [
         'Tracking competitor prices by hand is slow and inaccurate, especially with hundreds of products. A scraper visits the right websites and marketplaces on a schedule, matches products to yours and shows where you are above or below the market.',
-        '“I need a scraper” is one of the most frequent requests on freelance marketplaces. We build not a one-off script but a robust service: schedules, proxies, retries on failure and a clear result for the manager.',
+        '“I need a scraper” is one of the most frequent requests on freelance marketplaces. We build it as a service that keeps running: schedules, proxies, retries on failure and a clear result for the manager.',
       ],
       features: [
         'Prices, availability, specs and reviews',

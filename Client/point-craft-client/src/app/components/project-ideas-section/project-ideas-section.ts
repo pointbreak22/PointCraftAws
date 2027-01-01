@@ -5,7 +5,6 @@ import { IdeaMeter } from '../idea-meter/idea-meter';
 import { RANKED_PROJECT_IDEAS } from '../../i18n/project-ideas';
 import { LocaleStore } from '../../stores/locale.store';
 import { RevealOnScroll } from '../../shared/reveal-on-scroll.directive';
-import { Spotlight } from '../../shared/spotlight.directive';
 
 // "Projects I can take on at any moment" — ten in-demand product ideas between the case studies
 // and the contact form, ranked by demand and by how few ready-made alternatives exist. The top
@@ -13,7 +12,7 @@ import { Spotlight } from '../../shared/spotlight.directive';
 // to its own indexable page at /ideas/:slug.
 @Component({
   selector: 'app-project-ideas-section',
-  imports: [Icon, IdeaMeter, RevealOnScroll, RouterLink, Spotlight],
+  imports: [Icon, IdeaMeter, RevealOnScroll, RouterLink],
   templateUrl: './project-ideas-section.html',
   styleUrl: './project-ideas-section.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

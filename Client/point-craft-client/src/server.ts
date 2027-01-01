@@ -10,6 +10,7 @@ import { join } from 'node:path';
 const browserDistFolder = join(import.meta.dirname, '../browser');
 
 const app = express();
+app.disable('x-powered-by');
 // Caddy (the only thing that can reach this container — see docker-compose.yml) sets
 // X-Forwarded-* headers; without trusting them here, Angular's SSRF guard deopts every SSR
 // request to CSR (see https://angular.dev/best-practices/security#configuring-trusted-proxy-headers).

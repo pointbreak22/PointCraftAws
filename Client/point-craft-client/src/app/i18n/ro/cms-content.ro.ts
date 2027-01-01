@@ -24,9 +24,9 @@ export const SERVICES_RO: Record<string, ServiceRo> = {
     audience: 'Produse SaaS, portaluri B2B, servicii interne ale companiilor',
     body: `Un serviciu web nu este un set de pagini, ci regulile după care funcționează afacerea: cine ce vede, ce se întâmplă după plată, prin ce statusuri trece o comandă. Începem cu aceste reguli și abia apoi alegem ecranele și tehnologiile.
 
-Backend-ul îl construim pe .NET după Clean Architecture și CQRS: fiecare operație este o comandă sau o interogare separată, cu validare și teste proprii, așa că funcțiile noi nu le strică pe cele vechi. Frontend-ul — Angular sau React cu randare pe server, ca paginile publice să fie indexate de motoarele de căutare din prima zi.
+Backend-ul îl construim pe .NET după Clean Architecture și CQRS: fiecare operație este o comandă sau o interogare separată, cu validare și teste proprii, așa că funcțiile noi nu le strică pe cele vechi. Frontend-ul: Angular sau React cu randare pe server, ca paginile publice să fie indexate de motoarele de căutare din prima zi.
 
-Primiți codul sursă, documentația API, lansarea în Docker și CI/CD. Proiectul poate fi predat oricând echipei dumneavoastră — fără rescriere.`,
+Primiți codul sursă, documentația API, lansarea în Docker și CI/CD. Proiectul poate fi predat oricând echipei dumneavoastră, fără rescriere.`,
   },
   'marketplaces-ecommerce': {
     title: 'Marketplace-uri și magazine online',
@@ -50,21 +50,21 @@ Stocurile sunt rezervate atomic la plasarea comenzii, notificările pleacă prin
     features: [
       'Mesaje, indicator de tastare și statusuri online pe SignalR / WebSockets',
       'Apeluri audio și video private și de grup pe WebRTC',
-      'Outbox și trimitere idempotentă — mesajele nu se pierd și nu se dublează',
+      'Outbox și trimitere idempotentă: mesajele nu se pierd și nu se dublează',
       'Scalare orizontală prin Redis și Azure SignalR Service',
     ],
     audience: 'Mesagerie, chat-uri de suport, marketplace-uri, servicii de colaborare',
-    body: `Funcțiile în timp real arată simplu în demo și se strică în producție: conexiunea se întrerupe, mesajul pleacă de două ori, utilizatorul e online pe două dispozitive. Le construim pe modele verificate — outbox cu dispecer de fundal, chei de idempotență pentru fiecare trimitere, prezență în Redis — așa că funcționează sub sarcină reală.
+    body: `Funcțiile în timp real arată simplu în demo și se strică în producție: conexiunea se întrerupe, mesajul pleacă de două ori, utilizatorul e online pe două dispozitive. Le construim pe modele verificate: outbox cu dispecer de fundal, chei de idempotență pentru fiecare trimitere, prezență în Redis, așa că funcționează sub sarcină reală.
 
-Pentru mesaje, statusuri și notificări folosim SignalR, pentru apeluri audio și video — WebRTC, unde serverul răspunde doar de semnalizare. În cloud, hub-ul se scalează prin Azure SignalR Service sau Redis backplane.
+Pentru mesaje, statusuri și notificări folosim SignalR, pentru apeluri audio și video: WebRTC, unde serverul răspunde doar de semnalizare. În cloud, hub-ul se scalează prin Azure SignalR Service sau Redis backplane.
 
 Funcțiile în timp real pot fi un produs separat (mesagerie) sau un strat peste un serviciu existent: statusul comenzilor, chat între cumpărător și vânzător, dashboard-uri live pentru administratori.`,
   },
   'desktop-apps': {
     title: 'Aplicații desktop pentru Windows, macOS și Linux',
-    description: 'Programe desktop pentru automatizare, lucru cu echipamente, sunet și date offline — cu plugin-uri, dacă e nevoie.',
+    description: 'Programe desktop pentru automatizare, lucru cu echipamente, sunet și date offline, cu plugin-uri, dacă e nevoie.',
     features: [
-      'Interfață multiplatformă pe Avalonia, Electron sau Tauri — un singur cod pentru toate sistemele',
+      'Interfață multiplatformă pe Avalonia, Electron sau Tauri: un singur cod pentru toate sistemele',
       'Aplicații Windows native pe WPF / WinForms / .NET MAUI',
       'Sisteme de plugin-uri, dispozitive MIDI, sunet cu latență mică, baze de date locale',
       'Actualizare automată, instalatoare și versiuni semnate',
@@ -72,9 +72,9 @@ Funcțiile în timp real pot fi un produs separat (mesagerie) sau un strat peste
     audience: 'Afaceri cu procese interne, echipamente sau lucru fără internet; produse software',
     body: `Nu tot trebuie să trăiască în browser. Când programul lucrează cu echipamente, fișiere locale, sunet sau trebuie să meargă fără internet, o aplicație desktop este mai rapidă și mai fiabilă decât orice pagină web.
 
-Facem aplicații multiplatformă pe Avalonia (.NET) sau pe stack web în Electron/Tauri, iar aplicații Windows native — când contează integrarea profundă cu sistemul. Interfața este separată de logică (MVP/MVVM), așa că logica e acoperită de teste, iar interfața poate fi înlocuită fără rescriere.
+Facem aplicații multiplatformă pe Avalonia (.NET) sau pe stack web în Electron/Tauri, iar aplicații Windows native: când contează integrarea profundă cu sistemul. Interfața este separată de logică (MVP/MVVM), așa că logica e acoperită de teste, iar interfața poate fi înlocuită fără rescriere.
 
-Pentru produsele extensibile proiectăm o arhitectură cu plugin-uri: plugin-ul se compilează separat pe un contract stabil, se instalează dintr-un fișier, se încarcă într-un context izolat și funcționează în orice proiect fără recompilarea aplicației — ca plugin-urile VST din programele muzicale.`,
+Pentru produsele extensibile proiectăm o arhitectură cu plugin-uri: plugin-ul se compilează separat pe un contract stabil, se instalează dintr-un fișier, se încarcă într-un context izolat și funcționează în orice proiect fără recompilarea aplicației, ca plugin-urile VST din programele muzicale.`,
   },
   'automation-parsing': {
     title: 'Parsare, automatizare și integrări',
@@ -86,7 +86,7 @@ Pentru produsele extensibile proiectăm o arhitectură cu plugin-uri: plugin-ul 
       'Integrări: 1C, CRM, boți Telegram, gateway-uri de plată, API externe',
     ],
     audience: 'Monitorizarea prețurilor și concurenților, marketing, companii cu rutină manuală',
-    body: `Dacă cineva din echipă mută ore întregi date între site-uri și tabele, această muncă poate fi automatizată. Facem servicii care deschid pagini într-un browser real, colectează sau introduc date și raportează rezultatul — după program sau la cerere.
+    body: `Dacă cineva din echipă mută ore întregi date între site-uri și tabele, această muncă poate fi automatizată. Facem servicii care deschid pagini într-un browser real, colectează sau introduc date și raportează rezultatul: după program sau la cerere.
 
 Fiecare sarcină rulează ca job de fundal într-o coadă: poate fi pusă pe pauză, reluată după o eroare, distribuită pe proxy și urmărită în timp real în panou. Ritmul, limitele și alte setări se schimbă din panoul de administrare, fără o nouă versiune.
 
@@ -102,9 +102,9 @@ Aceeași abordare conectează sistemele care nu știu să comunice: 1C și site-
       'Teste unitare și de integrare pe o bază de date reală (Testcontainers)',
     ],
     audience: 'Proiecte greu de modificat, care merg încet sau depind de un singur dezvoltator',
-    body: `Rescrierea de la zero a unui proiect funcțional este riscantă: în codul vechi sunt ani de reguli de business pe care nu le-a notat nimeni. De aceea migrarea începe cu un audit — extragem domeniul din codul și baza de date existente și îl mutăm pe module.
+    body: `Rescrierea de la zero a unui proiect funcțional este riscantă: în codul vechi sunt ani de reguli de business pe care nu le-a notat nimeni. De aceea migrarea începe cu un audit: extragem domeniul din codul și baza de date existente și îl mutăm pe module.
 
-Noua versiune se construiește pe .NET și Angular după Clean Architecture: fiecare modul are limite clare, comenzile și interogările sunt acoperite de teste unitare, iar fluxul HTTP este verificat pe un PostgreSQL real într-un container. Pe parcurs adăugăm ce lipsea vechiului sistem — moderare, portofele, notificări în timp real, controlul corect al accesului.
+Noua versiune se construiește pe .NET și Angular după Clean Architecture: fiecare modul are limite clare, comenzile și interogările sunt acoperite de teste unitare, iar fluxul HTTP este verificat pe un PostgreSQL real într-un container. Pe parcurs adăugăm ce lipsea vechiului sistem: moderare, portofele, notificări în timp real, controlul corect al accesului.
 
 Datele se mută fizic, nu prin „șterge și creează din nou”: utilizatorii, soldurile și istoricul se păstrează byte cu byte și sunt verificate după comutare.`,
   },
@@ -122,11 +122,11 @@ Datele se mută fizic, nu prin „șterge și creează din nou”: utilizatorii,
 
 Verificăm site-ul așa cum îl vede robotul de căutare și eliminăm cauzele în cod: adăugăm randare pe server sau prerandare, configurăm canonical și hreflang, generăm sitemap-ul din baza de date, adăugăm date structurate pentru organizație, servicii, produse și FAQ.
 
-Rezultatul — o listă de îmbunătățiri după impact și, la nevoie, implementarea lor, cu metrici „înainte/după” din PageSpeed și Search Console.`,
+Rezultatul: o listă de îmbunătățiri după impact și, la nevoie, implementarea lor, cu metrici „înainte/după” din PageSpeed și Search Console.`,
   },
   'devops-cloud': {
     title: 'DevOps, lansare și cloud',
-    description: 'Docker, CI/CD și hosting în Azure sau AWS — configurate astfel încât lansările să fie plictisitoare.',
+    description: 'Docker, CI/CD și hosting în Azure sau AWS: configurate astfel încât lansările să fie plictisitoare.',
     features: [
       'Docker / Docker Compose pentru fiecare mediu',
       'CI/CD pe GitHub Actions sau Azure Pipelines: build, teste, lansare',
@@ -136,13 +136,13 @@ Rezultatul — o listă de îmbunătățiri după impact și, la nevoie, impleme
     audience: 'Proiecte lansate manual; startup-uri care se pregătesc de creștere',
     body: `Dacă o lansare înseamnă că cineva intră pe server prin SSH și execută manual comenzi, fiecare lansare e un risc. Împachetăm proiectul în containere și configurăm un flux: un push în ramura principală construiește imaginile, rulează testele și actualizează singur serverul.
 
-Lucrăm cu Azure (App Service, Blob Storage, Key Vault, Azure SignalR, Application Insights) și AWS (EC2, S3), iar pentru proiectele mici — o mașină virtuală cu Docker Compose și Caddy cu HTTPS automat, ceea ce ține costul hostingului aproape de zero.
+Lucrăm cu Azure (App Service, Blob Storage, Key Vault, Azure SignalR, Application Insights) și AWS (EC2, S3), iar pentru proiectele mici: o mașină virtuală cu Docker Compose și Caddy cu HTTPS automat, ceea ce ține costul hostingului aproape de zero.
 
 Secretele sunt păstrate în afara repository-ului, baza de date are backup după program, iar erorile vin în Telegram înainte să le observe utilizatorii.`,
   },
   'support-maintenance': {
     title: 'Suport tehnic și dezvoltarea site-ului',
-    description: 'Preluăm în mentenanță site-uri și servicii — ale noastre și ale altora: corectăm erori, actualizăm, urmărim disponibilitatea și îmbunătățim pentru sarcinile afacerii.',
+    description: 'Preluăm în mentenanță site-uri și servicii, ale noastre și ale altora: corectăm erori, actualizăm, urmărim disponibilitatea și îmbunătățim pentru sarcinile afacerii.',
     features: [
       'Monitorizarea disponibilității și erorilor, backup-uri',
       'Actualizarea dependențelor, framework-urilor și închiderea vulnerabilităților',
@@ -150,7 +150,7 @@ Secretele sunt păstrate în afara repository-ului, baza de date are backup dup�
       'Accelerare, corecturi SEO și funcții noi',
     ],
     audience: 'Companii cu un site sau serviciu funcțional, fără dezvoltator propriu',
-    body: `Site-ul aduce bani doar cât timp funcționează: formularele trimit cereri, plata trece, paginile se deschid repede, iar catalogul e actual. După lansare, cineva trebuie să urmărească toate acestea — altfel problemele se află când clienții deja pleacă.
+    body: `Site-ul aduce bani doar cât timp funcționează: formularele trimit cereri, plata trece, paginile se deschid repede, iar catalogul e actual. După lansare, cineva trebuie să urmărească toate acestea: altfel problemele se află când clienții deja pleacă.
 
 Configurăm monitorizarea disponibilității și erorilor, backup-uri regulate și actualizări ale framework-ului, bibliotecilor și serverului, ca vulnerabilitățile cunoscute să fie închise înainte să fie exploatate. Erorile și corecturile mici le rezolvăm la cerere, iar îmbunătățirile mari le planificăm ca etape separate.
 
@@ -184,7 +184,7 @@ Conectăm botul la ce folosiți deja: comenzile și cererile ajung în CRM, 1C s
     audience: 'Producători, distribuitori și companii angro care primesc comenzi la telefon, pe e-mail și în mesagerie',
     body: `În comerțul angro comenzile vin încă des la telefon, pe e-mail și în mesagerie: managerul verifică stocurile, caută prețul pentru acest client, reintroduce comanda în sistemul contabil și trimite manual documentele. E lent, duce la greșeli și depinde de faptul dacă managerul e la locul de muncă.
 
-Portalul B2B îi oferă fiecărui client cabinetul său. Vede catalogul cu prețurile și reducerile sale, stocurile actuale și termenele de livrare, plasează o comandă sau o repetă pe cea anterioară și îi urmărește statusul. Facturile, avizele, actele de verificare și datoriile sunt mereu la îndemână — managerul nu mai trebuie să le trimită la cerere.
+Portalul B2B îi oferă fiecărui client cabinetul său. Vede catalogul cu prețurile și reducerile sale, stocurile actuale și termenele de livrare, plasează o comandă sau o repetă pe cea anterioară și îi urmărește statusul. Facturile, avizele, actele de verificare și datoriile sunt mereu la îndemână: managerul nu mai trebuie să le trimită la cerere.
 
 Portalul se construiește în jurul integrării cu sistemele dumneavoastră: produsele, prețurile, stocurile și contrapărțile vin din 1C, iar comenzile se întorc imediat în el; CRM-ul, depozitul și alte servicii le conectăm prin API. Configurăm roluri pentru clienți, angajații lor, dealeri și managerii dumneavoastră, lansăm prima versiune cu ce e mai important și o dezvoltăm după feedback-ul clienților.`,
   },
@@ -209,22 +209,22 @@ export const TRUST_POINTS_RO: Record<string, string> = {
 
 /** Keyed by the English area name the API returns. */
 export const TECH_STACK_RO: Record<string, { area: string; benefit: string }> = {
-  Frontend: { area: 'Frontend', benefit: 'Randare pe server inclusă — motoarele de căutare primesc HTML gata făcut și indexează site-ul mai repede.' },
-  Backend: { area: 'Backend', benefit: 'Logica de business e împărțită pe straturi — ușor de testat, extins și predat altei echipe.' },
+  Frontend: { area: 'Frontend', benefit: 'Randare pe server inclusă: motoarele de căutare primesc HTML gata făcut și indexează site-ul mai repede.' },
+  Backend: { area: 'Backend', benefit: 'Logica de business e împărțită pe straturi: ușor de testat, extins și predat altei echipe.' },
   'Real-time & background jobs': {
     area: 'Timp real și sarcini de fundal',
     benefit: 'Mesaje instantanee, statusuri live și apeluri; munca grea merge în cozi și nu încetinește site-ul.',
   },
-  Desktop: { area: 'Desktop', benefit: 'Un singur cod pentru Windows, macOS și Linux — sau o aplicație Windows nativă când contează integrarea profundă cu sistemul.' },
+  Desktop: { area: 'Desktop', benefit: 'Un singur cod pentru Windows, macOS și Linux, sau o aplicație Windows nativă când contează integrarea profundă cu sistemul.' },
   'Data & cache': { area: 'Date și cache', benefit: 'Stocare fiabilă, migrări versionate și răspuns rapid chiar și la trafic mare.' },
   'DevOps & cloud': { area: 'DevOps și cloud', benefit: 'Fiecare push se lansează singur: containere, CI/CD, HTTPS și backup-uri configurate din prima zi.' },
   Mobile: {
     area: 'Aplicații mobile',
-    benefit: 'O singură aplicație pentru iOS și Android din cod comun — mai rapid și mai ieftin decât două native; PWA, dacă magazinele de aplicații nu sunt necesare.',
+    benefit: 'O singură aplicație pentru iOS și Android din cod comun, mai rapid și mai ieftin decât două native; PWA, dacă magazinele de aplicații nu sunt necesare.',
   },
   'AI & automation': {
     area: 'AI și automatizare',
-    benefit: 'Chatboți, căutare în baza de cunoștințe, procesarea automată a documentelor și cererilor — AI-ul se integrează direct în procesele dumneavoastră.',
+    benefit: 'Chatboți, căutare în baza de cunoștințe, procesarea automată a documentelor și cererilor: AI-ul se integrează direct în procesele dumneavoastră.',
   },
-  Integrations: { area: 'Integrări', benefit: 'Site-ul este conectat cu 1C, CRM, plățile online și mesageria — datele nu mai trebuie mutate manual.' },
+  Integrations: { area: 'Integrări', benefit: 'Site-ul este conectat cu 1C, CRM, plățile online și mesageria: datele nu mai trebuie mutate manual.' },
 };

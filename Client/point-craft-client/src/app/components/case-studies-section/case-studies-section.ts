@@ -4,12 +4,11 @@ import { Icon } from '../icon/icon';
 import { ContentStore } from '../../stores/content.store';
 import { LocaleStore } from '../../stores/locale.store';
 import { RevealOnScroll } from '../../shared/reveal-on-scroll.directive';
-import { Spotlight } from '../../shared/spotlight.directive';
 import { CASE_COVER_SIZE, CASE_MEDIA, caseCoverUrl } from '../../i18n/case-media';
 
 @Component({
   selector: 'app-case-studies-section',
-  imports: [Icon, RevealOnScroll, RouterLink, Spotlight],
+  imports: [Icon, RevealOnScroll, RouterLink],
   templateUrl: './case-studies-section.html',
   styleUrl: './case-studies-section.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
