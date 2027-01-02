@@ -68,23 +68,39 @@
    Component templates only ever reference the token names above, so adding a
    new palette here is the only change needed to introduce it. */
 [data-theme='light'] {
-  --color-background: #f4f6f8;
+  /* page → alternate sections → white cards: each step is visible on its own */
+  --color-background: #f6f8fa;
   --color-surface: #ffffff;
-  --color-surface-alt: #f1f5f9;
+  --color-surface-alt: #eceff3;
   --color-surface-elevated: #ffffff;
-  --color-surface-hover: #e7ebf0;
+  --color-surface-hover: #e3e8ee;
 
-  --color-border: #e2e8f0;
-  --color-border-strong: #cbd5e1;
+  --color-border: #d9dfe7;
+  --color-border-strong: #bfc8d4;
 
-  --color-foreground: #10131a;
-  --color-muted-foreground: #4b5563;
-  --color-faint-foreground: #646b78;
+  --color-foreground: #0f1729;
+  --color-muted-foreground: #465163;
+  --color-faint-foreground: #5b6575;
+
+  /* The dark-theme sky blues are too pale on white (about 2.8:1), so the light
+     palette shifts one step darker: buttons, links and icons stay readable. */
+  --color-accent-400: #0ea5e9;
+  --color-accent-500: #0284c7;
+  --color-accent-600: #0377b8;
+  --color-accent2-400: #06b6d4;
+  --color-accent2-500: #0891b2;
+  --color-accent2-600: #0e7490;
 
   --color-online: #16a34a;
   --color-danger: #dc2626;
   --color-danger-600: #b91c1c;
   --color-busy: #a16207;
+}
+
+/* Accent text (chips, tags, eyebrows, links) goes one more step darker on light
+   backgrounds, including the pale accent-tinted chips. */
+[data-theme='light'] .text-accent-500 {
+  color: #0369a1;
 }
 
 /* Used by RevealOnScroll (src/app/shared/reveal-on-scroll.directive.ts) — applied
@@ -172,6 +188,13 @@
   color: var(--color-accent-500);
 }
 
+[data-theme='light'] .bg-grid,
+[data-theme='light'] .bg-grid-edges {
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--color-foreground) 3.5%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--color-foreground) 3.5%, transparent) 1px, transparent 1px);
+}
+
 /* ---------- Motion (disabled under prefers-reduced-motion) ---------- */
 
 .text-gradient-animated {
@@ -228,6 +251,16 @@
     inset 0 1px 0 0 color-mix(in oklab, var(--color-foreground) 7%, transparent),
     0 1px 2px rgb(0 0 0 / 0.12),
     0 12px 32px -16px rgb(0 0 0 / 0.35);
+}
+
+/* On light backgrounds a dark inset highlight reads as a grey line and the deep
+   shadow as a smudge: use a flat white card with a soft, short shadow instead. */
+[data-theme='light'] .surface-card {
+  background-image: none;
+  background-color: var(--color-surface);
+  box-shadow:
+    0 1px 2px rgb(15 23 42 / 0.05),
+    0 8px 24px -14px rgb(15 23 42 / 0.18);
 }
 
 /* Fine film grain over large dark areas; keeps gradients from banding. */
