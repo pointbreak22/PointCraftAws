@@ -1,7 +1,7 @@
 import { NgOptimizedImage } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { CONTACT_LINKS, CONTACT_PHONE_DISPLAY, GITHUB_URL } from '../../core/seo/site';
+import { CONTACT_EMAIL, CONTACT_LINKS, CONTACT_PHONE_DISPLAY, GITHUB_URL } from '../../core/seo/site';
 import { BLOG_POSTS } from '../../i18n/blog-posts';
 import { DESIGN_SERVICES } from '../../i18n/design-services';
 import { RANKED_PROJECT_IDEAS } from '../../i18n/project-ideas';
@@ -40,6 +40,7 @@ export class SiteFooter {
   protected readonly githubUrl = GITHUB_URL;
   protected readonly links = CONTACT_LINKS;
   protected readonly phoneDisplay = CONTACT_PHONE_DISPLAY;
+  protected readonly email = CONTACT_EMAIL;
   protected readonly ideas = computed(() => {
     const locale = this.localeStore.locale();
     return RANKED_PROJECT_IDEAS.map((idea) => ({ slug: idea.slug, title: idea.text[locale].title }));

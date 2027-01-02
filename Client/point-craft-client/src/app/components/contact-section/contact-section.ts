@@ -4,7 +4,7 @@ import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angula
 import { AnalyticsService } from '../../core/analytics/analytics.service';
 import { Icon } from '../icon/icon';
 import { ContactService } from '../../services/contact.service';
-import { CONTACT_LINKS, CONTACT_PHONE_DISPLAY } from '../../core/seo/site';
+import { CONTACT_EMAIL, CONTACT_LINKS, CONTACT_PHONE_DISPLAY } from '../../core/seo/site';
 import { DESIGN_SERVICES } from '../../i18n/design-services';
 import { ContentStore } from '../../stores/content.store';
 import { EstimateStore } from '../../stores/estimate.store';
@@ -59,6 +59,7 @@ export class ContactSection {
   });
   protected readonly links = CONTACT_LINKS;
   protected readonly phoneDisplay = CONTACT_PHONE_DISPLAY;
+  protected readonly email = CONTACT_EMAIL;
 
   protected readonly submitting = signal(false);
   protected readonly submitted = signal(false);
